@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vườn Game-học · Chơi tạm</title>
+<meta name="description" content="Các game-học của Vườn Game-học Vietwise chơi ngay trên trình duyệt trong lúc Edubit đang bảo trì.">
+<link rel="icon" href="anh/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600&family=Nunito:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--xanh:#0018F9;--nga:#FFFEF3;--vang:#F9C12D;--cam:#F96726;--la:#4E9F2E;--muc:#1d2340;--mo:rgba(0,24,249,.08);--vien:rgba(249,193,45,.65)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--nga);color:var(--muc);font-family:Nunito,system-ui,sans-serif;font-weight:400;line-height:1.55}
+h1,h2,h3,.nut,.chip,.so{font-family:Quicksand,Nunito,sans-serif;font-weight:500}
+a{color:var(--xanh)}
+.khung{max-width:1080px;margin:0 auto;padding:0 16px}
+header{background:var(--xanh);color:var(--nga);padding:22px 0 30px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;background-image:radial-gradient(circle at 20% 30%,#fff 1.5px,transparent 2px),radial-gradient(circle at 70% 60%,#fff 1px,transparent 1.5px);background-size:46px 46px,32px 32px}
+.dau{display:flex;align-items:center;gap:18px;position:relative;z-index:1}
+.dau img.nam{width:96px;height:auto;flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.logo{background:#fff;border-radius:10px;padding:4px 8px;display:inline-block;margin-bottom:8px}
+.logo img{height:30px;display:block}
+h1{font-size:clamp(24px,4.4vw,36px);margin:0 0 6px;line-height:1.2}
+header p{margin:0;opacity:.92;max-width:640px}
+.bao{background:#fff;border:1px solid var(--vien);border-radius:16px;padding:14px 18px;margin:-16px auto 20px;position:relative;z-index:2;box-shadow:0 10px 24px rgba(0,24,249,.08)}
+.bao b{font-family:Quicksand,sans-serif;font-weight:600;color:var(--cam)}
+.bao ul{margin:6px 0 0;padding-left:20px}
+.loc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.chip{border:1px solid var(--xanh);background:#fff;color:var(--xanh);border-radius:999px;padding:7px 14px;font-size:15px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--xanh);color:var(--nga)}
+h2{color:var(--xanh);font-size:22px;margin:26px 0 12px;display:flex;align-items:center;gap:10px}
+h2 .so{background:var(--vang);color:var(--muc);border-radius:999px;font-size:13px;padding:2px 10px}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.the{background:#fff;border:1px solid var(--vien);border-radius:18px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 16px rgba(0,24,249,.05)}
+.the h3{margin:0;font-size:18px;color:var(--xanh);line-height:1.3}
+.the p{margin:0;font-size:15px}
+.nhan{display:flex;flex-wrap:wrap;gap:6px}
+.nhan span{font-family:Quicksand,sans-serif;font-size:12.5px;background:var(--mo);color:var(--xanh);border-radius:999px;padding:2px 9px}
+.nhan span.tuoi{background:rgba(78,159,46,.12);color:#2f6e17}
+.nhom{margin-top:4px}
+.nhom .ten{font-family:Quicksand,sans-serif;font-size:13.5px;color:var(--cam);margin:4px 0}
+.nuts{display:flex;flex-wrap:wrap;gap:6px}
+.nut{display:inline-block;text-decoration:none;background:var(--vang);color:var(--muc);border-radius:999px;padding:6px 12px;font-size:14px;line-height:1.2;transition:transform .12s}
+.nut:hover,.nut:focus-visible{transform:translateY(-1px);background:#ffd457}
+.an{display:none!important}
+footer{margin:36px 0 0;padding:22px 0 30px;border-top:1px solid var(--vien);text-align:center;font-size:14px}
+.quy{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;margin:10px 0}
+.quy img{height:58px;width:auto}
+@media (max-width:560px){.dau img.nam{width:70px}.luoi{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.nut{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="khung dau">
+  <img class="nam" src="anh/be-nam.webp" alt="Bé Nấm">
+  <div>
+   <a class="logo" href="https://vietwise.edu.vn"><img src="anh/logo-vuon-game-hoc.jpg" alt="Vườn Game-học Vietwise"></a>
+   <h1>Vườn Game-học · Góc chơi tạm</h1>
+   <p>Trang Edubit đang tạm gián đoạn. Trong lúc chờ, bé và bố mẹ vẫn chơi được các game-học ngay tại đây, không cần đăng nhập.</p>
+  </div>
+ </div>
+</header>
+<main class="khung">
+ <div class="bao">
+  <b>Mấy điều cần biết</b>
+  <ul>
+   <li>Bấm vào nút màu vàng để mở game trong một thẻ mới. Nên mở bằng Chrome hoặc Safari, bật loa vì nhiều game có giọng đọc dẫn chuyện.</li>
+   <li>Tiến độ được lưu trên chính máy đang chơi. Điểm ở đây chưa ghi vào khóa học trên Edubit.</li>
+   <li>Khi Edubit hoạt động lại, bé quay về khóa học như thường lệ.</li>
+  </ul>
+ </div>
+ <div class="loc" role="group" aria-label="Lọc theo độ tuổi">
+  <button class="chip" data-loc="tat" aria-pressed="true">Tất cả</button>
+  <button class="chip" data-loc="3-5" aria-pressed="false">Bé 3–5 tuổi</button>
+  <button class="chip" data-loc="6-8" aria-pressed="false">Bé 6–8 tuổi</button>
+  <button class="chip" data-loc="9-12" aria-pressed="false">Bé 9–12 tuổi</button>
+  <button class="chip" data-loc="nha" aria-pressed="false">Cả nhà</button>
+  <button class="chip" data-loc="lon" aria-pressed="false">Bố mẹ, người lớn</button>
+ </div>
+ <div id="noi"></div>
+</main>
+<footer class="khung">
+ <div>Game-học được trao tặng cùng</div>
+ <div class="quy">
+  <img src="anh/thuong-tre-tho.png" alt="Quỹ Thương Trẻ Thơ">
+  <img src="anh/robi-smiles.png" alt="Quỹ Robi Smiles">
+ </div>
+ <div><a href="https://vietwise.edu.vn">vietwise.edu.vn</a> · Vườn Game-học Vietwise</div>
+</footer>
+<script>
+var L=function(p,n){var a=[];for(var i=1;i<=n;i++)a.push([String(i),'g/'+p(i)+'/index.html']);return a;};
+var pad=function(i){return i<10?'0'+i:''+i;};
+var TUOI3=function(id){return ['3-5','6-8','9-12'].map(function(t){return {ten:'Bé '+t.replace('-','–')+' tuổi',loc:t,nut:L(function(i){return id+'-'+t+'-l'+i;},3).map(function(x){return ['Level '+x[0],x[1]];})};});};
+var DS=[
+ {nhom:'Cho bé',ds:[
+  {ten:'Robi Smiles Explorer · Quặng Ngọc song ngữ',mo:'Mỗi tuần một vùng đất, mỗi ngày một chặng. Bé chọn chơi bằng tiếng Anh hoặc tiếng Việt.',nhan:['Anh – Việt','4 tuần × 7 chặng'],loc:['3-5','6-8','9-12'],tuoi:'3–15 tuổi',
+   khoi:[['Tuần 1 · Iquique, Chile','01'],['Tuần 2 · London, Anh','02'],['Tuần 3 · Tokyo, Nhật Bản','03'],['Tuần 4 · Loikaw, Myanmar','04']].map(function(w){return {ten:w[0],nut:L(function(i){return 'robi-t'+w[1]+'-c'+i;},7).map(function(x){return ['Chặng '+x[0],x[1]];})};})},
+  {ten:'Mầm Xanh Lá · Sống thuận tự nhiên',mo:'Cùng bạn Mầm Mori về quê thăm Bà Nội, theo hạt đậu nhỏ từ lúc ngủ trong đất đến khi thành ly sữa hạt.',nhan:['3 level mỗi tuổi'],loc:['3-5','6-8','9-12'],khoi:TUOI3('mam-xanh-la')},
+  {ten:'Mật Mật · Hành trình trao vị ngọt',mo:'Cùng chú ong Mật Mật khám phá Tây Bắc và núi đá Đồng Văn, nơi hoa bạc hà hoang dã làm nên mật ong.',nhan:['3 level mỗi tuổi'],loc:['3-5','6-8','9-12'],khoi:TUOI3('mat-mat')},
+  {ten:'Ngon Bổ Thuận Tự Nhiên',mo:'Cùng bạn Nấm và Bác Chuyên gia khám phá năm quy tắc ăn uống ngon bổ, dễ như đếm năm ngón tay.',nhan:['3 level mỗi tuổi'],loc:['3-5','6-8','9-12'],khoi:TUOI3('ngon-bo')},
+  {ten:'Trái Nhàu Kiên Nhẫn · Sống thuận tự nhiên',mo:'Cùng bạn Noni về vườn nhàu ven biển gặp Dược sĩ Hường, theo một trái nhàu từ bông hoa trắng đến chai nước nhàu lên men.',nhan:['3 level mỗi tuổi'],loc:['3-5','6-8','9-12'],khoi:TUOI3('trai-nhau')},
+  {ten:'Em Luôn Có Người Đồng Hành',mo:'Cùng bé Nấm thắp sáng năm chiếc đèn lồng trong rừng đêm. Game không có giọng đọc, người lớn đọc lời dẫn cho bé.',nhan:['Level 1'],loc:['6-8'],tuoi:'Lớp 1–3',khoi:[{ten:'',nut:[['Level 1','g/em-luon-l1/index.html']]}]},
+  {ten:'Vườn Vòng Đời 3D',mo:'Game 3D: đi cùng Nấm Nhỏ ngắm những điều nhỏ bé lớn lên, từ vòng đời của bướm đến vòng đời của cây. Mỗi màn dành cho một độ tuổi, bé chọn màn ngay trong game.',nhan:['Game 3D','4 màn'],loc:['3-5','6-8','9-12'],tuoi:'3–12 tuổi',khoi:[{ten:'',nut:[['Vào Vườn Vòng Đời','g/vuon-vong-doi-3d/index.html']]}]},
+  {ten:'Thủy Cung Trí Nhớ 3D',mo:'Bản 3D: lặn vào thủy cung cùng chú cá ngựa nhỏ, mỗi tầng một bí mật của trí nhớ.',nhan:['Game 3D','3 tầng'],loc:['9-12'],tuoi:'9–12 tuổi',khoi:[{ten:'',nut:[['Tầng 1 · Hiểu bộ não','g/thuy-cung-3d/index.html'],['Tầng 2 · Không bao giờ quên','g/thuy-cung-3d/tang-2.html'],['Tầng 3 · Lớp học của đàn cá con','g/thuy-cung-3d/tang-3.html']]}]},
+  {ten:'Thủy Cung Trí Nhớ',mo:'Cùng bé Nấm và chú cá ngựa nhỏ lặn xuống thủy cung, sáu bể là sáu bí mật của trí nhớ.',nhan:['Level 1'],loc:['9-12'],tuoi:'9–12 tuổi',khoi:[{ten:'',nut:[['Level 1','g/thuy-cung-9-12/index.html']]}]}
+ ]},
+ {nhom:'Cho cả nhà',ds:[
+  {ten:'Khám Phá Tiểu Vũ Trụ Cùng Gương Thần',mo:'Mỗi ngày một câu chuyện có thật. Cả nhà cùng nghe, cùng chọn, rồi soi vào Gương Thần.',nhan:['19 tháng + Dư Nhật'],loc:['nha','6-8','9-12'],tuoi:'Cả nhà',
+   khoi:[{ten:'',nut:L(function(i){return 'tvt-thang-'+pad(i);},19).map(function(x){return ['Tháng '+x[0],x[1]];}).concat([['Dư Nhật','g/tvt-du-nhat/index.html']])}]},
+  {ten:'Sữa Mẹ Muôn Loài',mo:'Cả nhà cùng bé Nấm và bạn Gấu Trúc Tròn đi một vòng quanh Trái Đất, gặp các bạn nhỏ đang rúc vào lòng mẹ, rồi trở về nhà mình.',nhan:['Level 1','Cả nhà cùng chơi'],loc:['nha','3-5','6-8'],tuoi:'Cả nhà',khoi:[{ten:'',nut:[['Level 1','g/sua-me-muon-loai-l1/index.html']]}]},
+  {ten:'Vòng Quay May Mắn',mo:'Ô vừa trúng là một lời mời vui, không đúng sai, không chấm điểm. Bố mẹ đọc hướng dẫn trước khi dùng.',nhan:['Chơi cùng nhau'],loc:['nha'],tuoi:'Cả nhà',khoi:[{ten:'',nut:[['Vòng Quay May Mắn','g/vong-quay/index.html'],['Thử thách vui cho cả nhà','g/thu-thach-ca-nha/index.html']]}]}
+ ]},
+ {nhom:'Cho bố mẹ và người lớn',ds:[
+  {ten:'Khám Phá Tiểu Vũ Trụ · Bản Người Lớn',mo:'Mỗi ngày một tình huống đời thường, mười phút cho riêng bạn, soi vào mandala chín vòng của Gương Thần.',nhan:['19 level + Dư Nhật'],loc:['lon'],tuoi:'Người lớn',
+   khoi:[{ten:'',nut:L(function(i){return 'tvtnl-thang-'+pad(i);},19).map(function(x){return ['Level '+x[0],x[1]];}).concat([['Dư Nhật','g/tvtnl-du-nhat/index.html']])}]},
+  {ten:'Phổ Cập AI',mo:'Chín chặng thấy cái lý của AI rồi tự mình cầm lái: hỏi cho ra việc, giữ cửa an toàn, cùng con học.',nhan:['9 chặng'],loc:['lon'],tuoi:'Người lớn',khoi:[{ten:'',nut:L(function(i){return 'pho-cap-ai-c'+i;},9).map(function(x){return ['Chặng '+x[0],x[1]];})}]},
+  {ten:'Ngôi Nhà Của 7 Món Quà · 7 Cách Trao Đi',mo:'Bảy cách trao đi không tốn tiền, từ một nét mặt, một lời nói đến một chỗ ngồi.',nhan:['9 level'],loc:['lon'],tuoi:'Người lớn',khoi:[{ten:'',nut:L(function(i){return 'ngoi-nha-7-qua-l'+pad(i);},9).map(function(x){return ['Level '+x[0],x[1]];})}]},
+  {ten:'Mini Game: Nghề Làm Bố Mẹ 5.0',mo:'Ba level, 68 thẻ: lật từng thẻ, nhận ra điều mình từng tin, rồi đón nhận giác ngộ.',nhan:['3 level'],loc:['lon'],tuoi:'Bố mẹ',khoi:[{ten:'',nut:L(function(i){return 'bo-me-5-0-l'+i;},3).map(function(x){return ['Level '+x[0],x[1]];})}]},
+  {ten:'Mẹ Sữa Lên Trình · We Are One',mo:'Level 1 gồm Cổng Khởi Hành, bảy chặng 5P và Cổng Về.',nhan:['9 phần'],loc:['lon'],tuoi:'Bố mẹ',khoi:[{ten:'',nut:[['Cổng Khởi Hành','00'],['Chặng 1','01'],['Chặng 2','02'],['Chặng 3','03'],['Chặng 4','04'],['Chặng 5','05'],['Chặng 6','06'],['Chặng 7','07'],['Cổng Về','08']].map(function(x){return [x[0],'g/me-sua-l1-'+x[1]+'/index.html'];})}]},
+  {ten:'Nuôi Con Sữa Mẹ',mo:'Level 1 kèm Cổng Khởi Hành mười một câu, và Level 5 về chất và lượng của sữa mẹ.',nhan:['Level 1, Level 5'],loc:['lon'],tuoi:'Bố mẹ',khoi:[{ten:'',nut:[['Level 1','g/nuoi-con-sua-me-l1/index.html'],['Level 5','g/nuoi-con-sua-me-l5/index.html']]}]},
+  {ten:'68 Ngộ Nhận Sữa Mẹ',mo:'Lật thẻ, phân biệt ngộ nhận và sự thật về nuôi con sữa mẹ.',nhan:['Lật thẻ'],loc:['lon'],tuoi:'Bố mẹ',khoi:[{ten:'',nut:[['Chơi lật thẻ','g/68-ngo-nhan/index.html']]}]}
+ ]}
+];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var h='';
+DS.forEach(function(n,ni){
+ h+='<section data-nhom="'+ni+'"><h2>'+esc(n.nhom)+' <span class="so">'+n.ds.length+' game</span></h2><div class="luoi">';
+ n.ds.forEach(function(g){
+  h+='<article class="the" data-loc="'+g.loc.join(' ')+'"><h3>'+esc(g.ten)+'</h3><p>'+esc(g.mo)+'</p><div class="nhan">';
+  if(g.tuoi)h+='<span class="tuoi">'+esc(g.tuoi)+'</span>';
+  g.nhan.forEach(function(x){h+='<span>'+esc(x)+'</span>';});
+  h+='</div>';
+  g.khoi.forEach(function(k){
+   h+='<div class="nhom"'+(k.loc?' data-loc="'+k.loc+'"':'')+'>'+(k.ten?'<div class="ten">'+esc(k.ten)+'</div>':'')+'<div class="nuts">';
+   k.nut.forEach(function(b){h+='<a class="nut" href="'+esc(b[1])+'" target="_blank" rel="noopener">'+esc(b[0])+'</a>';});
+   h+='</div></div>';
+  });
+  h+='</article>';
+ });
+ h+='</div></section>';
+});
+document.getElementById('noi').innerHTML=h;
+function loc(v){
+ document.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.loc===v?'true':'false');});
+ document.querySelectorAll('.the').forEach(function(t){
+  var ok=v==='tat'||t.dataset.loc.split(' ').indexOf(v)>=0;t.classList.toggle('an',!ok);
+  t.querySelectorAll('.nhom[data-loc]').forEach(function(k){k.classList.toggle('an',!(v==='tat'||v==='nha'||v==='lon'||k.dataset.loc===v));});
+ });
+ document.querySelectorAll('section').forEach(function(s){s.classList.toggle('an',!s.querySelector('.the:not(.an)'));});
+ try{localStorage.setItem('vgh-choi-tam-loc',v);}catch(e){}
+}
+document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){loc(c.dataset.loc);});});
+try{var v=localStorage.getItem('vgh-choi-tam-loc');if(v&&document.querySelector('.chip[data-loc="'+v+'"]'))loc(v);}catch(e){}
+</script>
+</body>
+</html>
