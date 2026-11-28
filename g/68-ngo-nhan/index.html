@@ -1,0 +1,1312 @@
+<meta charset="utf-8"><title>68 Ngộ Nhận Sữa Mẹ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap">
+<style>
+  :root{
+    --bg:#FBF2F6;
+    --surface:#FFFFFF;
+    --surface-2:#FCE7EF;
+    --ink:#2B1F2E;
+    --ink-soft:#7A6B7D;
+    --ink-faint:#B7A6BA;
+    --line:#F0D9E4;
+    --gold:#E7A23A;
+    --gold-deep:#B97A1E;
+    --gold-bg:#FDF1DD;
+    --rose:#D0587E;
+    --rose-deep:#A63E60;
+    --rose-bg:#FBE3EA;
+    --teal:#277A73;
+    --teal-deep:#1B5A55;
+    --teal-bg:#E1F1EE;
+    --shadow: 0 10px 30px -12px rgba(43,31,46,.25);
+    --shadow-sm: 0 4px 14px -6px rgba(43,31,46,.2);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#20151F;
+      --surface:#2C1E2C;
+      --surface-2:#3A2638;
+      --ink:#F6ECF1;
+      --ink-soft:#CBB6C6;
+      --ink-faint:#8B738A;
+      --line:#4A324A;
+      --gold:#F2B44E;
+      --gold-deep:#F7C878;
+      --gold-bg:#3E2E1C;
+      --rose:#EE87A5;
+      --rose-deep:#F4A6BE;
+      --rose-bg:#3D2530;
+      --teal:#5FBBAF;
+      --teal-deep:#8AD1C6;
+      --teal-bg:#1C3532;
+      --shadow: 0 10px 30px -12px rgba(0,0,0,.5);
+      --shadow-sm: 0 4px 14px -6px rgba(0,0,0,.45);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#20151F;
+    --surface:#2C1E2C;
+    --surface-2:#3A2638;
+    --ink:#F6ECF1;
+    --ink-soft:#CBB6C6;
+    --ink-faint:#8B738A;
+    --line:#4A324A;
+    --gold:#F2B44E;
+    --gold-deep:#F7C878;
+    --gold-bg:#3E2E1C;
+    --rose:#EE87A5;
+    --rose-deep:#F4A6BE;
+    --rose-bg:#3D2530;
+    --teal:#5FBBAF;
+    --teal-deep:#8AD1C6;
+    --teal-bg:#1C3532;
+    --shadow: 0 10px 30px -12px rgba(0,0,0,.5);
+    --shadow-sm: 0 4px 14px -6px rgba(0,0,0,.45);
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Be Vietnam Pro',system-ui,-apple-system,sans-serif;
+    padding:0 16px;
+    padding-block:20px 60px;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Baloo 2',system-ui,sans-serif;
+    text-wrap:balance;
+    margin:0;
+  }
+  #app{max-width:560px;margin:0 auto;position:relative;}
+  a{color:inherit;}
+  button{font-family:inherit;}
+  .hidden{display:none!important;}
+
+  /* ---------- background motif ---------- */
+  .bg-drops{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;}
+  .bg-drops span{
+    position:absolute;border-radius:50% 50% 50% 0;
+    opacity:.14;transform:rotate(45deg);
+  }
+  .bg-drops span:nth-child(1){width:180px;height:180px;background:var(--gold);top:-40px;right:-50px;}
+  .bg-drops span:nth-child(2){width:120px;height:120px;background:var(--rose);bottom:10%;left:-40px;}
+  .bg-drops span:nth-child(3){width:90px;height:90px;background:var(--teal);bottom:-30px;right:8%;}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    display:flex;align-items:center;gap:10px;
+    padding:6px 2px 18px;
+  }
+  .brand{display:flex;align-items:center;gap:8px;flex:1;min-width:0;}
+  .brand-mark{
+    width:34px;height:34px;flex:none;border-radius:50% 50% 50% 4px;
+    background:linear-gradient(135deg,var(--gold),var(--rose));
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;transform:rotate(-8deg);box-shadow:var(--shadow-sm);
+  }
+  .brand-text{font-family:'Baloo 2';font-weight:700;font-size:15px;line-height:1.15;}
+  .brand-text small{display:block;font-family:'Be Vietnam Pro';font-weight:500;font-size:11px;color:var(--ink-soft);letter-spacing:.02em;}
+  .status-chips{display:flex;gap:6px;flex:none;}
+  .chip{
+    display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;
+    padding:6px 9px;border-radius:99px;font-variant-numeric:tabular-nums;
+    white-space:nowrap;font-family:'Baloo 2';border:1px solid var(--line);
+    background:var(--surface);position:relative;
+  }
+  .chip-cl{color:var(--gold-deep);background:var(--gold-bg);border-color:transparent;}
+  .chip-medal{color:var(--rose-deep);background:var(--rose-bg);border-color:transparent;}
+  .chip-sound{color:var(--ink-soft);cursor:pointer;padding:6px 8px;font-size:14px;}
+  .chip-sound.on{color:var(--teal);background:var(--teal-bg);border-color:transparent;}
+  .cl-float{
+    position:absolute;top:-6px;right:6px;font-family:'Baloo 2';font-weight:800;
+    font-size:13px;color:var(--gold-deep);opacity:0;pointer-events:none;
+    animation:clFloat 1.1s ease forwards;
+  }
+  @keyframes clFloat{
+    0%{opacity:0;transform:translateY(0);}
+    15%{opacity:1;}
+    100%{opacity:0;transform:translateY(-22px);}
+  }
+  @media (prefers-reduced-motion: reduce){ .cl-float{animation:none;opacity:0;} }
+
+  /* ---------- screens ---------- */
+  .screen{display:none;}
+  .screen.active{display:block;animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){
+    .screen.active{animation:none;}
+  }
+
+  /* ---------- HOME ---------- */
+  .hero{
+    background:linear-gradient(165deg,var(--surface),var(--surface-2));
+    border:1px solid var(--line);
+    border-radius:28px;padding:30px 24px 26px;
+    text-align:center;box-shadow:var(--shadow);
+    margin-bottom:18px;
+  }
+  .hero .eyebrow{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--gold-bg);color:var(--gold-deep);
+    font-size:12px;font-weight:600;padding:5px 12px;border-radius:99px;margin-bottom:14px;
+  }
+  .hero h1{font-size:30px;font-weight:800;color:var(--ink);line-height:1.15;}
+  .hero h1 em{font-style:normal;color:var(--rose);}
+  .hero p{font-size:14.5px;color:var(--ink-soft);margin-top:10px;line-height:1.55;}
+  .hero-badge{
+    margin:18px auto 6px;width:84px;height:96px;position:relative;
+  }
+  .cta-row{margin-top:20px;display:flex;flex-direction:column;gap:10px;}
+  .btn{
+    border:none;border-radius:16px;padding:14px 18px;font-weight:700;font-size:15px;
+    cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    transition:transform .15s ease, box-shadow .15s ease;font-family:'Be Vietnam Pro';
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-primary{background:var(--rose);color:#fff;box-shadow:0 8px 20px -8px var(--rose);}
+  .btn-primary:hover{background:var(--rose-deep);}
+  .btn-ghost{background:transparent;color:var(--ink-soft);border:1.5px solid var(--line);}
+  .btn-gold{background:var(--gold);color:#3A2205;box-shadow:0 8px 20px -8px var(--gold);}
+  .btn-teal{background:var(--teal);color:#fff;}
+  .btn-sm{padding:9px 14px;font-size:13px;border-radius:12px;}
+  .btn-block{width:100%;}
+
+  .fact-strip{
+    display:flex;gap:10px;overflow-x:auto;padding:2px 4px 6px 2px;margin:0 -4px 18px -2px;
+    scrollbar-width:none;
+  }
+  .fact-strip::-webkit-scrollbar{display:none;}
+  .fact-chip{
+    flex:none;background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:10px 14px;font-size:12px;color:var(--ink-soft);min-width:140px;
+  }
+  .fact-chip b{display:block;font-family:'Baloo 2';font-size:18px;color:var(--ink);font-weight:700;}
+
+  /* ---------- MAP ---------- */
+  .map-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;}
+  .map-head h2{font-size:20px;font-weight:700;}
+  .map-head span{font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+  .path{position:relative;display:flex;flex-direction:column;gap:14px;}
+  .chapter-card{
+    position:relative;display:flex;gap:14px;align-items:center;
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:14px;box-shadow:var(--shadow-sm);
+  }
+  .chapter-card.done{border-color:var(--gold);}
+  .roman{
+    flex:none;width:46px;height:46px;border-radius:14px;
+    background:var(--rose-bg);color:var(--rose-deep);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Baloo 2';font-weight:700;font-size:16px;
+  }
+  .chapter-card.done .roman{background:var(--gold-bg);color:var(--gold-deep);}
+  .chapter-body{flex:1;min-width:0;}
+  .chapter-body h3{font-size:14.5px;font-weight:700;line-height:1.3;font-family:'Be Vietnam Pro';}
+  .chapter-meta{font-size:11.5px;color:var(--ink-faint);margin-top:2px;}
+  .bar{height:6px;border-radius:99px;background:var(--surface-2);margin-top:8px;overflow:hidden;}
+  .bar i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .3s ease;}
+  .chapter-go{
+    flex:none;width:38px;height:38px;border-radius:50%;border:none;
+    background:var(--surface-2);color:var(--ink);font-size:16px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .chapter-card.done .chapter-go{background:var(--gold);color:#3A2205;}
+  .medal-name{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--gold-deep);margin-top:4px;}
+
+  .medals-btn-row{margin:16px 0;}
+  .medal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;}
+  .medal-slot{
+    background:var(--surface-2);border-radius:16px;padding:12px 8px;text-align:center;
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+  }
+  .medal-slot .m-icon{
+    width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:22px;background:linear-gradient(150deg,var(--gold),var(--rose));
+    box-shadow:var(--shadow-sm);
+  }
+  .medal-slot.locked .m-icon{background:var(--line);filter:grayscale(1);opacity:.6;}
+  .medal-slot .m-roman{font-family:'Baloo 2';font-size:11px;font-weight:700;color:var(--ink-faint);}
+  .medal-slot .m-name{font-size:10.5px;font-weight:600;color:var(--ink-soft);line-height:1.3;}
+  .medal-slot.locked .m-name{color:var(--ink-faint);}
+
+  .medal-reveal{
+    text-align:center;margin:14px 0;padding:18px;border-radius:18px;
+    background:linear-gradient(160deg,var(--gold-bg),var(--surface));border:1px solid var(--line);
+  }
+  .medal-reveal .m-icon-big{
+    width:64px;height:64px;margin:0 auto 8px;border-radius:50%;
+    background:linear-gradient(150deg,var(--gold),var(--rose));
+    display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:var(--shadow);
+  }
+  .medal-reveal .m-title{font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--gold-deep);}
+  .medal-reveal .m-label{font-family:'Baloo 2';font-size:17px;font-weight:700;color:var(--ink);margin-top:2px;}
+  .cl-earned{font-size:12.5px;color:var(--ink-soft);margin-top:6px;}
+  .cl-earned b{color:var(--gold-deep);}
+
+  .byline{
+    font-size:12px;color:var(--ink-soft);margin-top:8px;font-weight:600;
+    display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;
+  }
+  .byline .dot-sep{color:var(--ink-faint);}
+
+  /* ---------- sprite guide ---------- */
+  .sprite-bubble{
+    display:flex;gap:12px;align-items:flex-start;
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:12px 14px;box-shadow:var(--shadow-sm);
+  }
+  .sprite-avatar{
+    width:56px;height:61px;flex:none;object-fit:contain;
+    filter:drop-shadow(0 3px 6px rgba(43,31,46,.18));
+  }
+  .sprite-avatar.lg{width:76px;height:83px;}
+  .sprite-say{min-width:0;}
+  .sprite-name{
+    display:block;font-size:10px;font-weight:700;color:var(--rose-deep);
+    text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px;
+  }
+  .sprite-say p{font-size:13px;color:var(--ink);line-height:1.5;margin:0;}
+  .hero .sprite-bubble{margin-top:16px;text-align:left;}
+  .play-head .sprite-bubble{margin-top:12px;}
+  .modal-badge .sprite-bubble{margin-top:12px;text-align:left;}
+
+  .card-sprite-badge{
+    position:absolute;top:-14px;left:18px;width:40px;height:44px;
+    border-radius:50%;background:var(--surface);border:2px solid var(--gold-bg);
+    box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;
+    opacity:0;transform:scale(.6);transition:opacity .2s ease, transform .2s ease;
+    pointer-events:none;overflow:hidden;
+  }
+  .card-sprite-badge img{width:100%;height:100%;object-fit:contain;transform:translateY(6px) scale(1.5);}
+  .card.revealed .card-sprite-badge{opacity:1;transform:scale(1);}
+
+  .results-cta{
+    margin-top:20px;background:linear-gradient(160deg,var(--teal-bg),var(--surface));
+    border:1px solid var(--line);border-radius:20px;padding:18px;text-align:center;
+  }
+  .results-cta p{font-size:13px;color:var(--ink-soft);margin:6px 0 14px;}
+
+  /* ---------- PLAY ---------- */
+  .play-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+  .back-btn{
+    width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+    background:var(--surface);cursor:pointer;font-size:16px;flex:none;
+  }
+  .play-title{flex:1;min-width:0;}
+  .play-title h2{font-size:15px;font-weight:700;}
+  .dots{display:flex;gap:5px;margin-top:6px;}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--line);}
+  .dot.done{background:var(--gold);}
+  .dot.current{background:var(--rose);width:16px;border-radius:4px;}
+
+  .card-stage{position:relative;min-height:400px;}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:26px;
+    padding:26px 22px 22px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:16px;min-height:400px;
+    cursor:grab;user-select:none;touch-action:pan-y;
+  }
+  .card:active{cursor:grabbing;}
+  .card-tag{
+    align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.03em;
+    text-transform:uppercase;padding:5px 11px;border-radius:99px;
+  }
+  .tag-myth{background:var(--rose-bg);color:var(--rose-deep);}
+  .tag-truth{background:var(--gold-bg);color:var(--gold-deep);}
+  .card-num{font-family:'Baloo 2';font-size:13px;color:var(--ink-faint);font-weight:600;}
+  .card-text{font-family:'Baloo 2';font-size:22px;font-weight:600;line-height:1.35;color:var(--ink);flex:1;display:flex;align-items:center;}
+  .card-text.truth-text{font-size:17px;font-family:'Be Vietnam Pro';font-weight:500;line-height:1.55;}
+  .card-hint{font-size:12px;color:var(--ink-faint);text-align:center;}
+  .swipe-actions{display:flex;gap:10px;}
+  .swipe-actions .btn{flex:1;flex-direction:column;gap:4px;padding:14px 8px;font-size:13px;}
+  .swipe-actions .btn span.big{font-size:20px;}
+  .choice-echo{font-size:12.5px;color:var(--ink-soft);display:flex;align-items:center;gap:6px;}
+  .choice-echo b{color:var(--ink);}
+  .continue-row{display:flex;justify-content:flex-end;}
+
+  .swipe-flag{
+    position:absolute;top:22px;font-family:'Baloo 2';font-weight:800;font-size:15px;
+    padding:6px 12px;border-radius:10px;border:3px solid;opacity:0;
+    transform:rotate(-12deg);pointer-events:none;
+  }
+  .swipe-flag.left{left:18px;border-color:var(--rose);color:var(--rose);}
+  .swipe-flag.right{right:18px;border-color:var(--teal);color:var(--teal);transform:rotate(12deg);}
+
+  /* ---------- chapter done ---------- */
+  .recap{
+    background:var(--surface);border:1px solid var(--line);border-radius:24px;
+    padding:26px 22px;text-align:center;box-shadow:var(--shadow);
+  }
+  .recap .big-emoji{font-size:40px;}
+  .recap h2{font-size:20px;margin-top:8px;}
+  .recap p{font-size:13.5px;color:var(--ink-soft);margin-top:8px;line-height:1.5;}
+  .recap-stats{display:flex;gap:10px;margin:18px 0;}
+  .recap-stat{flex:1;background:var(--surface-2);border-radius:14px;padding:12px 8px;}
+  .recap-stat b{display:block;font-family:'Baloo 2';font-size:22px;}
+  .recap-stat span{font-size:11px;color:var(--ink-soft);}
+
+  /* ---------- results modal ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(20,10,18,.55);
+    display:flex;align-items:flex-end;justify-content:center;z-index:50;
+    padding:0;
+  }
+  .overlay.hidden{display:none;}
+  .modal{
+    width:100%;max-width:560px;background:var(--surface);
+    border-radius:26px 26px 0 0;padding:26px 22px 28px;
+    box-shadow:0 -10px 40px rgba(0,0,0,.3);
+    max-height:92vh;overflow-y:auto;
+  }
+  .modal-badge{
+    width:100%;text-align:center;margin-bottom:6px;
+  }
+  .modal-badge .lvl{
+    font-family:'Baloo 2';font-weight:800;font-size:20px;color:var(--rose);
+  }
+  .modal h2{text-align:center;font-size:22px;margin-top:6px;}
+  .modal .sub{text-align:center;font-size:13.5px;color:var(--ink-soft);margin-top:6px;line-height:1.5;}
+  .modal-stats{display:flex;gap:10px;margin:18px 0;}
+  .form-row{margin-bottom:12px;}
+  .form-row label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margin-bottom:5px;}
+  .form-row input{
+    width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;
+    font-size:14px;background:var(--bg);color:var(--ink);font-family:inherit;
+  }
+  .form-row input:focus{outline:2px solid var(--gold);outline-offset:1px;}
+  .home-name-row{margin-top:16px;text-align:left;}
+  .cl-explainer{
+    font-size:12.5px;color:var(--ink-soft);line-height:1.5;text-align:left;
+    background:var(--gold-bg);border-radius:12px;padding:10px 12px;margin-top:10px;
+  }
+  .cl-explainer b{color:var(--gold-deep);}
+  .lead-note{font-size:11px;color:var(--ink-faint);margin-top:10px;line-height:1.5;}
+  .close-modal{
+    display:block;margin:14px auto 0;background:none;border:none;color:var(--ink-soft);
+    font-size:13px;cursor:pointer;text-decoration:underline;
+  }
+  .modal-close-row{display:flex;gap:18px;justify-content:center;}
+  .modal-close-row .close-modal{margin:14px 0 0;}
+  .thanks-box{text-align:center;padding:4px 0;}
+  .thanks-box .big-emoji{font-size:44px;}
+
+  .certificate{
+    border:2px solid var(--gold);border-radius:20px;padding:22px 18px 18px;
+    background:
+      radial-gradient(circle at 12% 8%, var(--gold-bg) 0%, transparent 40%),
+      radial-gradient(circle at 88% 92%, var(--rose-bg) 0%, transparent 40%),
+      var(--surface);
+    text-align:center;position:relative;overflow:hidden;
+  }
+  .cert-ribbon{font-size:34px;}
+  .cert-kicker{
+    font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--gold-deep);margin-top:4px;
+  }
+  .cert-name{font-family:'Baloo 2';font-size:22px;font-weight:700;color:var(--ink);margin-top:8px;}
+  .cert-cl{
+    display:flex;align-items:baseline;justify-content:center;gap:6px;margin-top:10px;
+  }
+  .cert-cl b{font-family:'Baloo 2';font-size:32px;font-weight:800;color:var(--gold-deep);}
+  .cert-cl span{font-size:13px;color:var(--ink-soft);}
+  .cert-meta{
+    display:flex;gap:10px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);
+  }
+  .cert-meta div{flex:1;text-align:center;}
+  .cert-meta span{display:block;font-size:10.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.03em;}
+  .cert-meta b{display:block;font-size:12.5px;color:var(--ink);margin-top:3px;font-variant-numeric:tabular-nums;}
+  .cert-sprite{margin-top:16px;text-align:left;}
+
+  footer.credit{
+    text-align:center;font-size:11px;color:var(--ink-faint);margin-top:28px;line-height:1.7;
+  }
+</style>
+
+<div class="bg-drops"><span></span><span></span><span></span></div>
+
+<div id="app">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">🤱</div>
+      <div class="brand-text">68 Ngộ Nhận<br><small>Sữa mẹ · Betibuti</small></div>
+    </div>
+    <div class="status-chips">
+      <div class="chip chip-cl" id="chipCL">💎 <b id="clValue">0</b><span id="clFloatHost"></span></div>
+      <div class="chip chip-medal" id="chipMedal">🏅 <b id="medalValue">0</b>/11</div>
+      <button class="chip chip-sound" id="btnSound" aria-label="Bật/tắt âm thanh" type="button">🔇</button>
+    </div>
+  </div>
+
+  <!-- ============ HOME ============ -->
+  <section class="screen active" id="screen-home">
+    <div class="hero">
+      <span class="eyebrow">🏅 Sách Huy chương Đồng — Sách Hay Việt Nam 2016</span>
+      <h1>68 Ngộ Nhận &amp; <em>Giác Ngộ</em><br>Nuôi Con Sữa Mẹ</h1>
+      <div class="byline">Sữa Mẹ #1 <span class="dot-sep">—</span> Betibuti <span class="dot-sep">—</span> Thạc sĩ Nhất Phương Hồng</div>
+      <p>Bao nhiêu điều trong số này bạn từng tin là thật? Lật từng thẻ, thú nhận thật lòng, rồi xem khoa học nói gì — đúc kết từ sách của Chuyên gia Betibuti.</p>
+
+      <div class="sprite-bubble">
+        <img class="sprite-avatar lg" alt="Người bạn đồng hành">
+        <div class="sprite-say">
+          <span class="sprite-name">🍄 Người bạn đồng hành</span>
+          <p>Chào mình! Mình từng ôm con qua không biết bao đêm mất ngủ vì tin nhầm những điều tưởng như "ai cũng biết". Đi cùng mình lật từng thẻ nhé — có thẻ mình cũng từng tin đó, thú thật luôn!</p>
+        </div>
+      </div>
+
+      <div class="form-row home-name-row">
+        <label for="homePlayerName">Tên của bạn, để mình gọi cho thân nhé</label>
+        <input id="homePlayerName" type="text" placeholder="Ví dụ: Mẹ Bống" autocomplete="name">
+      </div>
+      <p class="cl-explainer">💎 Chơi để tích <b>Châu Lộc</b> — có giá trị quy đổi ưu đãi thật trong hệ sinh thái <b>Vietwise Easy Tỉnh Thức</b>.</p>
+
+      <div class="cta-row">
+        <button class="btn btn-primary btn-block" id="btnStart">Bắt đầu hành trình →</button>
+      </div>
+    </div>
+
+    <div class="fact-strip">
+      <div class="fact-chip"><b>68</b>ngộ nhận phổ biến</div>
+      <div class="fact-chip"><b>11</b>chương chủ đề</div>
+      <div class="fact-chip"><b>260K+</b>thành viên Betibuti</div>
+      <div class="fact-chip"><b>3 phút</b>mỗi chương</div>
+    </div>
+  </section>
+
+  <!-- ============ MAP ============ -->
+  <section class="screen" id="screen-map">
+    <div class="map-head">
+      <h2>Bản đồ 11 chương</h2>
+      <span id="mapProgressLabel">0/68 đã khám phá</span>
+    </div>
+    <div class="path" id="chapterList"></div>
+
+    <div class="medals-btn-row">
+      <button class="btn btn-ghost btn-block" id="btnOpenMedals">🏅 Xem bộ huy chương 11 chặng</button>
+    </div>
+
+    <div class="results-cta">
+      <div style="font-size:26px;">🎁</div>
+      <p>Chơi xong ít nhất 1 chương là xem được "chân dung mẹ sữa" của bạn.</p>
+      <button class="btn btn-gold btn-sm" id="btnSeeResults">Xem kết quả của tôi</button>
+    </div>
+
+    <footer class="credit">Nội dung đúc kết từ sách <i>"68 Ngộ Nhận &amp; Giác Ngộ Về Nuôi Con Sữa Mẹ"</i> — Chuyên gia Betibuti, Lê Nhất Phương Hồng.</footer>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section class="screen" id="screen-play">
+    <div class="play-head">
+      <button class="back-btn" id="btnBackToMap">←</button>
+      <div class="play-title">
+        <h2 id="playChapterTitle">Chương I</h2>
+        <div class="dots" id="playDots"></div>
+      </div>
+    </div>
+
+    <div class="sprite-bubble" id="playSpriteBubble">
+      <img class="sprite-avatar" alt="Người bạn đồng hành">
+      <div class="sprite-say">
+        <span class="sprite-name">🍄 Người bạn đồng hành</span>
+        <p id="playSpriteLine">…</p>
+      </div>
+    </div>
+
+    <div class="card-stage">
+      <div class="card" id="theCard">
+        <div class="card-sprite-badge"><img alt=""></div>
+        <div class="swipe-flag left" id="flagLeft">TỪNG TIN</div>
+        <div class="swipe-flag right" id="flagRight">KHÔNG TIN</div>
+
+        <span class="card-tag tag-myth" id="cardTag">Ngộ nhận</span>
+        <span class="card-num" id="cardNum">#1 / 68</span>
+        <div class="card-text" id="cardText">…</div>
+
+        <div id="frontControls">
+          <div class="card-hint">Bạn từng tin điều này là thật không?</div>
+          <div class="swipe-actions">
+            <button class="btn btn-ghost" id="btnBelieved"><span class="big">😳</span>Mình từng tin</button>
+            <button class="btn btn-teal" id="btnNotBelieved"><span class="big">💪</span>Chưa tin bao giờ</button>
+          </div>
+        </div>
+
+        <div id="backControls" class="hidden">
+          <div class="choice-echo" id="choiceEcho"></div>
+          <div class="continue-row">
+            <button class="btn btn-primary" id="btnContinue">Tiếp theo →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHAPTER DONE ============ -->
+  <section class="screen" id="screen-recap">
+    <div class="recap">
+      <div class="big-emoji">🌟</div>
+      <h2 id="recapTitle">Xong chương I!</h2>
+      <p id="recapDesc">Bạn vừa khám phá xong một chương trong hành trình giác ngộ.</p>
+
+      <div class="medal-reveal" id="medalReveal">
+        <div class="m-icon-big">🏅</div>
+        <div class="m-title">Huy chương mở khóa</div>
+        <div class="m-label" id="medalRevealName">Người Dám Nghe Sự Thật</div>
+        <div class="cl-earned">+<b id="clEarnedThisChapter">0</b> 💎 châu lộc chặng này</div>
+      </div>
+
+      <div class="recap-stats">
+        <div class="recap-stat"><b id="recapBelieved">0</b><span>từng tin</span></div>
+        <div class="recap-stat"><b id="recapClear">0</b><span>đã rõ từ đầu</span></div>
+      </div>
+      <div class="cta-row">
+        <button class="btn btn-primary btn-block" id="btnNextChapter">Chương tiếp theo →</button>
+        <button class="btn btn-ghost btn-block" id="btnRecapToMap">Về bản đồ</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ RESULTS MODAL ============ -->
+<div class="overlay hidden" id="resultsOverlay">
+  <div class="modal">
+    <div class="modal-badge">
+      <div style="font-size:38px;">🏆</div>
+      <div class="lvl" id="modalLevel">Mẹ Sữa Tân Binh</div>
+    </div>
+    <h2 id="modalHeadline">Bạn từng tin 0/0 ngộ nhận</h2>
+    <p class="sub" id="modalSub">Chơi thêm vài chương nữa để lộ diện "chân dung mẹ sữa" đầy đủ của bạn nhé.</p>
+
+    <div class="sprite-bubble">
+      <img class="sprite-avatar" alt="Người bạn đồng hành">
+      <div class="sprite-say">
+        <span class="sprite-name">🍄 Người bạn đồng hành</span>
+        <p>Đây chỉ mới là game dạo đầu thôi — kiến thức nuôi con sữa mẹ, sống thuận tự nhiên, sống hạnh phúc thịnh vượng... còn chờ bạn ở những chặng game nâng cao. Hãy để lại thông tin để nhận Voucher Châu Lộc, quy đổi thành ưu đãi cho các khóa học, sản phẩm dịch vụ trong Siêu Thị Vietwise nhé.</p>
+      </div>
+    </div>
+
+    <div class="modal-stats">
+      <div class="recap-stat"><b id="modalCL">0</b><span>💎 châu lộc</span></div>
+      <div class="recap-stat"><b id="modalMedals">0</b><span>/11 huy chương</span></div>
+      <div class="recap-stat"><b id="modalBelieved">0</b><span>từng tin</span></div>
+    </div>
+
+    <div id="leadForm">
+      <div class="form-row">
+        <label for="leadName">Tên của bạn (*)</label>
+        <input id="leadName" type="text" placeholder="Ví dụ: Mẹ Bống" autocomplete="name">
+      </div>
+      <div class="form-row">
+        <label for="leadZalo">Zalo (*)</label>
+        <input id="leadZalo" type="text" placeholder="Số Zalo" autocomplete="tel">
+      </div>
+      <div class="form-row">
+        <label for="leadEmail">Email (*)</label>
+        <input id="leadEmail" type="text" placeholder="Email" autocomplete="email">
+      </div>
+      <button class="btn btn-gold btn-block" id="btnSendLead">Nhận PDF Chứng nhận Châu Lộc</button>
+      <p class="lead-note">Voucher Châu Lộc tạm tính — chị Hồng và đội ngũ sẽ xác nhận qua Zalo/email bạn để lại trước khi quy đổi thành ưu đãi thật trong Siêu Thị Vietwise. Không spam.</p>
+    </div>
+
+    <div id="thanksBox" class="thanks-box hidden">
+      <div class="certificate">
+        <div class="cert-ribbon">🏅</div>
+        <div class="cert-kicker">Voucher Châu Lộc · Tạm tính</div>
+        <div class="cert-name" id="certName">Mẹ Bống</div>
+        <div class="cert-cl"><b id="certCL">0</b><span>💎 châu lộc</span></div>
+        <div class="cert-meta">
+          <div><span>Số kiểm tra</span><b id="certCode">—</b></div>
+          <div><span>Hoàn thành lúc</span><b id="certTime">—</b></div>
+        </div>
+        <div class="sprite-bubble cert-sprite">
+          <img class="sprite-avatar" alt="Người bạn đồng hành">
+          <div class="sprite-say">
+            <span class="sprite-name">🍄 Người bạn đồng hành</span>
+            <p>Voucher này chị Hồng sẽ xác nhận thủ công qua Zalo/email bạn vừa để lại, rồi quy đổi thành ưu đãi thật trong Siêu Thị Vietwise. Hẹn gặp lại ở những chặng game nâng cao nhé!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-close-row">
+      <button class="close-modal" id="btnCloseModal">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MEDALS MODAL ============ -->
+<div class="overlay hidden" id="medalsOverlay">
+  <div class="modal">
+    <div class="modal-badge">
+      <div style="font-size:38px;">🏅</div>
+      <div class="lvl">Bộ huy chương 11 chặng</div>
+    </div>
+    <p class="sub">Đi hết mỗi chặng là mở một huy chương riêng, đặt tên theo đúng bài học của chặng đó.</p>
+    <div class="medal-grid" id="medalGrid"></div>
+    <button class="close-modal" id="btnCloseMedals">Đóng</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var CHAPTERS = [
+    {roman:"I", title:"Điều không dễ nghe", medal:"Người Dám Nghe Sự Thật", items:[
+      {n:1,myth:"Sữa mẹ ít quá, cần ăn móng giò để lợi sữa!",truth:"Móng giò không lợi sữa — sữa “về” nhờ chuyển đổi hormone theo “4 mùa tạo sữa”, không nhờ móng giò."},
+      {n:2,myth:"Sữa của loài nào cũng tốt, mượn sữa loài khác cũng được.",truth:"Mỗi loại sữa mang “đặc điểm chủng loài” riêng — sữa người phù hợp nhất cho người."},
+      {n:3,myth:"Sữa công thức là tiến bộ khoa học, càng đắt càng tốt.",truth:"Sữa công thức dù cố gắng hết sức vẫn không thay thế được sữa mẹ (theo UNICEF)."},
+      {n:4,myth:"Nuôi con sữa mẹ là lựa chọn cá nhân, không phải vấn đề xã hội.",truth:"Tỉ lệ nuôi con sữa mẹ hoàn toàn ở Việt Nam (19,6% năm 2010) vào hàng thấp nhất thế giới."},
+      {n:5,myth:"Xin sữa coi chừng xin bệnh, dùng sữa mẹ khác nguy hiểm.",truth:"Sữa người (qua Ngân hàng sữa mẹ) luôn là lựa chọn ưu tiên hơn sữa công thức."},
+      {n:6,myth:"Sữa mẹ chỉ hoàn hảo khi mẹ có sức khỏe hoàn hảo.",truth:"Sữa mẹ hoàn hảo trong hầu hết mọi tình huống đời thường, kể cả khi mẹ ốm."},
+      {n:7,myth:"Nói “sữa bột không tốt” là làm tổn thương mẹ dùng sữa bột.",truth:"Đó là lời cảnh tỉnh dựa trên bằng chứng, không phải chỉ trích cá nhân."}
+    ]},
+    {roman:"II", title:"Chuẩn bị từ lúc mang thai", medal:"Người Gieo Mầm Sớm", items:[
+      {n:8,myth:"Bà bầu phải đi đứng rón rén, không nên tập thể dục.",truth:"Có bài tập riêng dành cho bầu vú mẹ, giúp tuyến sữa phát triển tối ưu."},
+      {n:9,myth:"Bà bầu không được đụng chạm bầu vú trong thai kỳ.",truth:"Chăm sóc bầu vú/đầu vú là cần thiết — có phương pháp massage 3 phút Betibuti."},
+      {n:10,myth:"Mẹ sinh non/sinh mổ không có sữa ngay.",truth:"“Sữa vàng đầu tiên” đã có từ giữa thai kỳ, tiết ngay 5–10ml/giờ sau sinh."},
+      {n:11,myth:"Không nên và không thể vắt trữ sữa trước khi sinh.",truth:"Vắt trữ sữa vàng đầu tiên từ tuần 36 thai kỳ là an toàn nếu làm đúng."}
+    ]},
+    {roman:"III", title:"Những giờ phút đầu tiên", medal:"Người Đạt Huy Chương 72 Giờ Vàng", items:[
+      {n:12,myth:"Trẻ sơ sinh như người lớn thu nhỏ.",truth:"Trẻ sơ sinh là “một thai nhi” vừa mới ra đời."},
+      {n:13,myth:"Bé sơ sinh cần bú ngay 30ml sữa công thức để hết đói, ngủ ngon.",truth:"Bé chỉ cần 5–7ml sữa vàng đầu tiên/cữ, bú đến 14 cữ/ngày theo dung tích dạ dày tí hon."},
+      {n:14,myth:"Kẹp cắt dây nhau nhanh tốt cho mẹ và bé.",truth:"Kẹp chậm 3 phút giúp tăng lượng máu và sắt dự trữ cho bé."},
+      {n:15,myth:"Tráng ruột bằng sữa mẹ hay sữa công thức đều như nhau.",truth:"Tráng ruột bằng sữa công thức gây hiện tượng “hở ruột” ở trẻ sơ sinh."},
+      {n:16,myth:"Bé khóc vì đói, giảm cân sơ sinh là do bú không đủ.",truth:"Bé cần nuôi dưỡng sinh học (da tiếp da, bú theo nhu cầu) để ngủ ngoan, ít khóc."},
+      {n:17,myth:"Da tiếp da khó áp dụng thực tế.",truth:"Da tiếp da giúp ổn định thân nhiệt, nhịp thở, nhịp tim, tâm lý bé."}
+    ]},
+    {roman:"IV", title:"Ngậm bú với khớp ngậm đúng", medal:"Người Tìm Đúng Khớp Ngậm", items:[
+      {n:18,myth:"Bé sơ sinh cần được học mới biết bú mẹ đúng.",truth:"Tìm vú và ngậm bú đúng khớp là bản năng của con."},
+      {n:19,myth:"Bé chỉ cần thuần thục một tư thế bú.",truth:"Bú nhiều tư thế giúp sữa mẹ nhiều và thông suốt hơn."},
+      {n:20,myth:"Bầu vú nhỏ nên lo thiếu sữa.",truth:"Lượng sữa không phụ thuộc kích thước bầu vú."},
+      {n:21,myth:"Đầu vú to, phẳng hoặc thụt thì con không ngậm bú được.",truth:"Con ngậm bú được mọi hình dạng, kích thước đầu vú."},
+      {n:22,myth:"Bé bú sặc vì sữa xuống nhiều, cần kẹp vú lại.",truth:"Bé cần khớp ngậm đúng để không sặc, dù sữa xuống nhiều."},
+      {n:23,myth:"Dùng bình sữa khi cần không ảnh hưởng bú mẹ sau này.",truth:"Dùng vú bình sớm gây sai phản xạ ngậm bú vú mẹ."},
+      {n:24,myth:"Bình sữa là vật dụng không thể thiếu khi đi sinh.",truth:"Có nhiều cách cho bé ăn khác không cần bình sữa."},
+      {n:25,myth:"Cần tập bú bình sớm, vắt sữa ra đo lượng bé bú.",truth:"Bú mẹ trực tiếp luôn tốt nhất cho con."}
+    ]},
+    {roman:"V", title:"Chất và lượng của sữa mẹ", medal:"Tín Đồ Sữa Mẹ", items:[
+      {n:26,myth:"Mẹ có cơ địa ít sữa thì đành chịu.",truth:"98% bà mẹ đủ sữa nuôi con hoàn toàn, kể cả sinh đôi."},
+      {n:27,myth:"Muốn nhiều sữa phải dùng thuốc hoặc thảo dược lợi sữa.",truth:"Thuốc và thảo dược lợi sữa không phải “cứu cánh”."},
+      {n:28,myth:"Máy hút sữa giúp nhiều sữa hơn, hoặc làm mau mất sữa.",truth:"Máy hút sữa là phương tiện hỗ trợ, cần dùng đúng cách."},
+      {n:29,myth:"Bầu vú chảy sữa là bị “rỗng tia sữa”.",truth:"Chảy sữa là biểu hiện tốt, đúng chuẩn của cơ chế tạo sữa."},
+      {n:30,myth:"Bầu vú không căng trước cữ bú là ít sữa.",truth:"Sau tuần 6, bầu vú có thể không căng mà vẫn đủ sữa."},
+      {n:31,myth:"Đã cai sữa hoặc mất sữa thì không thể có sữa trở lại.",truth:"Có thể kích sữa trở lại để nuôi con hoàn toàn."},
+      {n:32,myth:"Sữa trữ đông mất chất, không tốt bằng sữa bột.",truth:"Sữa trữ đông rã đông vẫn là lựa chọn tốt thứ nhì, sau bú trực tiếp."},
+      {n:33,myth:"Bé bú nhanh chỉ được sữa đầu, không tới sữa cuối.",truth:"Không có “sữa đầu/sữa cuối” mà là “sữa trước/sữa sau”."},
+      {n:34,myth:"Sữa mẹ chỉ hoàn hảo nếu mẹ ăn thật nhiều chất.",truth:"Chất lượng sữa vốn ổn định; mẹ cần dinh dưỡng phong phú, không cần bồi dưỡng đặc biệt."},
+      {n:35,myth:"Bé lên cân chậm là do “sữa mẹ nóng”.",truth:"Không có khái niệm sữa nóng/sữa mát; cân nặng phụ thuộc nhiều yếu tố."},
+      {n:36,myth:"Bé bú mẹ hoàn toàn vẫn cần uống thêm nước, nhất là xứ nóng.",truth:"Bé bú mẹ hoàn toàn không cần uống kèm nước dù ở xứ nóng."}
+    ]},
+    {roman:"VI", title:"Sữa mẹ và sức khỏe của bé", medal:"Người Bảo Vệ Con Bằng Khoa Học", items:[
+      {n:37,myth:"Sữa non của bò tăng cường miễn dịch cho bé.",truth:"Sữa non của bò dễ khiến trẻ suy giảm miễn nhiễm."},
+      {n:38,myth:"Bé vàng da sinh lý phải bú sữa công thức.",truth:"Trong mọi trường hợp vàng da, bé càng cần bú mẹ nhiều hơn."},
+      {n:39,myth:"Bú mẹ có thể gây rối loạn chuyển hóa, thậm chí tử vong.",truth:"Rối loạn chuyển hóa gây dị ứng với mọi loại sữa, kể cả sữa mẹ — không phải do bú mẹ gây ra."},
+      {n:40,myth:"Trẻ bú mẹ ít bụ bẫm; béo mới là khỏe.",truth:"“Béo” không phải là “khỏe”."},
+      {n:41,myth:"Bé chưa biết gì trước 2 tuổi, chỉ cần tăng cân và chiều cao.",truth:"Bé có khả năng “học” từ trong bụng mẹ, cần được chăm đúng cách từ khi chào đời."}
+    ]},
+    {roman:"VII", title:"Vitamin và khoáng chất", medal:"Người Không Bổ Sung Bừa", items:[
+      {n:42,myth:"Trẻ em Âu Mỹ cần bổ sung vitamin D nên trẻ Việt cũng vậy.",truth:"Khả năng hấp thụ vitamin D phụ thuộc nhiều vào địa lý và màu da."},
+      {n:43,myth:"Ngủ không sâu, đổ mồ hôi trộm, rụng tóc là dấu hiệu thiếu canxi/vitamin D.",truth:"Không nên bổ sung nếu bé không thật sự thiếu."},
+      {n:44,myth:"Cần bổ sung sữa công thức giàu DHA để bé thông minh hơn.",truth:"Sữa mẹ vốn dồi dào dưỡng chất mà sữa công thức chỉ cố “nhại” theo."}
+    ]},
+    {roman:"VIII", title:"Biểu hiện sức khỏe của trẻ", medal:"Mẹ Là Chuyên Gia Về Con", items:[
+      {n:45,myth:"Trẻ nhỏ trớ sữa là chuyện bình thường.",truth:"Trớ sữa thường xuyên có thể là biểu hiện sớm của trào ngược thực quản."},
+      {n:46,myth:"Ngủ là để phát triển não nên bé phải ngủ say mới tốt.",truth:"Não bé vẫn phát triển đủ dưỡng chất từ sữa mẹ ngay trong lúc “ngủ động”."},
+      {n:47,myth:"Bú đêm gây hư răng; bé trên 6kg cần ngủ xuyên đêm không ăn.",truth:"Bú mẹ ban đêm không gây sâu răng, nên duy trì càng lâu càng tốt."},
+      {n:48,myth:"Phân bé thay đổi liên tục là rối loạn tiêu hóa do mẹ ăn uống.",truth:"Phân bé bú mẹ thay đổi liên tục là bình thường, có khi phân “xấu” lại là bé khỏe."},
+      {n:49,myth:"Nhiều ngày không đi ị là táo bón do sữa mẹ thiếu chất xơ.",truth:"Với bé bú mẹ là chính, nhiều ngày không đi ị không phải là táo bón."}
+    ]},
+    {roman:"IX", title:"Ăn dặm và cai sữa", medal:"Thôi Sữa Thuận Tự Nhiên", items:[
+      {n:50,myth:"Ăn dặm sớm vì sữa mẹ không còn đủ chất sau vài tháng.",truth:"WHO có 9 nguyên tắc ăn dặm dành riêng cho trẻ bú mẹ."},
+      {n:51,myth:"Ăn dặm hoặc mẹ đi làm lại sẽ không đủ sữa cho con.",truth:"Có “con số thần kỳ” giúp duy trì sản xuất sữa mẹ lâu dài."},
+      {n:52,myth:"Cai sữa nhanh có nhiều lợi ích cho cả mẹ và bé.",truth:"Cai sữa tốt nhất là dần dần, khi bé đã ngoài 2 tuổi."},
+      {n:53,myth:"Con mọc răng phải cai sữa vì sẽ cắn mẹ.",truth:"Khớp ngậm đúng thì bé bú sẽ không cắn vú mẹ."}
+    ]},
+    {roman:"X", title:"Cho con bú và sức khỏe mẹ", medal:"Mẹ Nhận Phần Thưởng Cho Mẹ", items:[
+      {n:54,myth:"Mẹ gầy cho con bú nhiều sẽ hao sức, không tốt cho mẹ.",truth:"Cho con bú là “phần thưởng sức khỏe” trước mắt và lâu dài cho mẹ."},
+      {n:55,myth:"Cho con bú làm “hư ngực” của mẹ.",truth:"Bú đúng cách, chăm sóc và cai sữa đúng cách giúp bầu vú đầy đặn hơn."},
+      {n:56,myth:"Nứt đầu vú, cương ngực hay viêm tuyến sữa thì không thể cho bú.",truth:"Vẫn có thể khắc phục và tiếp tục cho bú."},
+      {n:57,myth:"Mẹ không được vận động mạnh khi mới sinh hoặc đang cho bú.",truth:"Mẹ cho con bú vẫn có thể tập thể dục thoải mái."},
+      {n:58,myth:"Mẹ không được dùng thuốc khi cho con bú.",truth:"Có nhiều loại thuốc an toàn; mẹ cần được chữa bệnh nhanh để không giảm sữa."},
+      {n:59,myth:"Mẹ cho con bú không được tiêm chủng.",truth:"Mẹ có thể tiêm hầu hết vắc xin khi cần thiết trong thời gian cho bú."},
+      {n:60,myth:"Mẹ không được làm đẹp khi đang cho con bú.",truth:"Chăm sóc bản thân, làm đẹp là việc nên làm."},
+      {n:61,myth:"Cho con bú thì không lo thụ thai.",truth:"Vẫn có thể “dính” thai; cần biện pháp kế hoạch hóa gia đình."},
+      {n:62,myth:"Có thai tiếp theo thì không được cho bé lớn bú nữa.",truth:"Mẹ có thai vẫn có thể nuôi bé lớn hơn bú bình thường."},
+      {n:63,myth:"Mẹ nhiễm HIV không được cho con bú vì sẽ lây nhanh hơn.",truth:"Có góc nhìn mới, đầy nhân văn về HIV và nuôi con sữa mẹ."}
+    ]},
+    {roman:"XI", title:"Chuyện không chỉ của riêng mẹ", medal:"Người Kéo Cả Nhà Vào Cuộc", items:[
+      {n:64,myth:"Nuôi con sữa mẹ hoàn toàn là việc của mẹ, bố không giúp được gì nhiều.",truth:"Đây là trách nhiệm của cả bố và mẹ, cần sự chung vai sát cánh của người bố."},
+      {n:65,myth:"Làm bố mẹ không cần học, mọi người sao mình vậy.",truth:"Bố mẹ phải học để đòi hỏi quyền lợi chính đáng cho con."},
+      {n:66,myth:"Chỉ cần nghe theo bác sĩ vì họ chắc chắn có đủ kiến thức.",truth:"Khoa học sữa mẹ còn rất mới với ngành y Việt Nam — bố mẹ cần chủ động tìm hiểu."},
+      {n:67,myth:"Thông tin trên mạng không đáng tin cậy.",truth:"Nên dựa vào thông tin của các tổ chức uy tín quốc tế như WHO, UNICEF."},
+      {n:68,myth:"Chỉ cần đọc sách này thì sẽ nuôi con sữa mẹ hoàn toàn được.",truth:"Phúc lộc của con nằm trong tay bố mẹ — hiểu lý thuyết thôi chưa đủ, quyết định là ở hành động."}
+    ]}
+  ];
+
+  var TOTAL = CHAPTERS.reduce(function(s,c){return s+c.items.length;},0);
+  var CL_PER_CARD = 1;
+  var CL_PER_CHAPTER = 0;
+
+  var SPRITE_SRC = "../../tep/dbd7a4c8c1092e7c.png";
+
+  var SPRITE_LINES = [
+    "Chương này hơi khó nghe đó — mình từng tự ái vì móng giò không lợi sữa như bà mình vẫn bảo. Nhưng nghe thật vẫn tốt hơn tin nhầm cả đời, đi cùng mình nhé.",
+    "Ngực mình đã âm thầm chuẩn bị sẵn sữa từ tuần 16–20 thai kỳ rồi đó — sớm hơn mình tưởng rất nhiều. Chặng này mình học cách chăm bầu vú đúng cách.",
+    "72 giờ đầu đời quý như vàng — đúng nghĩa đen luôn, vì sữa lúc này người ta gọi là \"sữa vàng đầu tiên\". Đừng để ai vắt bỏ thứ quý giá đó.",
+    "Con không cần ai dạy bú đâu — bản năng tìm vú đã có sẵn trong con từ lúc chào đời. Chặng này mình gỡ rối chuyện khớp ngậm.",
+    "98% mẹ đủ sữa nuôi con hoàn toàn — kể cả sinh đôi đó! Con số này làm mình bất ngờ lần đầu nghe, giờ đến lượt mình khám phá.",
+    "Ngay cả khi con vàng da, câu trả lời vẫn là bú mẹ nhiều hơn — không phải ít đi. Chặng này nói về sữa mẹ và sức khỏe của con.",
+    "Không phải cứ thấy trẻ Tây bổ sung gì thì con mình cũng cần y vậy đâu — cơ địa mỗi nơi mỗi khác. Cùng mình xem kỹ nhé.",
+    "Phân bé đổi màu, đổi nết mỗi ngày — mà lại là dấu hiệu bé đang khỏe, không phải đang bệnh. Chặng này giúp mình bớt hoảng.",
+    "Ăn dặm không phải vì sữa mẹ hết chất đâu — WHO có hẳn 9 nguyên tắc riêng cho việc này. Mình cùng tìm hiểu nhé.",
+    "Cho con bú không lấy đi sức khỏe của mẹ — ngược lại, nó là phần thưởng cho cả hai đó. Đừng quên chăm mình nữa nha.",
+    "Hành trình sữa mẹ chưa bao giờ là chuyện một mình — cả nhà cùng vào cuộc mới trọn vẹn. Đây là chặng cuối, mình sắp xong rồi!"
+  ];
+
+  var STORAGE_KEY = "ngonhan68_progress_v1";
+  var progress = {};
+  try{
+    var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    if(saved && typeof saved === "object") progress = saved;
+  }catch(e){}
+
+  function saveProgress(){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); }catch(e){}
+  }
+
+  function chapterStats(ch){
+    var done=0, believed=0;
+    ch.items.forEach(function(it){
+      var v = progress[it.n];
+      if(v !== undefined){ done++; if(v===true) believed++; }
+    });
+    return {done:done, believed:believed, total:ch.items.length};
+  }
+  function globalStats(){
+    var done=0, believed=0;
+    CHAPTERS.forEach(function(ch){
+      var s = chapterStats(ch); done+=s.done; believed+=s.believed;
+    });
+    return {done:done, believed:believed, total:TOTAL};
+  }
+
+  function completedChapters(){
+    return CHAPTERS.filter(function(ch){
+      var s = chapterStats(ch);
+      return s.done === s.total;
+    });
+  }
+  function clStats(){
+    var g = globalStats();
+    return g.done*CL_PER_CARD + completedChapters().length*CL_PER_CHAPTER;
+  }
+  function medalCount(){
+    return completedChapters().length;
+  }
+
+  function levelFor(done, believed){
+    if(done===0) return {name:"Mẹ Sữa Tân Binh", note:"Chưa lật thẻ nào — cứ chơi thử một chương xem sao!"};
+    var ratio = believed/Math.max(done,1);
+    if(done < 15) return {name:"Mẹ Sữa Đang Dò Đường", note:"Mới bắt đầu hành trình — còn nhiều điều thú vị phía trước."};
+    if(ratio >= 0.45) return {name:"Mẹ Sữa Vừa Tỉnh Ngộ", note:"Bạn từng tin khá nhiều lời truyền miệng — giờ thì đã rõ hơn rồi!"};
+    if(done >= TOTAL) return {name:"Mẹ Sữa Đã Giác Ngộ Trọn Vẹn", note:"Bạn đã đi hết cả 68 ngộ nhận — một hành trình đáng tự hào!"};
+    return {name:"Mẹ Sữa Tỉnh Táo", note:"Bạn đã khá vững kiến thức — tiếp tục khám phá để chắc chắn hơn nữa."};
+  }
+
+  // ---------- state ----------
+  var state = {
+    screen: "home",
+    chapterIdx: 0,
+    cardIdx: 0,
+    revealed: false,
+    lastChoice: null
+  };
+
+  var els = {};
+  ["screen-home","screen-map","screen-play","screen-recap"].forEach(function(id){
+    els[id] = document.getElementById(id);
+  });
+
+  function showScreen(name){
+    state.screen = name;
+    ["screen-home","screen-map","screen-play","screen-recap"].forEach(function(id){
+      els[id].classList.toggle("active", id === "screen-"+name);
+    });
+    window.scrollTo({top:0, behavior:"instant" in window ? "instant" : "auto"});
+  }
+
+  function renderGlobalProgress(){
+    var g = globalStats();
+    document.getElementById("mapProgressLabel").textContent = g.done+"/"+g.total+" đã khám phá";
+    document.getElementById("clValue").textContent = clStats();
+    document.getElementById("medalValue").textContent = medalCount();
+    try{ if(typeof SCORM !== "undefined") SCORM.reportProgress(clStats(), TOTAL, g.done >= g.total); }catch(e){}
+  }
+
+  function floatCL(amount){
+    var host = document.getElementById("clFloatHost");
+    if(!host) return;
+    var span = document.createElement("span");
+    span.className = "cl-float";
+    span.textContent = "+"+amount;
+    host.appendChild(span);
+    setTimeout(function(){ span.remove(); }, 1200);
+  }
+
+  function renderMap(){
+    var list = document.getElementById("chapterList");
+    list.innerHTML = "";
+    CHAPTERS.forEach(function(ch, idx){
+      var s = chapterStats(ch);
+      var card = document.createElement("div");
+      card.className = "chapter-card" + (s.done===s.total ? " done":"");
+      var range = ch.items[0].n === ch.items[ch.items.length-1].n
+        ? ("#"+ch.items[0].n)
+        : ("#"+ch.items[0].n+"–"+ch.items[ch.items.length-1].n);
+      card.innerHTML =
+        '<div class="roman">'+ch.roman+'</div>'+
+        '<div class="chapter-body">'+
+          '<h3>'+ch.title+'</h3>'+
+          '<div class="chapter-meta">'+range+' · '+s.done+'/'+s.total+' thẻ</div>'+
+          '<div class="bar"><i style="width:'+Math.round(s.done/s.total*100)+'%"></i></div>'+
+          (s.done===s.total ? '<div class="medal-name">🏅 '+ch.medal+'</div>' : '')+
+        '</div>'+
+        '<button class="chapter-go" aria-label="Chơi chương '+ch.roman+'">'+(s.done===s.total ? "✓" : "▶")+'</button>';
+      card.addEventListener("click", function(){ openChapter(idx); });
+      list.appendChild(card);
+    });
+    renderGlobalProgress();
+  }
+
+  function renderMedalsGrid(){
+    var grid = document.getElementById("medalGrid");
+    grid.innerHTML = "";
+    CHAPTERS.forEach(function(ch){
+      var s = chapterStats(ch);
+      var unlocked = s.done === s.total;
+      var slot = document.createElement("div");
+      slot.className = "medal-slot" + (unlocked ? "" : " locked");
+      slot.innerHTML =
+        '<div class="m-icon">'+(unlocked ? "🏅" : "🔒")+'</div>'+
+        '<div class="m-roman">Chặng '+ch.roman+'</div>'+
+        '<div class="m-name">'+(unlocked ? ch.medal : "Chưa mở")+'</div>';
+      grid.appendChild(slot);
+    });
+  }
+
+  function openChapter(idx){
+    state.chapterIdx = idx;
+    var ch = CHAPTERS[idx];
+    state.chapterWasComplete = chapterStats(ch).done === ch.items.length;
+    var firstUnanswered = 0;
+    for(var i=0;i<ch.items.length;i++){
+      if(progress[ch.items[i].n] === undefined){ firstUnanswered = i; break; }
+      firstUnanswered = 0;
+    }
+    var allDone = ch.items.every(function(it){ return progress[it.n] !== undefined; });
+    state.cardIdx = allDone ? 0 : firstUnanswered;
+    showScreen("play");
+    renderPlay();
+  }
+
+  function renderPlay(){
+    var ch = CHAPTERS[state.chapterIdx];
+    var item = ch.items[state.cardIdx];
+    document.getElementById("playChapterTitle").textContent = "Chương "+ch.roman+" · "+ch.title;
+    document.getElementById("playSpriteLine").textContent = SPRITE_LINES[state.chapterIdx] || "";
+
+    var dotsWrap = document.getElementById("playDots");
+    dotsWrap.innerHTML = "";
+    ch.items.forEach(function(it, i){
+      var d = document.createElement("div");
+      d.className = "dot" + (i===state.cardIdx ? " current" : (progress[it.n]!==undefined ? " done":""));
+      dotsWrap.appendChild(d);
+    });
+
+    state.revealed = false;
+    document.getElementById("theCard").classList.remove("revealed");
+    document.getElementById("theCard").style.transform = "";
+    document.getElementById("theCard").style.opacity = "1";
+    document.getElementById("flagLeft").style.opacity = "0";
+    document.getElementById("flagRight").style.opacity = "0";
+    document.getElementById("cardTag").textContent = "Ngộ nhận";
+    document.getElementById("cardTag").className = "card-tag tag-myth";
+    document.getElementById("cardNum").textContent = "#"+item.n+" / "+TOTAL;
+    var textEl = document.getElementById("cardText");
+    textEl.textContent = item.myth;
+    textEl.className = "card-text";
+    document.getElementById("frontControls").classList.remove("hidden");
+    document.getElementById("backControls").classList.add("hidden");
+  }
+
+  function chooseAnswer(believed){
+    if(state.revealed) return;
+    var ch = CHAPTERS[state.chapterIdx];
+    var item = ch.items[state.cardIdx];
+    var isNew = progress[item.n] === undefined;
+    progress[item.n] = believed;
+    saveProgress();
+    if(isNew){ floatCL(CL_PER_CARD); sfx("cl"); } else { sfx("tap"); }
+    state.revealed = true;
+    state.lastChoice = believed;
+    document.getElementById("theCard").classList.add("revealed");
+
+    document.getElementById("cardTag").textContent = "Giác ngộ";
+    document.getElementById("cardTag").className = "card-tag tag-truth";
+    var textEl = document.getElementById("cardText");
+    textEl.textContent = item.truth;
+    textEl.className = "card-text truth-text";
+    document.getElementById("frontControls").classList.add("hidden");
+    document.getElementById("backControls").classList.remove("hidden");
+    document.getElementById("choiceEcho").innerHTML = believed
+      ? "Bạn: <b>từng tin điều này 😳</b>"
+      : "Bạn: <b>chưa từng tin đâu 💪</b>";
+
+    renderGlobalProgress();
+  }
+
+  function nextCard(){
+    var ch = CHAPTERS[state.chapterIdx];
+    if(state.cardIdx < ch.items.length - 1){
+      state.cardIdx++;
+      renderPlay();
+    } else {
+      showRecap();
+    }
+  }
+
+  function showRecap(){
+    var ch = CHAPTERS[state.chapterIdx];
+    var s = chapterStats(ch);
+    document.getElementById("recapTitle").textContent = "Xong chương "+ch.roman+"!";
+    document.getElementById("recapDesc").textContent = "“"+ch.title+"” — bạn vừa lật hết "+s.total+" thẻ trong chương này.";
+    document.getElementById("recapBelieved").textContent = s.believed;
+    document.getElementById("recapClear").textContent = (s.total - s.believed);
+
+    var justUnlocked = !state.chapterWasComplete;
+    document.getElementById("medalReveal").classList.toggle("hidden", !justUnlocked);
+    if(justUnlocked){
+      document.getElementById("medalRevealName").textContent = ch.medal;
+      document.getElementById("clEarnedThisChapter").textContent = s.total*CL_PER_CARD + CL_PER_CHAPTER;
+      sfx("medal");
+    }
+
+    var isLast = state.chapterIdx === CHAPTERS.length - 1;
+    document.getElementById("btnNextChapter").textContent = isLast ? "Xem kết quả tổng →" : "Chương tiếp theo →";
+    showScreen("recap");
+    renderGlobalProgress();
+  }
+
+  // ---------- drag / swipe ----------
+  (function initDrag(){
+    var card = document.getElementById("theCard");
+    var startX=0, startY=0, dx=0, dragging=false;
+
+    function onDown(x,y){
+      if(state.revealed) return;
+      dragging = true; startX=x; startY=y; dx=0;
+      card.style.transition = "none";
+    }
+    function onMove(x,y){
+      if(!dragging) return;
+      dx = x - startX;
+      var dy = y - startY;
+      if(Math.abs(dy) > Math.abs(dx)*1.4) return;
+      var rot = dx/18;
+      card.style.transform = "translateX("+dx+"px) rotate("+rot+"deg)";
+      var leftFlag = document.getElementById("flagLeft");
+      var rightFlag = document.getElementById("flagRight");
+      var t = Math.min(Math.abs(dx)/80, 1);
+      if(dx < 0){ leftFlag.style.opacity = t; rightFlag.style.opacity = 0; }
+      else { rightFlag.style.opacity = t; leftFlag.style.opacity = 0; }
+    }
+    function onUp(){
+      if(!dragging) return;
+      dragging = false;
+      card.style.transition = "transform .25s ease, opacity .25s ease";
+      if(Math.abs(dx) > 90){
+        var goLeft = dx < 0;
+        card.style.transform = "translateX("+(goLeft?-500:500)+"px) rotate("+(goLeft?-20:20)+"deg)";
+        card.style.opacity = "0";
+        setTimeout(function(){ chooseAnswer(goLeft); }, 180);
+      } else {
+        card.style.transform = "";
+        document.getElementById("flagLeft").style.opacity = "0";
+        document.getElementById("flagRight").style.opacity = "0";
+      }
+      dx = 0;
+    }
+
+    card.addEventListener("mousedown", function(e){ onDown(e.clientX, e.clientY); });
+    window.addEventListener("mousemove", function(e){ onMove(e.clientX, e.clientY); });
+    window.addEventListener("mouseup", onUp);
+
+    card.addEventListener("touchstart", function(e){
+      var t = e.touches[0]; onDown(t.clientX, t.clientY);
+    }, {passive:true});
+    card.addEventListener("touchmove", function(e){
+      var t = e.touches[0]; onMove(t.clientX, t.clientY);
+    }, {passive:true});
+    card.addEventListener("touchend", onUp);
+  })();
+
+  // ---------- results modal ----------
+  function openResults(){
+    var g = globalStats();
+    var lvl = levelFor(g.done, g.believed);
+    document.getElementById("modalLevel").textContent = lvl.name;
+    document.getElementById("modalHeadline").innerHTML = "Mẹ Sữa đã chạm "+g.done+" Sự thật!<br>Bạn từng ngộ nhận "+g.believed+" điều!";
+    document.getElementById("modalSub").textContent = lvl.note;
+    document.getElementById("modalBelieved").textContent = g.believed;
+    document.getElementById("modalCL").textContent = clStats();
+    document.getElementById("modalMedals").textContent = medalCount();
+    document.getElementById("leadForm").classList.remove("hidden");
+    document.getElementById("thanksBox").classList.add("hidden");
+    document.getElementById("resultsOverlay").classList.remove("hidden");
+  }
+  function closeResults(){
+    document.getElementById("resultsOverlay").classList.add("hidden");
+  }
+
+  function certCode(){
+    try{
+      var existing = localStorage.getItem("ngonhan68_cert_code");
+      if(existing) return existing;
+      var code = "CL-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,5).toUpperCase();
+      localStorage.setItem("ngonhan68_cert_code", code);
+      return code;
+    }catch(e){
+      return "CL-"+Date.now().toString(36).toUpperCase();
+    }
+  }
+
+  var PLAYER_NAME_KEY = "ngonhan68_player_name";
+  var state_playerName = "";
+  try{ state_playerName = localStorage.getItem(PLAYER_NAME_KEY) || ""; }catch(e){}
+
+  // ---------- wiring ----------
+  document.getElementById("homePlayerName").value = state_playerName;
+  document.getElementById("btnStart").addEventListener("click", function(){
+    state_playerName = document.getElementById("homePlayerName").value.trim();
+    try{ localStorage.setItem(PLAYER_NAME_KEY, state_playerName); }catch(e){}
+    var leadNameEl = document.getElementById("leadName");
+    if(leadNameEl && !leadNameEl.value) leadNameEl.value = state_playerName;
+    showScreen("map"); renderMap();
+  });
+  document.getElementById("btnBackToMap").addEventListener("click", function(){
+    showScreen("map"); renderMap();
+  });
+  document.getElementById("btnRecapToMap").addEventListener("click", function(){
+    showScreen("map"); renderMap();
+  });
+  document.getElementById("btnSeeResults").addEventListener("click", openResults);
+  document.getElementById("btnCloseModal").addEventListener("click", closeResults);
+  document.getElementById("resultsOverlay").addEventListener("click", function(e){
+    if(e.target === this) closeResults();
+  });
+
+  document.getElementById("btnOpenMedals").addEventListener("click", function(){
+    renderMedalsGrid();
+    document.getElementById("medalsOverlay").classList.remove("hidden");
+  });
+  document.getElementById("btnCloseMedals").addEventListener("click", function(){
+    document.getElementById("medalsOverlay").classList.add("hidden");
+  });
+  document.getElementById("medalsOverlay").addEventListener("click", function(e){
+    if(e.target === this) this.classList.add("hidden");
+  });
+
+  document.getElementById("btnBelieved").addEventListener("click", function(){ chooseAnswer(true); });
+  document.getElementById("btnNotBelieved").addEventListener("click", function(){ chooseAnswer(false); });
+  document.getElementById("btnContinue").addEventListener("click", nextCard);
+
+  document.getElementById("btnNextChapter").addEventListener("click", function(){
+    var isLast = state.chapterIdx === CHAPTERS.length - 1;
+    if(isLast){ showScreen("map"); renderMap(); openResults(); }
+    else { openChapter(state.chapterIdx + 1); }
+  });
+
+  document.getElementById("btnSendLead").addEventListener("click", function(){
+    var name = document.getElementById("leadName").value.trim();
+    var zalo = document.getElementById("leadZalo").value.trim();
+    var email = document.getElementById("leadEmail").value.trim();
+    if(!name){ document.getElementById("leadName").focus(); return; }
+    if(!zalo){ document.getElementById("leadZalo").focus(); return; }
+    if(!email){ document.getElementById("leadEmail").focus(); return; }
+    var g = globalStats();
+    var now = new Date();
+    var code = certCode();
+    try{
+      var leads = JSON.parse(localStorage.getItem("ngonhan68_leads_v1") || "[]");
+      leads.push({name:name, zalo:zalo, email:email, believed:g.believed, done:g.done, cl:clStats(), medals:medalCount(), code:code, ts:now.getTime()});
+      localStorage.setItem("ngonhan68_leads_v1", JSON.stringify(leads));
+    }catch(e){}
+
+    document.getElementById("certName").textContent = name;
+    document.getElementById("certCL").textContent = clStats();
+    document.getElementById("certCode").textContent = code;
+    document.getElementById("certTime").textContent = now.toLocaleString("vi-VN", {dateStyle:"long", timeStyle:"short"});
+
+    document.getElementById("leadForm").classList.add("hidden");
+    document.getElementById("thanksBox").classList.remove("hidden");
+  });
+
+  // ---------- ÂM THANH — sinh trực tiếp bằng Web Audio, mặc định tắt ----------
+  var SOUND_KEY = "ngonhan68_am";
+  var soundOn = false;
+  try{ soundOn = localStorage.getItem(SOUND_KEY) === "1"; }catch(e){}
+  var actx = null;
+  function ensureAudio(){
+    if(!soundOn) return null;
+    try{
+      if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if(actx.state === "suspended") actx.resume();
+      return actx;
+    }catch(e){ return null; }
+  }
+  function tone(ctx, freq, startAt, dur, gainVal){
+    try{
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + startAt);
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime + startAt);
+      gain.gain.exponentialRampToValueAtTime(gainVal, ctx.currentTime + startAt + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + startAt + dur);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + startAt);
+      osc.stop(ctx.currentTime + startAt + dur + 0.03);
+    }catch(e){}
+  }
+  function sfx(type){
+    var ctx = ensureAudio();
+    if(!ctx) return;
+    if(type === "tap"){
+      tone(ctx, 440, 0, 0.09, 0.05);
+    } else if(type === "cl"){
+      tone(ctx, 1320, 0, 0.07, 0.05);
+      tone(ctx, 1760, 0.06, 0.09, 0.06);
+    } else if(type === "medal"){
+      tone(ctx, 523, 0, 0.16, 0.05);
+      tone(ctx, 659, 0.09, 0.16, 0.05);
+      tone(ctx, 784, 0.18, 0.16, 0.05);
+      tone(ctx, 1047, 0.27, 0.26, 0.06);
+    }
+  }
+  var btnSoundEl = document.getElementById("btnSound");
+  function refreshSoundBtn(){
+    if(!btnSoundEl) return;
+    btnSoundEl.textContent = soundOn ? "🔊" : "🔇";
+    btnSoundEl.classList.toggle("on", soundOn);
+  }
+  refreshSoundBtn();
+  if(btnSoundEl){
+    btnSoundEl.addEventListener("click", function(){
+      soundOn = !soundOn;
+      try{ localStorage.setItem(SOUND_KEY, soundOn ? "1" : "0"); }catch(e){}
+      refreshSoundBtn();
+      if(soundOn) ensureAudio();
+    });
+  }
+  document.addEventListener("click", function(e){
+    var btn = e.target.closest && e.target.closest("button");
+    if(!btn) return;
+    if(btn.id === "btnBelieved" || btn.id === "btnNotBelieved" || btn.id === "btnSound") return;
+    sfx("tap");
+  });
+
+  // ---------- SCORM 1.2 / 2004 adapter ----------
+  var SCORM = (function(){
+    var api = null, version = null, initialized = false;
+    function findAPI(win){
+      var tries = 0;
+      while(win && tries < 500){
+        try{
+          if(win.API) return {api: win.API, version: "1.2"};
+          if(win.API_1484_11) return {api: win.API_1484_11, version: "2004"};
+        }catch(e){ return null; }
+        var next;
+        try{ next = (win.parent && win.parent !== win) ? win.parent : null; }catch(e){ next = null; }
+        if(!next) break;
+        win = next;
+        tries++;
+      }
+      return null;
+    }
+    function locate(){
+      var found = null;
+      try{ found = findAPI(window); }catch(e){ found = null; }
+      if(!found){
+        try{ if(window.opener) found = findAPI(window.opener); }catch(e){ found = null; }
+      }
+      if(found){ api = found.api; version = found.version; return true; }
+      return false;
+    }
+    function init(){
+      if(!locate()) return false;
+      try{
+        initialized = version === "1.2"
+          ? (api.LMSInitialize("") === "true" || api.LMSInitialize("") === true)
+          : (api.Initialize("") === "true" || api.Initialize("") === true);
+      }catch(e){ initialized = false; }
+      return initialized;
+    }
+    function setValue(key, val){
+      if(!initialized) return;
+      try{ version === "1.2" ? api.LMSSetValue(key, String(val)) : api.SetValue(key, String(val)); }catch(e){}
+    }
+    function commit(){
+      if(!initialized) return;
+      try{ version === "1.2" ? api.LMSCommit("") : api.Commit(""); }catch(e){}
+    }
+    function finish(){
+      if(!initialized) return;
+      try{ version === "1.2" ? api.LMSFinish("") : api.Terminate(""); }catch(e){}
+    }
+    function reportProgress(raw, max, completed){
+      if(!initialized) return;
+      if(version === "1.2"){
+        setValue("cmi.core.score.min", 0);
+        setValue("cmi.core.score.max", max);
+        setValue("cmi.core.score.raw", raw);
+        setValue("cmi.core.lesson_status", completed ? "completed" : "incomplete");
+      } else {
+        setValue("cmi.score.min", 0);
+        setValue("cmi.score.max", max);
+        setValue("cmi.score.raw", raw);
+        setValue("cmi.completion_status", completed ? "completed" : "incomplete");
+        if(completed) setValue("cmi.success_status", "passed");
+      }
+      commit();
+    }
+    return {init:init, reportProgress:reportProgress, finish:finish, isActive:function(){return initialized;}};
+  })();
+  try{ SCORM.init(); }catch(e){}
+  window.addEventListener("beforeunload", function(){ try{ SCORM.finish(); }catch(e){} });
+
+  // ---------- sprite images ----------
+  document.querySelectorAll(".sprite-avatar, .card-sprite-badge img").forEach(function(img){
+    img.src = SPRITE_SRC;
+  });
+
+  // ---------- hot reload support ----------
+  function snapshotState(){ return {progress: progress}; }
+  function bootFrom(data){
+    if(data && data.progress) progress = data.progress;
+    renderGlobalProgress();
+  }
+  if(window.claude && window.claude.hot){
+    window.claude.hot.snapshot(snapshotState);
+    window.claude.hot.ready ? window.claude.hot.ready(bootFrom) : bootFrom(window.claude.hot.data || {});
+  } else {
+    renderGlobalProgress();
+  }
+})();
+</script>

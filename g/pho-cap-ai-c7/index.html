@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phổ Cập AI — Chặng 7: Trợ Lý Biết Việc Nhà | Vườn Game-học Vietwise</title>
+<!--
+  PHỔ CẬP AI — LEVEL 3 "Tác Tạo Cùng AI" — CHẶNG 7 · "Trợ Lý Biết Việc Nhà"
+  File NGUỒN của một chặng: chỉ chứa phần RIÊNG (markup 9 màn + JS nội dung). Phần dùng chung do build.py chèn vào
+  chỗ giữ STYLE và ENGINE. Đừng mở thẳng file này; mở file đã dựng.
+  Theo DE-XUAT-LEVEL-2-3.md mục 4 (chị Hồng duyệt 30/09/2026, cho phép nêu tên công cụ; chuyện thật của chị
+  ở màn chứng minh: các skill trong repo này). Tên tính năng "trợ lý riêng" ghi kèm "tính tới 2026".
+-->
+<style>
+@font-face{font-family:'BVP';font-style:normal;font-weight:400;font-display:swap;src:url(../../tep/f1ab404ea60c33fa.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'BVP';font-style:normal;font-weight:400;font-display:swap;src:url(../../tep/312fd8b5df050590.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'BVP';font-style:normal;font-weight:700;font-display:swap;src:url(../../tep/d2679bb511c420a3.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'BVP';font-style:normal;font-weight:700;font-display:swap;src:url(../../tep/a60e689cb4455252.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'PFD';font-style:normal;font-weight:700 900;font-display:swap;src:url(../../tep/e510419bc627aadc.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'PFD';font-style:normal;font-weight:700 900;font-display:swap;src:url(../../tep/daeff530b773fd9e.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --blue:#0018F9; --vang:#F9C12D; --cam:#F96726; --kem:#FFFEF3; --do:#DF0000; --xanh:#4E9F2E;
+  --font:'BVP','Be Vietnam Pro','Segoe UI',-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;
+  --tieu:'PFD','Playfair Display','Cambria','Times New Roman',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{background:var(--blue)}
+body{margin:0;background:var(--blue);font-family:var(--font);color:var(--kem);min-height:100vh;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 60px}
+
+/* ── THANH TRẠNG THÁI ── */
+.hud{position:sticky;top:0;z-index:50;background:rgba(0,24,249,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(249,193,45,.35);padding:9px 16px;margin:0 0 18px}
+.hud-logo-wrap{display:flex;justify-content:center;margin-bottom:6px}
+.hud-logo{height:22px;width:auto;display:block;background:var(--kem);border-radius:5px;padding:2px 6px}
+.hud-row{display:flex;gap:10px;align-items:center;justify-content:space-between;max-width:648px;margin:0 auto}
+.hud-item{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;letter-spacing:.3px;white-space:nowrap}
+.hud-item .num{font-family:var(--tieu);font-size:17px;color:var(--vang);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.hud-item .num.pop{transform:scale(1.55)}
+.nut-am{background:none;border:none;color:var(--vang);font-size:15px;cursor:pointer;padding:2px 4px;line-height:1;opacity:.85}
+.nut-am:hover{opacity:1}
+.lai-bar{flex:1;max-width:110px;height:7px;border-radius:99px;background:rgba(255,254,243,.18);overflow:hidden}
+.lai-fill{height:100%;width:20%;border-radius:99px;background:var(--vang);transition:width .8s ease}
+
+/* ── THANH 5 CHẶNG ── */
+.pway{display:flex;gap:5px;margin:0 0 22px}
+.pway div{flex:1;text-align:center;font-size:10px;letter-spacing:.4px;color:rgba(255,254,243,.45);
+  padding:7px 2px 6px;border-top:2px solid rgba(255,254,243,.2);font-weight:700}
+.pway div.on{color:var(--vang);border-top-color:var(--vang)}
+.pway div.done{color:rgba(249,193,45,.65);border-top-color:rgba(249,193,45,.5)}
+
+/* ── MÀN ── */
+.man{animation:vao .5s ease}
+@keyframes vao{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;background:rgba(249,193,45,.14);border:1px solid rgba(249,193,45,.45);
+  color:var(--vang);font-size:11px;font-weight:700;letter-spacing:.8px;padding:5px 12px;border-radius:99px;margin-bottom:14px}
+h1{font-family:var(--tieu);font-size:clamp(27px,6.4vw,40px);line-height:1.16;margin:0 0 14px;font-weight:900}
+h2{font-family:var(--tieu);font-size:clamp(22px,4.8vw,29px);line-height:1.24;margin:0 0 13px;font-weight:700}
+p{font-size:16px;line-height:1.72;margin:0 0 15px;color:rgba(255,254,243,.94)}
+.nho{font-size:14px;color:rgba(255,254,243,.7);line-height:1.62}
+em.hl{font-style:normal;color:var(--vang);font-weight:700}
+ul.ds{margin:0 0 15px;padding-left:22px}
+ul.ds li{font-size:15.5px;line-height:1.65;margin-bottom:7px}
+
+/* ── NÚT ── */
+.btn{display:inline-block;background:var(--cam);color:var(--kem);border:none;font-family:var(--font);
+  font-size:16px;font-weight:700;letter-spacing:.2px;padding:15px 30px;border-radius:11px;cursor:pointer;margin-top:8px;
+  box-shadow:0 5px 0 rgba(0,0,0,.28);transition:transform .12s,box-shadow .12s,background .15s,color .15s}
+.btn:hover{background:var(--vang);color:var(--blue)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.btn.phu{font-size:14px;padding:11px 20px;box-shadow:0 3px 0 rgba(0,0,0,.28)}
+.btn.phu:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.hang{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+
+/* ── LỰA CHỌN ── */
+.chon{display:block;width:100%;text-align:left;background:var(--cam);border:1.5px solid rgba(255,254,243,.35);
+  color:var(--kem);font-family:var(--font);font-size:15.5px;line-height:1.55;padding:15px 17px;border-radius:11px;
+  margin-bottom:10px;cursor:pointer;transition:.18s}
+.chon:hover:not(:disabled){background:var(--vang);color:var(--blue);border-color:var(--vang);transform:translateX(3px)}
+.chon:disabled{cursor:default}
+.chon.dung{background:var(--xanh);border-color:var(--kem)}
+.chon.sai{background:var(--do);color:rgba(255,254,243,.85);border-color:rgba(255,254,243,.3)}
+.chon.picked{background:var(--vang);color:var(--blue);border-color:var(--kem)}
+
+/* ── PHẢN HỒI (học ngay trong game) ── */
+.phanhoi{background:var(--kem);color:var(--blue);border-radius:13px;padding:19px 20px 19px 66px;margin-top:14px;
+  animation:vao .4s ease;border-left:5px solid var(--cam);position:relative}
+.phanhoi::before{content:'';position:absolute;left:8px;top:14px;width:48px;height:48px;
+  background:url(../../tep/198dcf6a734fc51e.png) center/contain no-repeat}
+.phanhoi .dau{font-family:var(--tieu);font-size:17px;font-weight:700;color:var(--cam);margin-bottom:9px;display:flex;align-items:center;gap:8px}
+.phanhoi p{color:var(--blue);font-size:15px;line-height:1.68;margin:0 0 11px}
+.phanhoi p:last-of-type{margin-bottom:0}
+.phanhoi ul{margin:0 0 11px;padding-left:20px;color:var(--blue);font-size:15px;line-height:1.6}
+.phanhoi .thuong{display:inline-block;background:var(--blue);color:var(--vang);font-size:12px;font-weight:700;
+  letter-spacing:.4px;padding:5px 12px;border-radius:99px;margin-top:9px}
+.phanhoi .loi-loi{font-family:var(--tieu);font-size:17.5px;line-height:1.5;color:var(--cam);font-weight:700}
+.phanhoi .mau{background:rgba(0,24,249,.07);border:1px dashed rgba(0,24,249,.35);border-radius:9px;padding:12px 14px;
+  font-size:14.5px;line-height:1.6;color:var(--blue);margin:8px 0 11px;white-space:pre-wrap}
+@media (max-width:420px){.phanhoi{padding-left:20px;padding-top:62px}.phanhoi::before{left:14px;top:10px}}
+
+/* ── 4 LÁ BÀI ÚP ── */
+.bai-luoi{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
+.bai{position:relative;aspect-ratio:1/1.62;min-height:300px;perspective:900px;cursor:pointer;background:none;border:none;padding:0}
+.bai-trong{position:relative;width:100%;height:100%;transition:transform .65s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.bai.lat .bai-trong{transform:rotateY(180deg)}
+.mat{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;padding:13px;text-align:center}
+.mat-truoc{background:var(--cam);border:2px solid rgba(249,193,45,.6);gap:9px}
+.mat-truoc .vien{position:absolute;inset:7px;border:1px solid rgba(255,254,243,.4);border-radius:10px;pointer-events:none}
+.mat-truoc .nv-bia{height:56%;aspect-ratio:1;min-height:120px;background:url(../../tep/d8a244fe9b11e540.png) center/contain no-repeat;filter:drop-shadow(0 4px 11px rgba(0,0,0,.35))}
+.mat-truoc .nhan{font-size:13px;letter-spacing:.4px;color:var(--kem);font-weight:700}
+.mat-sau{background:var(--kem);color:var(--blue);transform:rotateY(180deg);border:2px solid var(--vang);justify-content:center;gap:10px;overflow:auto;padding:18px 15px}
+.mat-sau .bieu{font-size:34px;flex:none;line-height:1}
+.mat-sau .ten{font-family:var(--tieu);font-size:18px;font-weight:700;color:var(--cam);line-height:1.2;flex:none}
+.mat-sau .mo{font-size:14px;line-height:1.58;color:var(--blue)}
+.bai.lat{cursor:default}
+
+/* ── TÚI CHÂU NGỌC ── */
+.tui{display:flex;gap:7px;justify-content:center;margin:16px 0 4px;min-height:34px;flex-wrap:wrap}
+.ngoc{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;
+  background:var(--vang);box-shadow:0 0 14px rgba(249,193,45,.6),inset 0 0 0 2px rgba(255,255,255,.5);animation:roi .55s cubic-bezier(.3,1.5,.5,1)}
+.ngoc.trong{background:rgba(255,254,243,.08);box-shadow:none;border:1.5px dashed rgba(249,193,45,.4)}
+@keyframes roi{from{opacity:0;transform:translateY(-22px) scale(.3)}to{opacity:1;transform:none}}
+
+/* ── HỘP / TRÍCH ── */
+.hop{background:rgba(78,159,46,.3);border:1px solid rgba(249,193,45,.4);border-radius:13px;padding:18px 19px;margin:16px 0}
+.hop .nhan-hop{font-size:11px;letter-spacing:1.2px;color:var(--vang);font-weight:700;margin-bottom:9px}
+.hop p{font-size:15px}
+.hop.khoa{background:rgba(255,254,243,.06);border-style:dashed;opacity:.85}
+.trich{font-family:var(--tieu);font-size:19px;line-height:1.5;color:var(--vang);font-style:italic;border-left:3px solid var(--vang);padding-left:16px;margin:16px 0}
+.so-lon{font-family:var(--tieu);font-size:clamp(40px,10vw,62px);font-weight:900;color:var(--vang);line-height:1;text-align:center;margin:6px 0 4px}
+.cot4{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:14px 0}
+.cot4 div{background:rgba(255,254,243,.08);border:1px solid rgba(249,193,45,.35);border-radius:11px;padding:12px 13px;font-size:14px;line-height:1.5}
+.cot4 b{display:block;color:var(--vang);font-size:15px;margin-bottom:3px}
+
+/* ── Ô VIẾT / FORM ── */
+textarea{width:100%;background:var(--kem);border:2px solid rgba(249,193,45,.6);border-radius:11px;padding:14px;
+  font-family:var(--font);font-size:15.5px;color:var(--blue);line-height:1.6}
+textarea{resize:vertical;min-height:88px}
+textarea:focus{outline:none;border-color:var(--vang)}
+
+/* ── HUY HIỆU ── */
+.huy{text-align:center;padding:26px 20px;background:rgba(249,193,45,.1);border-radius:18px;margin:8px 0 4px}
+.huy .vong{width:118px;height:118px;margin:0 auto 15px;border-radius:50%;background:var(--vang);display:flex;align-items:center;
+  justify-content:center;font-size:54px;box-shadow:0 0 42px rgba(249,193,45,.6),inset 0 0 0 5px rgba(255,255,255,.45);animation:hien 1s cubic-bezier(.3,1.4,.5,1)}
+@keyframes hien{from{transform:scale(.2) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+.huy .ten-huy{font-family:var(--tieu);font-size:25px;font-weight:900;color:var(--vang);margin-bottom:7px}
+
+/* ── LỌ YÊU THƯƠNG (cuối mỗi chặng) ── */
+.lo-khung{background:rgba(255,254,243,.08);border:1.5px solid rgba(249,193,45,.45);border-radius:16px;padding:18px 18px 16px;margin:8px 0 4px}
+.lo-hang{display:flex;gap:18px;align-items:center}
+.lo{position:relative;width:96px;height:124px;flex:none}
+.lo .nap{position:absolute;top:0;left:18px;right:18px;height:14px;background:var(--cam);border-radius:5px 5px 2px 2px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.lo .than{position:absolute;top:12px;left:0;right:0;bottom:0;border:3px solid var(--kem);border-radius:14px 14px 28px 28px;overflow:hidden;background:rgba(255,254,243,.06)}
+.lo .nuoc{position:absolute;left:0;right:0;bottom:0;height:0%;background:var(--vang);transition:height 1s cubic-bezier(.3,1.2,.5,1)}
+.lo .nuoc::before{content:'';position:absolute;top:-6px;left:0;right:0;height:12px;background:rgba(255,255,255,.35);border-radius:50%}
+.lo .tim{position:absolute;left:0;right:0;top:44%;text-align:center;font-size:30px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+.lo-chu{flex:1}
+.lo-chu .so{font-family:var(--tieu);font-size:26px;font-weight:900;color:var(--vang);line-height:1.1}
+.lo-chu .so small{font-family:var(--font);font-size:13px;font-weight:700;color:rgba(255,254,243,.8)}
+.lo-nut{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.lo-nut .btn{margin-top:0;font-size:14px;padding:11px 16px}
+.lo-roi{position:absolute;left:50%;top:-10px;font-size:18px;animation:loroi .9s ease-in forwards;pointer-events:none}
+@keyframes loroi{from{opacity:1;transform:translate(-50%,0) scale(.6)}to{opacity:0;transform:translate(-50%,90px) scale(1)}}
+
+/* ── PHÁO HOA ── */
+.phao{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
+.hat{position:absolute;width:9px;height:9px;border-radius:2px;animation:bay 1.5s ease-out forwards}
+@keyframes bay{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(115vh) rotate(650deg)}}
+
+hr.ngan{border:none;border-top:1px solid rgba(249,193,45,.3);margin:22px 0}
+.giua{text-align:center}
+
+/* ── NHÂN VẬT DẪN ĐƯỜNG ── */
+.nv-thoai{display:flex;gap:13px;align-items:flex-start;margin:18px 0;background:rgba(255,254,243,.08);
+  border:1.5px solid rgba(249,193,45,.4);border-radius:16px;padding:15px 16px 15px 13px}
+.nv-thoai .nv{width:78px;height:78px;flex:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35));background-size:contain;background-position:center;background-repeat:no-repeat}
+.nv-thoai .loi{flex:1;font-size:15px;line-height:1.68;color:rgba(255,254,243,.95);padding-top:4px}
+.nv-thoai .loi strong{color:var(--vang)}
+.nv-duoc{background-image:url(../../tep/6288a39b3b758785.png)}
+.nv-guong{background-image:url(../../tep/fe19cd5494278f38.png)}
+.nv-ngoc{background-image:url(../../tep/f2364c445c5520ef.png)}
+.nv-cup{background-image:url(../../tep/ec6b2a6c3f7d67e9.png)}
+.nv-hoi{background-image:url(../../tep/d8a244fe9b11e540.png)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="phao" id="phao"></div>
+
+<div class="hud">
+  <div class="hud-logo-wrap"><img class="hud-logo" src="../../tep/c8d8b290218803f7.png" alt="VietWise – Vườn Game-học"></div>
+  <div class="hud-row">
+    <div class="hud-item">💎 <span class="num" id="cl">0</span> châu lộc</div>
+    <div class="hud-item" title="Mức cầm lái của bạn">🧭 <div class="lai-bar"><div class="lai-fill" id="lai"></div></div></div>
+    <button class="nut-am" id="nut-am" onclick="doiAm()" title="Bật âm thanh">🔇</button>
+    <div class="hud-item" id="hud-ngoc" hidden title="Châu ngọc đã lật">💠 <span class="num" id="ngocso">0</span>/4</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="pway" id="pway">
+  <div data-p="1">Mục đích</div>
+  <div data-p="2">Nguồn lực</div>
+  <div data-p="3">Quy luật</div>
+  <div data-p="4">Tạo kết quả</div>
+  <div data-p="5">Thịnh vượng</div>
+</div>
+
+<!-- ══ MÀN 0 · TRIỆU TẬP ══ -->
+<div class="man" id="m0">
+  <div class="tag">Phổ cập AI · Level 3 · Chặng 7</div>
+  <h1>Trợ Lý Biết Việc Nhà</h1>
+  <div class="nv-thoai"><div class="nv nv-duoc"></div><div class="loi">Level 3 là level <strong>tác tạo</strong>: bạn không chỉ dùng AI nữa, bạn làm ra một thứ của mình. Thứ đầu tiên: một trợ lý riêng, biết sẵn việc nhà bạn, để bạn thôi kể lại từ đầu mỗi lần hỏi.</div></div>
+  <p>Chào bạn, <em class="hl">Game-thủ-minh-triết</em>.</p>
+  <p>Ở Level 2, bạn đã có "kho riêng" — một đoạn dán vào đầu cuộc trò chuyện. Nhưng có một điều phiền phức: mỗi lần mở cuộc trò chuyện mới, lại phải dán lại. Có cách làm <strong>một lần cho mãi mãi</strong>: dựng một trợ lý riêng — nó nhớ sẵn nhà bạn, luật của bạn, giọng của bạn.</p>
+  <p>Nhiệm vụ chặng này không phải học lập trình. Là <em class="hl">viết một bản hướng dẫn bằng tiếng Việt</em> cho một người giúp việc ảo — đúng như bạn dặn dò một người mới vào nhà.</p>
+  <div class="hop">
+    <div class="nhan-hop">Nhiệm vụ chặng 7</div>
+    <p style="margin:0">Tìm đủ <strong>4 viên châu ngọc</strong> — bốn phần của một bản hướng dẫn trợ lý — viết bản hướng dẫn cho trợ lý đầu tiên của nhà mình, và nhận huy hiệu <strong>Người Dựng Trợ Lý</strong>.</p>
+  </div>
+  <p class="nho">Mình gọi bạn là gì cho thân mật?</p>
+  <textarea id="ten" placeholder="Tên bạn muốn được gọi trong game..." style="min-height:52px"></textarea>
+  <div class="hang"><button class="btn" onclick="datTen()">Nhận nhiệm vụ →</button></div>
+</div>
+
+<!-- ══ MÀN 1 · ĐÁNH THỨC ══ -->
+<div class="man" id="m1" hidden>
+  <div class="tag">Mục đích · Đánh thức</div>
+  <h2>Câu đố mở màn</h2>
+  <p id="chao1"></p>
+  <p>Mỗi lần hỏi AI về chuyện nhà, bạn phải kể lại: con mấy tuổi, kiêng gì, bán gì, giọng thế nào. Mỗi lần kể mất chừng một phút.</p>
+  <p><strong>Theo bạn, một tháng bạn kể lại chuyện nhà mình cho AI bao nhiêu lần?</strong></p>
+  <div id="dapan1">
+    <button class="chon" onclick="doan1(this,0)">Vài lần — mình đâu hỏi nhiều</button>
+    <button class="chon" onclick="doan1(this,1)">Chừng mười lần</button>
+    <button class="chon" onclick="doan1(this,2)">Mỗi lần mở cuộc trò chuyện mới là một lần — dễ vài chục lần</button>
+  </div>
+  <div id="ph1"></div>
+</div>
+
+<!-- ══ MÀN 2 · SOI GƯƠNG ══ -->
+<div class="man" id="m2" hidden>
+  <div class="tag">Mục đích · Soi gương</div>
+  <div class="nv-thoai"><div class="nv nv-guong"></div><div class="loi">Không có đúng sai ở màn này. <strong>Cứ soi cho thật</strong>: bạn đã nghe tới chuyện "trợ lý riêng" chưa?</div></div>
+  <h2>Bạn đang ở đâu với chuyện trợ lý riêng?</h2>
+  <p class="nho">"Trợ lý riêng" là một cửa trong ứng dụng AI, nơi bạn viết sẵn hướng dẫn và dán sẵn tài liệu, rồi đặt tên — lần sau mở lên là nó đã biết nhà bạn. Tính tới 2026: ChatGPT gọi là GPT, Gemini gọi là Gem, Claude gọi là Project.</p>
+  <div id="dapan2">
+    <button class="chon" onclick="soi(this,1)">Chưa biết có thứ đó</button>
+    <button class="chon" onclick="soi(this,2)">Có nghe, nhưng nghĩ chỉ dân kỹ thuật làm được</button>
+    <button class="chon" onclick="soi(this,3)">Thử dựng một cái rồi bỏ, vì không thấy khác gì</button>
+    <button class="chon" onclick="soi(this,4)">Đang có một trợ lý riêng dùng mỗi tuần</button>
+  </div>
+  <div id="ph2"></div>
+</div>
+
+<!-- ══ MÀN 3 · PHÁ VỠ NHẬN THỨC CŨ ══ -->
+<div class="man" id="m3" hidden>
+  <div class="tag">Mục đích · Phá vỡ nhận thức cũ</div>
+  <h2>Hai điều rất nhiều người vẫn đang tin</h2>
+  <p><strong>Điều thứ nhất: "Dựng trợ lý riêng là phải biết lập trình."</strong></p>
+  <p class="nho">Đúng hay sai? Chọn sai cũng có châu lộc — chỗ sai mới là chỗ học được nhiều nhất.</p>
+  <div id="dapan3">
+    <button class="chon" onclick="pha(this,false)">Đúng — chuyện đó là của dân kỹ thuật</button>
+    <button class="chon" onclick="pha(this,true)">Sai — trợ lý riêng dựng bằng một bản hướng dẫn tiếng Việt, như dặn người giúp việc mới</button>
+  </div>
+  <div id="ph3"></div>
+
+  <div id="pha2" hidden>
+    <hr class="ngan">
+    <p><strong>Điều thứ hai: "Một trợ lý thật giỏi thì làm được hết mọi việc trong nhà."</strong></p>
+    <div id="dapan3b">
+      <button class="chon" onclick="phaB(this,false)">Đúng — dựng một cái cho gọn</button>
+      <button class="chon" onclick="phaB(this,true)">Sai — mỗi trợ lý một việc: trợ lý bếp, trợ lý bán hàng, trợ lý học cùng con</button>
+    </div>
+    <div id="ph3b"></div>
+  </div>
+</div>
+
+<!-- ══ MÀN 4 · GIẢI MÃ · 4 LÁ BÀI ══ -->
+<div class="man" id="m4" hidden>
+  <div class="tag">Nguồn lực · Giải mã bản chất</div>
+  <div class="nv-thoai"><div class="nv nv-ngoc"></div><div class="loi">Nguồn lực chặng này là <strong>bốn phần của một bản hướng dẫn trợ lý</strong>. Nhìn kỹ sẽ thấy: đó là bốn ô của chặng 2, viết sẵn một lần.</div></div>
+  <h2>Bốn lá bài úp</h2>
+  <p>Bốn phần của một bản hướng dẫn trợ lý. <em class="hl">Lật từng lá bài lên</em> — mỗi lá lật ra là một viên châu ngọc rơi vào túi bạn.</p>
+  <div class="bai-luoi" id="luoi"></div>
+  <div class="tui" id="tui"></div>
+  <p class="giua nho" id="dem-bai">0 / 4 viên châu ngọc</p>
+  <div id="ph4"></div>
+</div>
+
+<!-- ══ MÀN 5 · NIỀM TIN GỐC RỄ ══ -->
+<div class="man" id="m5" hidden>
+  <div class="tag">Quy luật · Trở về gốc rễ</div>
+  <h2>Tuần thứ tư</h2>
+  <p>Trợ lý bán hàng của bạn làm tốt ba tuần: trả lời khách, soạn bài đăng, lập bảng nhập hàng. Tuần thứ tư, nó "tự tin" tính sai một hóa đơn và soạn sẵn tin nhắn báo giá sai cho khách — chỉ chờ bạn bấm gửi.</p>
+  <p><strong>Bạn rút ra điều gì?</strong></p>
+  <div id="dapan5">
+    <button class="chon" onclick="goc(this,'a')">Trợ lý không tin được, bỏ, quay lại làm tay</button>
+    <button class="chon" onclick="goc(this,'b')">Thêm vào hướng dẫn: "kiểm tra kỹ hơn" — rồi tin tiếp</button>
+    <button class="chon" onclick="goc(this,'c')">Thêm một "điểm dừng": chuyện tiền và chuyện gửi cho khách thì trợ lý soạn, người bấm gửi — không bao giờ tự gửi</button>
+  </div>
+  <div id="ph5"></div>
+</div>
+
+<!-- ══ MÀN 6 · CHỨNG MINH ══ -->
+<div class="man" id="m6" hidden>
+  <div class="tag">Quy luật · Chứng minh</div>
+  <h2>Hồ sơ vừa được mở khóa</h2>
+  <p class="nho">Chuyện thật, ngay trong xưởng dựng khóa học này. Người kể cho phép dùng tên.</p>
+  <div class="hop">
+    <div class="nhan-hop">Hồ sơ · Xưởng game-học của chị Nhất Phương Hồng</div>
+    <p style="margin:0 0 4px">Toàn bộ khóa Phổ Cập AI bạn đang chơi được dựng bằng AI có <strong>trợ lý riêng</strong>: mỗi việc một bản hướng dẫn tiếng Việt — soạn bài giảng, phủ lớp game, dựng game trẻ em, đóng gói cho trường học. Mỗi bản hướng dẫn có đủ bốn phần: hồ sơ, luật, kho, điểm dừng.</p>
+    <div class="so-lon" id="so-skill">0</div>
+    <p class="giua" style="margin:0;font-size:13.5px;color:var(--vang)">bản hướng dẫn trợ lý đang dùng trong xưởng — không bản nào viết bằng mã lập trình</p>
+  </div>
+  <div class="cot4">
+    <div><b>🪪 Hồ sơ</b>Mỗi bản mở đầu bằng "khi nào dùng tôi, cho việc gì" — trợ lý biết mình là ai.</div>
+    <div><b>📜 Luật</b>"Không bao giờ xếp hạng học viên", "chọn sai vẫn có điểm", "tiếng Việt là từ hai tiếng" — luật của chị, không phải luật của máy.</div>
+    <div><b>🗂️ Kho</b>Bảng màu, font, bảng tần số âm thanh, ví dụ đã chạy thật — dán một lần, mọi game sau dùng lại.</div>
+    <div><b>🚦 Điểm dừng</b>"Dựng một chặng mẫu trước, chị duyệt phong cách, rồi mới nhân ra" — máy làm, người chốt.</div>
+  </div>
+  <p>Ngoài kia, <strong>người làm vườn giỏi có một cuốn sổ cho từng luống</strong>: trồng gì, tưới bao nhiêu, kiêng gì. Không ai ghi lại mỗi sáng. Trợ lý riêng là cuốn sổ đó — viết một lần, ai vào vườn cũng làm đúng.</p>
+  <div class="trich">"Giao việc, không giao quyền. Trợ lý làm chuỗi việc, người giữ điểm dừng."</div>
+  <div class="hang"><button class="btn" onclick="sang(7)">Vậy viết bản hướng dẫn thế nào? →</button></div>
+</div>
+
+<!-- ══ MÀN 7 · GIẢI PHÁP ══ -->
+<div class="man" id="m7" hidden>
+  <div class="tag">Tạo kết quả · Cầm lái</div>
+  <h2>Ba nguyên tắc, một bài luyện, một trợ lý đầu tiên</h2>
+  <p><strong>Ba nguyên tắc ai cũng nên biết:</strong></p>
+  <ul class="ds">
+    <li><strong>Viết như dặn người giúp việc mới, ngày đầu tiên.</strong> Nhà mình có ai, việc gì làm, việc gì cấm, muốn nói giọng nào. Bằng tiếng Việt thường.</li>
+    <li><strong>Mỗi trợ lý một việc.</strong> Trợ lý bếp không trả lời khách hàng. Nhỏ mà đúng việc thì tin được; to mà ôm hết thì hay lẫn.</li>
+    <li><strong>Luôn có điểm dừng.</strong> Tiền, sức khỏe, gửi đi ngoài: trợ lý soạn, người bấm. Ghi rõ trong hướng dẫn: "việc này chỉ soạn, không tự gửi".</li>
+  </ul>
+  <p><strong>Bài luyện — bản hướng dẫn nào đủ bốn phần?</strong> Ba người viết hướng dẫn cho "trợ lý bếp". <strong>Bản nào tốt nhất?</strong></p>
+  <div id="dapan7">
+    <button class="chon" onclick="suaHoi(this,0)">"Bạn là trợ lý bếp. Giúp tôi lên thực đơn và danh sách đi chợ."</button>
+    <button class="chon" onclick="suaHoi(this,1)">"Bạn là trợ lý bếp của nhà tôi: 2 người lớn, con 4 tuổi dị ứng tôm, ông bà ăn nhạt, ngân sách 150 nghìn một bữa. Việc: thực đơn tuần và danh sách đi chợ, dạng bảng. Luật: không món chiên quá 2 lần một tuần, hỏi lại nếu thiếu thông tin. Không tự quyết ngân sách — tôi chốt."</button>
+    <button class="chon" onclick="suaHoi(this,2)">"Bạn là đầu bếp 5 sao. Hãy gợi ý những món ngon nhất thế giới cho gia đình tôi, càng nhiều càng tốt."</button>
+  </div>
+  <div id="ph7"></div>
+
+  <div id="loi-rieng" hidden>
+    <hr class="ngan">
+    <h2>Bốn trợ lý, bốn nhà — trợ lý đầu tiên của bạn là ai?</h2>
+    <p>Chọn trợ lý bạn cần nhất. Hệ thống đưa bạn <em class="hl">một bản hướng dẫn mẫu đủ bốn phần</em> — dán vào phần "hướng dẫn" khi tạo GPT, Gem hay Project, sửa lại chỗ trong ngoặc, đặt tên, xong.</p>
+    <div id="dapan7b">
+      <button class="chon" onclick="loi(this,'bep')">🍲 Trợ lý bếp — thực đơn, đi chợ, cơm hộp cho con</button>
+      <button class="chon" onclick="loi(this,'ban')">🛒 Trợ lý bán hàng — bài đăng, trả lời khách, bảng nhập hàng</button>
+      <button class="chon" onclick="loi(this,'con')">📚 Trợ lý học cùng con — gợi ý không giải hộ, đúng lớp con</button>
+      <button class="chon" onclick="loi(this,'ongba')">💊 Trợ lý nhắc thuốc và lịch cho ông bà — chữ to, câu ngắn, có điểm dừng</button>
+    </div>
+    <div id="ph7b"></div>
+  </div>
+</div>
+
+<!-- ══ MÀN 8 · KẾT CHẶNG ══ -->
+<div class="man" id="m8" hidden>
+  <div class="tag">Thịnh vượng · Kết chặng</div>
+  <div class="nv-thoai"><div class="nv nv-cup"></div><div class="loi">Bốn lá bài, bốn phần của bản hướng dẫn — bạn tự lật ra hết. Từ giờ bạn có một trợ lý <strong>biết nhà mình trước khi bạn hỏi</strong>. Và bạn vẫn là người bấm gửi.</div></div>
+  <div class="huy">
+    <div class="vong">🤖</div>
+    <div class="ten-huy">Người Dựng Trợ Lý</div>
+    <p class="nho" style="margin:0">Huy hiệu chặng 7 — dành cho người đã viết bản hướng dẫn cho trợ lý đầu tiên của nhà mình, có đủ hồ sơ, luật, kho và điểm dừng.</p>
+  </div>
+  <div class="tui" id="tui-ket"></div>
+
+  <hr class="ngan">
+
+  <h2>Một việc, làm ngay tuần này</h2>
+  <p id="viec-rieng"></p>
+  <p><strong>Và hai thói quen để dừng lại:</strong> dựng một trợ lý "làm hết mọi việc" rồi thất vọng vì nó lẫn; và để trợ lý tự gửi thứ gì đó ra ngoài mà không có người bấm.</p>
+
+  <hr class="ngan">
+
+  <p><strong>Câu hỏi mang về:</strong> điểm dừng của trợ lý nhà bạn là gì — việc nào nó chỉ được soạn, còn bấm thì phải là bạn?</p>
+  <textarea id="ghi" placeholder="Ví dụ: tin nhắn báo giá cho khách, tiền đi chợ trên 500 nghìn, bất cứ gì về thuốc..."></textarea>
+  <div class="hang">
+    <button class="btn phu" onclick="luuGhi()">Cất vào túi châu ngọc</button>
+    <span class="nho" id="bao-luu"></span>
+  </div>
+
+  <div class="trich">"Trợ lý riêng là bốn ô viết sẵn một lần. Giao việc, không giao quyền."</div>
+
+  <hr class="ngan">
+
+  <div class="hop khoa">
+    <div class="nhan-hop">Chặng 8 đang chờ · còn khóa</div>
+    <p style="margin:0"><strong>Từ Ảnh Bài Tập Tới Game.</strong> Tấm ảnh bài tập của con tối nay thành một game mang tên con — bằng trò chuyện với AI, không làm hộ, đúng cách Vườn Game-học đã làm 76 lần.</p>
+  </div>
+
+  <hr class="ngan">
+
+  <div id="lo-yt"></div>
+
+  <hr class="ngan">
+
+  <p class="nho">Châu lộc trong game là điểm để bạn thấy mình đã đi được tới đâu — không quy đổi thành gì cả. Chơi lại lúc nào cũng được.</p>
+  <div class="hang"><button class="btn phu" onclick="choiLai()">Chơi lại từ đầu</button></div>
+
+  <p class="giua nho" style="margin-top:22px">Tổng kết chặng 7: <strong id="tk"></strong></p>
+</div>
+
+</div>
+
+<script>
+var CHANG=7, MAX_CL=440;
+</script>
+<script>
+/* ═══ ENGINE DÙNG CHUNG CHO MỌI CHẶNG — build.py chèn vào từng file; sửa ở đây thì mọi chặng đổi theo ═══
+   Trước khi chèn, file chặng phải khai: var CHANG=<số>, MAX_CL=<châu lộc tối đa>. */
+/* ═══ ÂM THANH — sinh trực tiếp bằng Web Audio, không dùng file nhạc ═══
+   Mặc định TẮT; người chơi tự bật bằng nút loa; lựa chọn được nhớ lại.
+   Bảng tần số dùng chung cả họ game (xem skill giam-sat-game-hoa). */
+var amBat=false, ctxAm=null;
+try{amBat=localStorage.getItem('phocapai_am')==='1';}catch(e){}
+function ctx(){
+  if(!ctxAm){try{ctxAm=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}}
+  if(ctxAm.state==='suspended')ctxAm.resume();
+  return ctxAm;
+}
+function not(f,dai,tre,to){
+  var c=ctx(); if(!c)return;
+  var o=c.createOscillator(), g=c.createGain();
+  o.type='sine'; o.frequency.value=f;
+  var t0=c.currentTime+(tre||0);
+  g.gain.setValueAtTime(0,t0);
+  g.gain.linearRampToValueAtTime(to||0.12,t0+0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+dai);
+  o.connect(g); g.connect(c.destination);
+  o.start(t0); o.stop(t0+dai+0.05);
+}
+function keu(loai){
+  if(!amBat)return;
+  if(loai==='dung'){not(660,.16,0,.1); not(880,.28,.1,.1);}
+  else if(loai==='sai'){not(300,.2,0,.08); not(240,.26,.12,.07);}
+  else if(loai==='ngoc'){not(1320,.1,0,.07); not(1760,.18,.07,.06);}
+  else if(loai==='mo'){not(523,.14,0,.08); not(659,.14,.09,.08); not(784,.3,.18,.09);}
+  else if(loai==='huy'){var g=[523,659,784,1047];for(var i=0;i<4;i++)not(g[i],.55,i*.13,.1);}
+  else if(loai==='cham'){not(440,.09,0,.05);}
+}
+function doiAm(){
+  amBat=!amBat;
+  try{localStorage.setItem('phocapai_am',amBat?'1':'0');}catch(e){}
+  var n=document.getElementById('nut-am');
+  if(n){n.textContent=amBat?'🔊':'🔇'; n.title=amBat?'Tắt âm thanh':'Bật âm thanh';}
+  if(amBat)keu('mo');
+}
+(function(){var n=document.getElementById('nut-am');if(n&&amBat){n.textContent='🔊';n.title='Tắt âm thanh';}})();
+
+/* ═══ TRẠNG THÁI NGƯỜI CHƠI ═══ */
+var S={cl:0,lai:20,ngoc:0,ten:'',loi:'',man:0,sai:0};
+var KEY='phocapai_c'+CHANG;
+try{var cu=localStorage.getItem(KEY); if(cu){var d=JSON.parse(cu); if(d&&d.ten)S.ten=d.ten;}}catch(e){}
+function luu(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ─ điểm châu lộc, hiệu ứng nhảy — có chốt setTimeout vì rAF treo khi tab chạy nền ─ */
+var hienCL=0, rafCL=null, chotCL=null;
+function themCL(n){
+  S.cl+=n; if(n>0) S.clDat=(S.clDat||0)+n;
+  var el=document.getElementById('cl'), tu=hienCL, den=S.cl, b=null;
+  if(rafCL)cancelAnimationFrame(rafCL);
+  rafCL=requestAnimationFrame(function chay(t){
+    if(!b)b=t; var k=Math.min((t-b)/500,1);
+    hienCL=Math.round(tu+(den-tu)*k);
+    el.textContent=hienCL;
+    if(k<1)rafCL=requestAnimationFrame(chay);
+    else{rafCL=null;hienCL=den;el.textContent=den;}
+  });
+  if(chotCL)clearTimeout(chotCL);
+  chotCL=setTimeout(function(){
+    if(rafCL){cancelAnimationFrame(rafCL);rafCL=null;}
+    hienCL=S.cl; el.textContent=S.cl;
+  },620);
+  el.classList.add('pop'); setTimeout(function(){el.classList.remove('pop')},360);
+  luu(); baoTienDo();
+}
+document.addEventListener('visibilitychange',function(){
+  if(!document.hidden){hienCL=S.cl;document.getElementById('cl').textContent=S.cl;}
+});
+function datLai(v){S.lai=Math.max(8,Math.min(100,v));document.getElementById('lai').style.width=S.lai+'%';luu();}
+function themLai(n){datLai(S.lai+n);}
+
+/* ─ pháo hoa ─ */
+function phaohoa(){
+  keu('dung');
+  var m=['#F9C12D','#F96726','#4E9F2E','#FFFEF3','#F9C12D'],h=document.getElementById('phao');
+  for(var i=0;i<34;i++){
+    var d=document.createElement('div'); d.className='hat';
+    d.style.left=Math.random()*100+'%'; d.style.top='-14px';
+    d.style.background=m[i%m.length];
+    d.style.animationDelay=(Math.random()*.35)+'s';
+    d.style.animationDuration=(1.1+Math.random()*.9)+'s';
+    h.appendChild(d); (function(x){setTimeout(function(){x.remove()},2300)})(d);
+  }
+}
+
+/* ─ chuyển màn ─ */
+function sang(n){
+  for(var i=0;i<=8;i++){var e=document.getElementById('m'+i); if(e)e.hidden=true;}
+  document.getElementById('m'+n).hidden=false;
+  S.man=n; luu();
+  var p=n<=3?1:(n===4?2:(n<=6?3:(n===7?4:5)));
+  var o=document.querySelectorAll('#pway div');
+  for(var j=0;j<o.length;j++){
+    o[j].className=''; var pp=+o[j].dataset.p;
+    if(pp<p)o[j].className='done'; else if(pp===p)o[j].className='on';
+  }
+  var hn=document.getElementById('hud-ngoc'); if(hn) hn.hidden=(n<4);   /* ô đếm châu ngọc chỉ hiện từ màn lá bài */
+  keu('cham');
+  window.scrollTo({top:0,behavior:'smooth'});
+  baoTienDo();
+}
+function khoa(id){var b=document.querySelectorAll('#'+id+' .chon');for(var i=0;i<b.length;i++)b[i].disabled=true;}
+function chonSai(){S.sai++; keu('sai');}
+
+/* ═══ MÀN 0 · đặt tên — chung cho mọi chặng ═══ */
+function datTen(){
+  var v=document.getElementById('ten').value.trim();
+  S.ten=v||'bạn'; luu();
+  document.getElementById('chao1').innerHTML='<em class="hl">'+S.ten+'</em> ơi, mình bắt đầu bằng một câu đố nhỏ nhé.';
+  themCL(10); sang(1);
+}
+
+/* dựng 4 lá bài + túi ngọc từ mảng BAI của chặng — file chặng gọi dungBai() ngay sau khi khai BAI */
+function dungBai(){
+  var l=document.getElementById('luoi'), h='';
+  for(var i=0;i<4;i++){
+    var b=BAI[i];
+    h+='<button class="bai" id="bai'+i+'" onclick="lat('+i+')" aria-label="'+b.nhan+'"><div class="bai-trong">'+
+      '<div class="mat mat-truoc"><div class="vien"></div><div class="nv-bia"></div><div class="nhan">'+b.nhan+'</div></div>'+
+      '<div class="mat mat-sau"><div class="bieu">'+b.bieu+'</div><div class="ten">'+b.ten+'</div><div class="mo">'+b.mo+'</div></div>'+
+      '</div></button>';
+  }
+  l.innerHTML=h;
+  var t=document.getElementById('tui'), s='';
+  for(var j=0;j<4;j++)s+='<div class="ngoc trong" id="ng'+j+'"></div>';
+  t.innerHTML=s;
+}
+
+/* ─ lật một lá bài: chung cho mọi chặng; nội dung khi đủ 4 lá nằm ở xongBai() của từng chặng ─ */
+function lat(i){
+  var b=document.getElementById('bai'+i);
+  if(b.classList.contains('lat'))return;
+  b.classList.add('lat');
+  S.ngoc++; themCL(25); themLai(6);
+  var n=document.getElementById('ng'+(S.ngoc-1));
+  n.className='ngoc'; n.textContent='💎'; keu('ngoc');
+  document.getElementById('ngocso').textContent=S.ngoc;
+  document.getElementById('dem-bai').innerHTML='<strong>'+S.ngoc+'</strong> / 4 viên châu ngọc';
+  if(S.ngoc===4){ phaohoa(); themCL(40); xongBai(); }
+}
+
+function chepMau(b){
+  var t=document.getElementById('mau-hoi').textContent;
+  function xong(){b.textContent='✅ Đã chép — sáng mai dán vào AI';}
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(xong,function(){chepCu(t,b)});}
+    else chepCu(t,b);
+  }catch(e){chepCu(t,b);}
+}
+function chepCu(t,b){
+  try{
+    var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    b.textContent='✅ Đã chép — sáng mai dán vào AI';
+  }catch(e){b.textContent='Bôi đen câu mẫu ở trên rồi chép tay giúp mình nhé';}
+}
+
+
+function capNhatTK(){
+  document.getElementById('tk').textContent=(S.clDat||S.cl)+' châu lộc đã gom'+(S.tang?' · đã tặng '+S.tang+' vào Lọ Yêu Thương':'')+' · '+S.ngoc+'/4 châu ngọc · la bàn '+S.lai+'%';
+}
+function luuGhi(){
+  var v=document.getElementById('ghi').value.trim();
+  if(!v){document.getElementById('bao-luu').textContent='Viết một dòng thôi cũng được.';return;}
+  S.ghi=v; luu(); themCL(20); capNhatTK();
+  document.getElementById('bao-luu').innerHTML='✅ Đã cất. <strong>+20 châu lộc</strong>';
+}
+/* Chơi lại: xoá tiến độ chặng này (giữ lựa chọn âm thanh), nạp lại trang */
+function choiLai(){
+  try{localStorage.removeItem(KEY);}catch(e){}
+  location.reload();
+}
+
+/* ═══ LỌ YÊU THƯƠNG — cuối mỗi chặng, tặng một phần châu lộc vừa gom vào lọ chung của cả khóa ═══
+   Châu lộc trong game là tiền Monopoly (wiki "Châu Lộc Trong Game"): lọ KHÔNG đổi thẳng ra CL thật, tiền hay quà.
+   Chị Hồng chốt 30/09/2026 (giống ghi chú ở game trẻ em): Vườn Game-học sẽ trích một phần lãi của công ty, theo tỷ lệ
+   tương ứng, gửi tới các quỹ được chọn — châu lộc tặng vào lọ là cách người chơi góp tiếng nói vào phần trích đó. Tổng lọ lưu ở localStorage khóa 'phocapai_lo' — đầy dần qua các chặng,
+   trên cùng một trình duyệt. Điểm báo về LMS là châu lộc ĐÃ ĐẠT (S.clDat), không trừ phần đã tặng. */
+var LO_KEY='phocapai_lo', LO_DAY=3*440;   /* lọ "đầy" khi tổng tặng bằng ba chặng đi trọn */
+function loDoc(){ try{ var v=parseInt(localStorage.getItem(LO_KEY)||'0',10); return isNaN(v)?0:v; }catch(e){ return 0; } }
+function loGhi(v){ try{ localStorage.setItem(LO_KEY,String(v)); }catch(e){} }
+function dungLo(){
+  var h=document.getElementById('lo-yt'); if(!h) return;
+  h.innerHTML=
+    '<h2>Lọ Yêu Thương</h2>'+
+    '<p>Châu lộc trong game không đổi thành gì cả — nhưng <strong>tặng đi</strong> thì thành một thứ khác: một tấm lòng được ghi lại. '+
+    'Bạn muốn gửi bao nhiêu châu lộc vừa gom được vào Lọ Yêu Thương của khóa học?</p>'+
+    '<div class="lo-khung"><div class="lo-hang">'+
+      '<div class="lo" id="lo"><div class="nap"></div><div class="than"><div class="nuoc" id="lo-nuoc"></div></div><div class="tim">💛</div></div>'+
+      '<div class="lo-chu"><div class="so"><span id="lo-tong">0</span> <small>châu lộc trong lọ</small></div>'+
+      '<p class="nho" id="lo-loi" style="margin:6px 0 0">Lọ đầy dần qua các chặng. Yêu thương, khiêm nhường, phụng sự — ba giá trị của Vietwise, bắt đầu bằng một việc nhỏ.</p></div>'+
+    '</div>'+
+    '<div class="lo-nut" id="lo-nut">'+
+      '<button class="btn" onclick="tangLo(0.25)">Tặng một phần tư</button>'+
+      '<button class="btn" onclick="tangLo(0.5)">Tặng một nửa</button>'+
+      '<button class="btn" onclick="tangLo(1)">Tặng tất cả</button>'+
+    '</div>'+
+    '<p class="nho" style="margin:12px 0 0">Châu lộc trong lọ không đổi thẳng ra tiền. Nhưng Vườn Game-học Vietwise sẽ <strong>trích một phần lãi của công ty, theo tỷ lệ tương ứng, gửi tới các quỹ được chọn</strong> — phần bạn tặng là tiếng nói của bạn trong phần trích đó. Tặng xong, châu lộc trên thanh trạng thái sẽ bớt đi đúng phần bạn tặng.</p></div>';
+  veLo();
+}
+function veLo(){
+  var tong=loDoc(), n=document.getElementById('lo-nuoc'), t=document.getElementById('lo-tong');
+  if(t) t.textContent=tong;
+  if(n) n.style.height=Math.min(100,Math.round(tong/LO_DAY*100))+'%';
+}
+function tangLo(phan){
+  var co=S.cl; if(co<=0) return;
+  var n=Math.max(1,Math.round(co*phan));
+  var nut=document.querySelectorAll('#lo-nut .btn'); for(var i=0;i<nut.length;i++) nut[i].disabled=true;
+  S.tang=(S.tang||0)+n; loGhi(loDoc()+n);
+  themCL(-n);            /* thanh trạng thái bớt đi; điểm LMS giữ S.clDat */
+  var lo=document.getElementById('lo');
+  for(var k=0;k<Math.min(8,Math.ceil(n/40));k++){
+    (function(kk){ setTimeout(function(){
+      if(!lo) return; var d=document.createElement('div'); d.className='lo-roi'; d.textContent='💎'; lo.appendChild(d);
+      keu('ngoc'); setTimeout(function(){ d.remove(); },950);
+    }, kk*140); })(k);
+  }
+  setTimeout(function(){ veLo(); keu('huy'); phaohoa(); },700);
+  var loi=document.getElementById('lo-loi');
+  if(loi) loi.innerHTML='Bạn vừa gửi <strong>'+n+' châu lộc</strong> vào lọ'+(phan===1?' — tặng hết, không giữ lại gì':'')+'. '+
+    'Không ai thấy con số này ngoài bạn. Nhưng cái nếp <strong>gom được rồi thì chia đi một phần</strong> — con bạn sẽ thấy.';
+  var tk=document.getElementById('tk'); if(tk) capNhatTK();
+  luu();
+}
+
+/* ═══ SCORM — khối cross-origin-safe của skill dong-goi-scorm (16/09/2026), giữ nguyên, đừng viết lại ═══ */
+var SCORM = (function(){
+  var api = null, version = null, initialized = false;
+  function findAPI(win){
+    var tries = 0;
+    while(win && tries < 500){
+      try{
+        if(win.API) return {api: win.API, version: "1.2"};
+        if(win.API_1484_11) return {api: win.API_1484_11, version: "2004"};
+      }catch(e){ return null; }
+      var next;
+      try{ next = (win.parent && win.parent !== win) ? win.parent : null; }catch(e){ next = null; }
+      if(!next) break;
+      win = next; tries++;
+    }
+    return null;
+  }
+  function locate(){
+    var found = null;
+    try{ found = findAPI(window); }catch(e){ found = null; }
+    if(!found){ try{ if(window.opener) found = findAPI(window.opener); }catch(e){ found = null; } }
+    if(found){ api = found.api; version = found.version; return true; }
+    return false;
+  }
+  function init(){
+    if(!locate()) return false;
+    try{
+      initialized = version === "1.2"
+        ? (api.LMSInitialize("") === "true" || api.LMSInitialize("") === true)
+        : (api.Initialize("") === "true" || api.Initialize("") === true);
+    }catch(e){ initialized = false; }
+    return initialized;
+  }
+  function setValue(key, val){
+    if(!initialized) return;
+    try{ version === "1.2" ? api.LMSSetValue(key, String(val)) : api.SetValue(key, String(val)); }catch(e){}
+  }
+  function commit(){ if(!initialized) return; try{ version === "1.2" ? api.LMSCommit("") : api.Commit(""); }catch(e){} }
+  function finish(){ if(!initialized) return; try{ version === "1.2" ? api.LMSFinish("") : api.Terminate(""); }catch(e){} }
+  function reportProgress(raw, max, completed){
+    if(!initialized) return;
+    if(version === "1.2"){
+      setValue("cmi.core.score.min", 0); setValue("cmi.core.score.max", max); setValue("cmi.core.score.raw", raw);
+      setValue("cmi.core.lesson_status", completed ? "completed" : "incomplete");
+    } else {
+      setValue("cmi.score.min", 0); setValue("cmi.score.max", max); setValue("cmi.score.raw", raw);
+      setValue("cmi.completion_status", completed ? "completed" : "incomplete");
+      if(completed) setValue("cmi.success_status", "passed");
+    }
+    commit();
+  }
+  return {init:init, reportProgress:reportProgress, finish:finish, isActive:function(){return initialized;}};
+})();
+try{ SCORM.init(); }catch(e){}
+window.addEventListener("beforeunload", function(){ try{ SCORM.finish(); }catch(e){} });
+/* Báo điểm = châu lộc / MAX_CL; hoàn thành khi tới màn kết (m8). Chỉ báo khi có thay đổi. */
+var _tienDoCu='';
+function baoTienDo(){
+  try{
+    var xong = S.man>=8 || !!S.xong;
+    if(xong) S.xong=true;
+    var k = S.cl+'|'+(xong?1:0);
+    if(k===_tienDoCu) return; _tienDoCu=k;
+    SCORM.reportProgress(Math.min(S.clDat||S.cl,MAX_CL), MAX_CL, xong);
+  }catch(e){}
+}
+try{ baoTienDo(); }catch(e){}
+try{ dungLo(); }catch(e){}
+
+</script>
+<script>
+/* ═══ MÀN 1 · ĐÁNH THỨC ═══ */
+function doan1(b,i){
+  khoa('dapan1');
+  var dung=(i===2);
+  b.className='chon '+(dung?'dung':'sai');
+  document.querySelectorAll('#dapan1 .chon')[2].classList.add('dung');
+  if(dung)phaohoa(); else chonSai();
+  themCL(dung?30:15); themLai(dung?10:5);
+  document.getElementById('ph1').innerHTML=
+    '<div class="phanhoi"><div class="dau">'+(dung?'✅ Chuẩn rồi!':'💡 Thật ra là vài chục lần')+'</div>'+
+    '<p>Ở chặng 1 bạn đã thấy: AI <strong>không có ký ức về bạn</strong> ngoài cuộc trò chuyện đang mở. Mở cuộc mới là nó quên. Nên người dùng AI đều đặn đang kể lại chuyện nhà mình vài chục lần một tháng — mỗi lần một phút, cộng lại là <strong>cả buổi</strong> chỉ để nhắc máy mình là ai.</p>'+
+    '<p>Có cách kể <strong>một lần</strong>: viết chuyện nhà mình thành một bản hướng dẫn, đặt vào chỗ "trợ lý riêng" của ứng dụng. Từ đó mở lên là nó đã biết. Đây là việc của chặng 7.</p>'+
+    '<p>Và điều đáng nói: bản hướng dẫn đó bạn <em>đã viết rồi</em> — ở chặng 6, tên nó là "kho riêng". Chặng này chỉ đưa nó vào đúng chỗ và thêm một phần: điểm dừng.</p>'+
+    '<span class="thuong">+'+(dung?30:15)+' châu lộc · 🧭 la bàn sáng thêm</span></div>'+
+    '<div class="hang"><button class="btn" onclick="sang(2)">Giờ soi lại mình →</button></div>';
+}
+
+/* ═══ MÀN 2 · SOI GƯƠNG ═══ */
+function soi(b,m){
+  khoa('dapan2'); b.classList.add('picked');
+  datLai([0,22,40,55,85][m]);
+  themCL(20);
+  var t=[
+    '',
+    '<p>Rất thật — và không sao cả, vì cửa này nằm hơi khuất trong ứng dụng, không ai chỉ thì không thấy. Tin vui: <strong>bạn đã có sẵn nội dung để đưa vào</strong> (kho riêng của chặng 6). Chặng này chỉ dẫn bạn tới đúng cửa và thêm phần điểm dừng.</p>',
+    '<p>Đây là ngộ nhận phổ biến nhất, và cũng dễ phá nhất: trợ lý riêng dựng bằng <strong>một bản hướng dẫn tiếng Việt</strong>, không có một dòng mã nào. Nếu bạn dặn dò được người giúp việc mới, bạn dựng được trợ lý.</p>',
+    '<p>"Không thấy khác gì" thường vì bản hướng dẫn quá ngắn — kiểu "bạn là trợ lý bếp, giúp tôi nấu ăn". Trợ lý chỉ khác khi có đủ <strong>bốn phần</strong>: hồ sơ nhà mình, luật, kho, điểm dừng. Chặng này cho bạn đúng bốn phần đó.</p>',
+    '<p>Bạn đang tác tạo rồi. Chặng này sẽ không dạy bạn dựng — mà giúp bạn <strong>soi lại trợ lý đang có</strong> theo bốn phần, nhất là phần điểm dừng, thứ hay thiếu nhất ở trợ lý dựng theo cảm hứng.</p>'
+  ][m];
+  document.getElementById('ph2').innerHTML=
+    '<div class="phanhoi"><div class="dau">🧭 Mức cầm lái của bạn: '+S.lai+'%</div>'+t+
+    '<span class="thuong">+20 châu lộc</span></div>'+
+    '<div class="hang"><button class="btn" onclick="sang(3)">Tiếp →</button></div>';
+}
+
+/* ═══ MÀN 3 · PHÁ VỠ ═══ */
+function pha(b,dung){
+  khoa('dapan3');
+  b.className='chon '+(dung?'dung':'sai');
+  document.querySelectorAll('#dapan3 .chon')[1].classList.add('dung');
+  if(dung)phaohoa(); else chonSai();
+  themCL(dung?30:18); themLai(dung?8:4);
+  document.getElementById('ph3').innerHTML=
+    '<div class="phanhoi"><div class="dau">'+(dung?'✅ Đúng vậy':'💡 Chỗ này nhiều người nhầm lẫn')+'</div>'+
+    '<p>Trong ứng dụng AI (tính tới 2026: ChatGPT có "GPT", Gemini có "Gem", Claude có "Project"), tạo trợ lý riêng là <strong>điền một ô hướng dẫn bằng chữ thường</strong>, dán thêm tài liệu nếu có, đặt tên. Không có mã, không có cài đặt.</p>'+
+    '<p>Bản hướng dẫn đó viết đúng như bạn dặn người giúp việc ngày đầu: <em>"Nhà tôi có ai, việc của cô là gì, cấm gì, nói giọng nào, việc nào phải hỏi tôi trước."</em> Người mẹ nào cũng đã nói câu này ít nhất một lần trong đời.</p>'+
+    '<p>Đây là điểm xoay của cả chặng: <strong>tác tạo với AI không bắt đầu bằng học máy. Bắt đầu bằng nói rõ việc nhà mình</strong> — thứ bạn đã luyện suốt hai level.</p>'+
+    '<span class="thuong">+'+(dung?30:18)+' châu lộc</span></div>';
+  document.getElementById('pha2').hidden=false;
+}
+function phaB(b,dung){
+  khoa('dapan3b');
+  b.className='chon '+(dung?'dung':'sai');
+  document.querySelectorAll('#dapan3b .chon')[1].classList.add('dung');
+  if(dung)phaohoa(); else chonSai();
+  themCL(dung?30:18); themLai(dung?8:4);
+  document.getElementById('ph3b').innerHTML=
+    '<div class="phanhoi"><div class="dau">'+(dung?'✅ Chính xác':'💡 Ngược lại mới đúng')+'</div>'+
+    '<p>Một người giúp việc vừa nấu ăn, vừa kế toán, vừa dạy con, vừa trả lời khách — sẽ lẫn. Trợ lý cũng vậy: bản hướng dẫn ôm mười việc thì luật của việc này đá luật của việc kia, giọng với khách lẫn vào giọng với con.</p>'+
+    '<p><strong>Mỗi trợ lý một việc</strong>: trợ lý bếp, trợ lý bán hàng, trợ lý học cùng con, trợ lý nhắc thuốc cho ông bà. Mỗi cái một bản hướng dẫn ngắn, rõ, có điểm dừng riêng. Muốn thêm việc thì thêm trợ lý, không nhồi thêm vào cái cũ.</p>'+
+    '<p>Nhỏ mà đúng việc thì tin được. Đó cũng là cách Vườn Game-học dựng xưởng của mình — bạn sẽ thấy ở màn chứng minh.</p>'+
+    '<span class="thuong">+'+(dung?30:18)+' châu lộc</span></div>'+
+    '<div class="hang"><button class="btn" onclick="sang(4)">Vậy bản hướng dẫn gồm những gì? →</button></div>';
+}
+
+/* ═══ MÀN 4 · BỐN LÁ BÀI ═══ */
+var BAI=[
+  {nhan:'Lá thứ nhất',bieu:'🪪',ten:'Hồ sơ nhà mình',
+   mo:'Ai, mấy tuổi, kiêng gì, bán gì, rảnh lúc nào. Chính là ô "bối cảnh" của chặng 2 — viết một lần, trợ lý nhớ mãi.'},
+  {nhan:'Lá thứ hai',bieu:'📜',ten:'Luật của trợ lý',
+   mo:'"Đừng giải hộ con", "giọng thân mật, xưng em", "hỏi lại khi thiếu thông tin", "không dùng từ chuyên môn". Luật của bạn, không phải luật của máy.'},
+  {nhan:'Lá thứ ba',bieu:'🗂️',ten:'Kho',
+   mo:'Thực đơn tủ, mô tả sản phẩm, lịch lớp, mẫu tin nhắn bạn ưng — dán vào phần tài liệu của trợ lý. Kho riêng của chặng 6 đặt đúng chỗ.'},
+  {nhan:'Lá thứ tư',bieu:'🚦',ten:'Điểm dừng',
+   mo:'Việc nào trợ lý chỉ được soạn, còn bấm gửi phải là người: tiền bạc, sức khỏe, gửi cho khách, gửi cho cô giáo. Phần hay thiếu nhất — và quan trọng nhất.'}
+];
+dungBai();
+function xongBai(){
+  document.getElementById('ph4').innerHTML=
+    '<div class="phanhoi"><div class="dau">💎 Đủ bốn viên!</div>'+
+    '<p>Nhìn lại bốn lá: hồ sơ là <em>bối cảnh</em>, luật là <em>vai trò + dạng kết quả</em>, kho là <em>tài liệu cho việc cần làm</em> — đúng <strong>bốn ô của chặng 2</strong>, chỉ là viết sẵn một lần thay vì gõ mỗi lần. Lá thứ tư, điểm dừng, là thứ mới — vì trợ lý làm nhiều việc liền nhau nên cần biết chỗ nào phải dừng chờ người.</p>'+
+    '<p>Cái LÝ ở đây: <strong>trợ lý riêng không phải một loại AI khác. Là cùng một AI, được dặn dò kỹ một lần.</strong> Không có gì mới phải học — chỉ là chuyển từ "kể mỗi lần" sang "viết một lần".</p>'+
+    '<p>Nên tác tạo, ở bước đầu tiên này, đơn giản là: <em>ghi lại cách mình vẫn dặn người khác</em>.</p>'+
+    '<span class="thuong">+40 châu lộc thưởng trọn bộ</span></div>'+
+    '<div class="hang"><button class="btn" onclick="sang(5)">Vậy tin trợ lý tới đâu? →</button></div>';
+}
+
+/* ═══ MÀN 5 · GỐC RỄ ═══ */
+function goc(b,k){
+  khoa('dapan5'); b.classList.add('picked');
+  themCL(25); themLai(k==='c'?7:(k==='b'?4:3));
+  var t={
+    a:'<p>Rất thẳng thắn — và đây là phản xạ của người bị hố một lần: bỏ hết. Chỉ có điều ba tuần làm tốt là thật, và tuần thứ tư sai không phải vì trợ lý hỏng — mà vì <strong>bản hướng dẫn chưa có chỗ dừng</strong> cho chuyện tiền.</p>',
+    b:'<p>"Kiểm tra kỹ hơn" là lời dặn tốt cho người, nhưng với máy thì vô nghĩa: nó đã "tự tin" là kiểm rồi. Cái cần thêm không phải một lời dặn, mà là <strong>một cái rào</strong>: việc này chỉ soạn, không gửi.</p>',
+    c:'<p>Bạn làm đúng việc của người dựng trợ lý: <strong>không tin ít hơn, không tin nhiều hơn — mà đặt rào đúng chỗ.</strong> Trợ lý vẫn soạn báo giá, vẫn tính hóa đơn; chỉ có nút gửi là của bạn. Ba tuần tốt vẫn giữ, tuần thứ tư không còn nguy hiểm.</p>'
+  }[k];
+  document.getElementById('ph5').innerHTML=
+    '<div class="phanhoi"><div class="dau">🧭 Giờ nhìn lại một chút</div>'+t+
+    '<p>Trợ lý làm được <em>chuỗi việc</em> — đọc hóa đơn, tính, soạn tin, và nếu bạn cho phép, gửi luôn. Người ta gọi đó là AI "tác nhân". Sức mạnh nằm ở chuỗi; nguy hiểm cũng nằm ở chuỗi: một chỗ sai đầu chuỗi chạy tuốt tới cuối.</p>'+
+    '<p>Đây là gốc rễ của cả chặng: <strong>giao việc, không giao quyền.</strong> Trợ lý làm chuỗi việc; người giữ điểm dừng ở những chỗ không được sai — tiền, sức khỏe, thứ gửi ra ngoài. Đó không phải thiếu tin máy. Đó là cách người có trách nhiệm dùng bất kỳ người giúp việc nào.</p>'+
+    '<p class="loi-loi">Dù là Thân, Tâm, Trí — hay máy móc — cũng đều có cái LÝ để vận hành.<br>Cái LÝ của giao việc là: việc thì giao, quyền thì giữ.</p>'+
+    '<span class="thuong">+25 châu lộc</span></div>'+
+    '<div class="hang"><button class="btn" onclick="moHoSo()">Mở hồ sơ một xưởng đã làm đúng như vậy →</button></div>';
+}
+
+/* ═══ MÀN 6 · SỐ NHẢY ═══ */
+var SO_SKILL=7;
+function moHoSo(){
+  sang(6);
+  var el=document.getElementById('so-skill'),b=null,xong=false;
+  requestAnimationFrame(function ch(t){
+    if(xong)return;
+    if(!b)b=t; var k=Math.min((t-b)/1200,1);
+    el.textContent=Math.round(SO_SKILL*k);
+    if(k<1)requestAnimationFrame(ch); else{xong=true;phaohoa();}
+  });
+  setTimeout(function(){if(!xong){xong=true;el.textContent=SO_SKILL;}},1400);
+  themCL(20);
+}
+
+/* ═══ MÀN 7 · BẢN HƯỚNG DẪN + TRỢ LÝ ĐẦU TIÊN ═══ */
+function suaHoi(b,i){
+  khoa('dapan7');
+  var dung=(i===1);
+  b.className='chon '+(dung?'dung':'sai');
+  document.querySelectorAll('#dapan7 .chon')[1].classList.add('dung');
+  if(dung)phaohoa(); else chonSai();
+  themCL(dung?35:20); themLai(dung?10:5);
+  document.getElementById('ph7').innerHTML=
+    '<div class="phanhoi"><div class="dau">'+(dung?'✅ Đúng bản này':'💡 Bản có "2 người lớn, con 4 tuổi dị ứng tôm..." mới đủ bốn phần')+'</div>'+
+    '<p>Soi ba bản theo bốn lá bài:</p>'+
+    '<ul><li><strong>Bản 1</strong> — chỉ có vai trò. Không hồ sơ, không luật, không kho, không điểm dừng. Trợ lý này sẽ nấu cho một gia đình chung chung không có thật.</li>'+
+    '<li><strong>Bản 2</strong> — hồ sơ (2 người lớn, con dị ứng tôm, ông bà ăn nhạt, 150 nghìn), việc và dạng kết quả (thực đơn tuần, đi chợ, bảng), luật (không chiên quá 2 lần, hỏi lại khi thiếu), điểm dừng (ngân sách tôi chốt). <strong>Đủ bốn phần, mà chỉ ba dòng.</strong></li>'+
+    '<li><strong>Bản 3</strong> — "5 sao", "ngon nhất thế giới", "càng nhiều càng tốt": không có nhà nào trong đó, và không có khuôn nào để đổ vào.</li></ul>'+
+    '<p>Bản hướng dẫn tốt không cần dài. Cần <strong>đủ bốn phần</strong> — và phần điểm dừng thường chỉ là một câu.</p>'+
+    '<span class="thuong">+'+(dung?35:20)+' châu lộc</span></div>';
+  document.getElementById('loi-rieng').hidden=false;
+}
+var LOI={
+  bep:{ten:'Trợ lý bếp',
+    viec:'Tuần này, mở ChatGPT, Gemini hoặc Claude, tìm chỗ tạo trợ lý riêng (GPT, Gem hoặc Project — tính tới 2026). Dán bản hướng dẫn dưới đây vào ô hướng dẫn, sửa lại chỗ trong ngoặc, đặt tên "Bếp nhà [tên]". Rồi hỏi nó câu đầu tiên: <strong>"thực đơn tuần này"</strong>. Nếu nó hỏi lại điều gì đó — tốt, bản hướng dẫn đang chạy.',
+    mau:'TRỢ LÝ BẾP NHÀ [tên]\n\nHồ sơ: nhà tôi có [2 người lớn, con 4 tuổi dị ứng tôm, ông bà ăn nhạt]. Ngân sách [150 nghìn một bữa]. Tôi nấu được [30 phút mỗi tối], có [nồi chiên không dầu, nồi áp suất].\n\nViệc của bạn: lên thực đơn tuần, danh sách đi chợ, gợi ý cơm hộp cho con. Luôn trình bày dạng bảng.\n\nLuật: món chiên không quá 2 lần một tuần; ưu tiên rau theo mùa; hỏi lại tôi nếu thiếu thông tin thay vì đoán; nói giọng thân mật, xưng [em].\n\nĐiểm dừng: không tự đổi ngân sách, không gợi ý món có [tôm] dưới bất kỳ tên gọi nào; chuyện dinh dưỡng cho con thì nhắc tôi hỏi bác sĩ.'},
+  ban:{ten:'Trợ lý bán hàng',
+    viec:'Tuần này, tạo trợ lý riêng, dán bản hướng dẫn dưới đây, sửa chỗ trong ngoặc, và <strong>dán thêm kho riêng của chặng 6</strong> (3 bài bạn ưng, mô tả sản phẩm) vào phần tài liệu. Đặt tên "Tiệm [tên]". Câu đầu tiên: "soạn bài đăng cho [món bán chạy]". Nhớ: nó soạn, bạn bấm đăng.',
+    mau:'TRỢ LÝ BÁN HÀNG CỦA TIỆM [tên]\n\nHồ sơ: tôi bán [xoài cát Hòa Lộc, chả cá tự làm], giao ở [quận 7, quận 4], khách chủ yếu là [các mẹ mua cho con]. Giá hiện tại: [xoài 65 nghìn/kg, chả cá 120 nghìn/kg].\n\nViệc của bạn: soạn bài đăng, soạn câu trả lời khách, đọc ảnh hóa đơn nhập hàng thành bảng.\n\nLuật: giọng của tiệm — xưng [em], gọi khách là [mẹ nào / chị], kết bằng [nha], không viết hoa cả câu, không dùng chữ [thượng hạng, đẳng cấp]. Mỗi bài có một chi tiết thật (học từ 3 bài mẫu trong tài liệu). Không bao giờ hứa [chữa bệnh, cam kết 100%].\n\nĐiểm dừng: mọi báo giá, mọi tin nhắn gửi khách — bạn chỉ SOẠN, tôi đọc lại rồi tự gửi. Không tự đổi giá. Tổng tiền hóa đơn thì ghi "tôi đã cộng, chị dò lại".'},
+  con:{ten:'Trợ lý học cùng con',
+    viec:'Tuần này, tạo trợ lý riêng, dán bản hướng dẫn dưới đây, sửa chỗ trong ngoặc, đặt tên "Học cùng [tên con]". Tối, khi con làm bài xong nháp mà chưa ra, hai mẹ con mở trợ lý này, chụp bài. Điều quan trọng nhất nằm ở luật <strong>"đừng giải hộ"</strong> — trợ lý riêng nhớ luật này mãi, không cần dặn lại mỗi tối.',
+    mau:'TRỢ LÝ HỌC CÙNG [tên con]\n\nHồ sơ: con tôi [8 tuổi, lớp 3, trường X], đang học [chương trình mới], mạnh về [đọc], hay vướng ở [toán có lời văn]. Con thích [khủng long, bóng đá].\n\nViệc của bạn: khi tôi chụp bài con đã làm nháp, hãy đặt 2–3 câu hỏi gợi ý để con tự tìm ra chỗ sai. Dùng lời của trẻ 8 tuổi, mỗi câu một dòng, có thể ví dụ bằng [khủng long].\n\nLuật: KHÔNG BAO GIỜ giải hộ, không đưa đáp án, kể cả khi tôi hỏi. Nếu bài chưa có nháp của con thì bảo "con làm thử trước rồi mình xem cùng". Khen một điểm con làm đúng trước khi gợi ý.\n\nĐiểm dừng: chỉ dùng khi có bố mẹ ngồi cùng. Không nhận thông tin cá nhân của con ngoài tên và lớp.'},
+  ongba:{ten:'Trợ lý nhắc thuốc và lịch cho ông bà',
+    viec:'Tuần này, tạo trợ lý riêng, dán bản hướng dẫn dưới đây, sửa chỗ trong ngoặc, đặt tên "Nhắc [ông/bà]". Trợ lý này <strong>không thay được bác sĩ và không thay được bạn</strong> — nó chỉ giúp bạn soạn tờ lịch chữ to dán tường, và trả lời ông bà bằng lời đơn giản khi bạn không ở nhà. Chỉ cho ông bà nút micro.',
+    mau:'TRỢ LÝ NHẮC THUỐC VÀ LỊCH CHO [ông/bà tên]\n\nHồ sơ: [ông] tôi [72 tuổi], mắt kém, đang uống [thuốc huyết áp sáng, thuốc tiểu đường trước ăn tối] theo đơn của [bác sĩ X]. Lịch tuần: [thứ ba tái khám, thứ năm đi chùa].\n\nViệc của bạn: soạn tờ lịch tuần chữ to, mỗi dòng một việc, để dán tường. Khi ông hỏi bằng giọng nói, trả lời bằng câu ngắn, lời đơn giản, không từ chuyên môn.\n\nLuật: chỉ nhắc đúng những gì tôi đã ghi trong hồ sơ. Không tự thêm thuốc, không tự đổi liều, không đoán bệnh.\n\nĐiểm dừng: bất cứ câu hỏi nào về thuốc mới, liều mới, triệu chứng mới — trả lời đúng một câu: "Việc này gọi cho [tên con] số [số điện thoại] hoặc hỏi bác sĩ", rồi dừng.'}
+};
+function loi(b,k){
+  khoa('dapan7b'); b.classList.add('picked');
+  S.loi=k; luu(); themCL(30); themLai(10); phaohoa();
+  var L=LOI[k];
+  document.getElementById('ph7b').innerHTML=
+    '<div class="phanhoi"><div class="dau">🎁 '+L.ten+'</div>'+
+    '<p>'+L.viec+'</p>'+
+    '<p><strong>Bản hướng dẫn mẫu của bạn:</strong></p><div class="mau" id="mau-hoi">'+L.mau+'</div>'+
+    '<button class="btn phu" onclick="chepMau(this)">Chép bản hướng dẫn</button>'+
+    '<span class="thuong">+30 châu lộc · lối riêng đã mở</span></div>'+
+    '<div class="hang"><button class="btn" onclick="ketChang()">Kết chặng →</button></div>';
+}
+
+/* ═══ MÀN 8 · KẾT ═══ */
+function ketChang(){
+  keu('huy');
+  sang(8); themCL(50); datLai(100); phaohoa();
+  var L=LOI[S.loi]||LOI.bep;
+  document.getElementById('viec-rieng').innerHTML=L.viec+'<br><br><strong>Bản hướng dẫn mẫu của bạn:</strong><br><span class="nho" style="white-space:pre-wrap">'+L.mau+'</span>';
+  var t=document.getElementById('tui-ket'), s='';
+  for(var j=0;j<4;j++)s+='<div class="ngoc">💎</div>';
+  t.innerHTML=s;
+  capNhatTK();
+  setTimeout(phaohoa,700);
+}
+</script>
+</body>
+</html>

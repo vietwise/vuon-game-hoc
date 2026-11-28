@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sữa Mẹ Muôn Loài</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600&family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--xanh:#0018F9;--xanhd:#14206B;--nga:#FFFEF3;--vang:#F9C12D;--cam:#F96726;--la:#4E9F2E;--chu:#1E2440;--nhat:#5B6280;--the:rgba(255,254,243,.95);--vien:#E8E2C6;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#FFFEF3;color:var(--chu);font:17px/1.55 "Nunito",system-ui,sans-serif}
+b,strong{font-weight:600}
+h1,h2,h3,button,.nhan,.tde{font-family:"Quicksand","Nunito",system-ui,sans-serif;font-weight:600}
+[hidden]{display:none!important}
+button{font:inherit;font-weight:600;cursor:pointer;border:0}
+img{max-width:100%}
+#nen{position:fixed;inset:0;background:#FFFEF3 center/cover no-repeat;transition:background-image .4s;z-index:0}
+#nen::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,254,243,.05),rgba(255,254,243,.35))}
+#hud{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;pointer-events:none}
+#hud>*{pointer-events:auto}
+.chip{background:rgba(255,254,243,.94);border:1.5px solid var(--vien);border-radius:999px;padding:5px 12px;font-family:Quicksand,Nunito,system-ui,sans-serif;font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(20,32,107,.08)}
+#clchip{margin-left:auto;color:#8A6200}
+#clchip small{font-weight:500;color:var(--nhat);font-size:12px}
+#vebd{color:var(--xanhd)}
+#namhud{width:40px;height:44px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+#app{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:calc(64px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom));min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.the{background:var(--the);border:1.5px solid var(--vien);border-radius:24px;padding:18px 18px 16px;box-shadow:0 10px 30px -12px rgba(20,32,107,.28);margin:10px 0;animation:hien .35s ease}
+@keyframes hien{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.the{animation:none}}
+.nhan{display:inline-block;font-size:12.5px;padding:3px 11px;border-radius:999px;background:#E6E9FF;color:var(--xanh);margin-bottom:8px}
+.nhan.be{background:#FFF1CC;color:#8A6200}.nhan.nha{background:#FFE4D6;color:#B4410C}.nhan.bm{background:#E3F2DC;color:#2F6A16}
+h1{font-size:28px;line-height:1.2;margin:4px 0 6px;color:var(--xanhd)}
+h2{font-size:21px;line-height:1.3;margin:2px 0 8px;color:var(--xanhd)}
+p{margin:.35em 0}
+.loi{font-size:18px}
+small.nguon{display:block;margin-top:8px;font-size:13px;color:var(--nhat);font-style:italic}
+.nut{display:block;width:100%;padding:14px 18px;border-radius:16px;background:var(--vang);color:#3A2A00;font-size:17px;margin-top:12px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+.nut:active{transform:translateY(1px)}
+.nut.xanh{background:var(--xanh);color:#fff}
+.nut.phu{background:#fff;color:var(--xanhd);border:2px solid var(--vien);box-shadow:none}
+.boqua{display:block;margin:10px auto 0;background:none;color:var(--nhat);opacity:.55;font-size:14px;text-decoration:underline;padding:6px 10px}
+.hang{display:flex;gap:10px;flex-wrap:wrap}.hang>*{flex:1}
+.ban{display:flex;gap:12px;align-items:flex-start}
+.ban img.gt{width:84px;height:84px;flex:none;object-fit:contain}
+.ban .loi{flex:1}
+.hinh{display:block;margin:0 auto;max-height:44vh;width:auto;object-fit:contain}
+.hinh.ngang{width:100%;max-height:none;border-radius:16px}
+.luoihinh{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin:4px 0}
+.luoihinh img{width:100%;aspect-ratio:1;object-fit:contain}
+input.o,textarea.o{width:100%;font:inherit;font-size:17px;color:var(--chu);background:#fff;border:2px solid var(--vien);border-radius:14px;padding:11px 13px;margin:4px 0 10px}
+input.o:focus,textarea.o:focus{outline:none;border-color:var(--vang)}
+label.l{display:block;font-size:15px;color:var(--nhat);margin-top:4px}
+.chon{display:grid;gap:10px;margin-top:10px}
+.chon.hai{grid-template-columns:1fr 1fr}
+.chon button{background:#fff;border:2.5px solid var(--vien);border-radius:18px;padding:12px;color:var(--chu);font-size:16.5px;line-height:1.35;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.chon button img{width:100%;max-width:170px;aspect-ratio:1;object-fit:contain}
+.chon button.dung{border-color:var(--la);background:#EEF8E8}
+.chon button.sai{border-color:#F5A483;background:#FFF1EA;animation:lac .35s}
+.chon button.da{border-color:var(--xanh);background:#EEF0FF}
+@keyframes lac{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.phanhoi{margin-top:12px;border-radius:16px;padding:12px 14px;font-size:16.5px}
+.phanhoi.ok{background:#EEF8E8;border-left:6px solid var(--la)}
+.phanhoi.no{background:#FFF4E6;border-left:6px solid var(--cam)}
+.cl-bay{position:fixed;z-index:9;right:22px;top:58px;font-family:Quicksand,Nunito,system-ui,sans-serif;font-weight:600;color:#8A6200;animation:bay 1.2s ease forwards;pointer-events:none}
+@keyframes bay{0%{opacity:0;transform:translateY(10px)}20%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+/* ghép */
+.ghep h3{font-size:14px;color:var(--nhat);margin:10px 0 4px;font-weight:500}
+.ghep .dong{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}
+.ghep button{background:#fff;border:2.5px solid var(--vien);border-radius:18px;padding:4px;aspect-ratio:1;display:grid;place-items:center;position:relative}
+.ghep button img{width:100%;height:100%;object-fit:contain}
+.ghep button.chon1{border-color:var(--vang);box-shadow:0 0 0 4px rgba(249,193,45,.35);transform:scale(1.04)}
+.ghep button.xong{border-color:var(--la);background:#EEF8E8;cursor:default}
+.ghep button.an{display:none}
+.ghep button.sai{animation:lac .35s;border-color:#F5A483}
+.tim{position:absolute;top:4px;right:6px;font-size:20px}
+/* thở */
+.vong{width:150px;height:150px;border-radius:50%;margin:14px auto;display:grid;place-items:center;background:radial-gradient(circle,#FFF4C7,#F9C12D);color:#5A4200;font-family:Quicksand,Nunito,system-ui,sans-serif;font-weight:600;text-align:center;padding:12px;font-size:15px;transition:transform 3s ease-in-out;cursor:pointer}
+.vong.vao{transform:scale(1.25)}
+/* bản đồ */
+.bd{position:relative;width:100%;max-width:560px;margin:0 auto;aspect-ratio:1200/1260}
+.bd>img{width:100%;height:100%;display:block}
+.ghim{position:absolute;transform:translate(-50%,-85%);width:14%;background:none;padding:0;display:flex;flex-direction:column;align-items:center}
+.ghim img.p{width:100%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.ghim span{font-size:11.5px;background:rgba(255,254,243,.95);border-radius:999px;padding:1px 8px;margin-top:-6px;white-space:nowrap;color:var(--xanhd);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.ghim.khoa{opacity:.55;cursor:default}
+.ghim.dang{width:19%;z-index:2}
+.ghim.dang img.p{animation:nhun 1.1s ease-in-out infinite;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px #F9C12D) drop-shadow(0 0 22px #F96726)}
+.ghim.dang::before{content:"";position:absolute;left:50%;top:38%;width:110%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:4px solid #F9C12D;animation:song 1.6s ease-out infinite;pointer-events:none}
+@keyframes song{0%{opacity:.9;transform:translate(-50%,-50%) scale(.5)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+.ghim.khoa img.p{opacity:.7;filter:grayscale(.3)}
+.ghim.dang span{background:#F96726;color:#fff;font-size:13px;padding:2px 10px}
+@keyframes nhun{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.ghim .mc{position:absolute;top:-58%;width:120%;aspect-ratio:1;border-radius:50%;background:#fff;border:3px solid var(--vang);object-fit:contain;animation:hien .5s}
+.o2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.o2 button{background:var(--the);border:2px solid var(--vien);border-radius:18px;padding:12px;color:var(--xanhd);font-size:16px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.o2 button img{height:54px;object-fit:contain}
+.o2 button.khoa{opacity:.45;cursor:default}
+/* thông điệp kết */
+.ket{font-family:Quicksand,Nunito,system-ui,sans-serif;font-weight:600;font-size:30px;line-height:1.3;text-align:center;color:var(--xanh);margin:14px 6px}
+/* xưởng */
+#cv{width:100%;aspect-ratio:4/3;background:#fff;border:2px dashed var(--vien);border-radius:16px;touch-action:none;display:block}
+.mau{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.mau button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--vien)}
+.mau button.on{box-shadow:0 0 0 3px var(--xanhd)}
+/* hũ */
+.quy{display:grid;gap:8px;margin-top:8px}
+.quy button{display:flex;align-items:center;gap:12px;background:#fff;border:2.5px solid var(--vien);border-radius:16px;padding:10px 12px;color:var(--chu);text-align:left;font-size:16px}
+.quy button img{width:64px;height:44px;object-fit:contain;background:#fff;border-radius:8px}
+.quy button.on{border-color:var(--la);background:#EEF8E8}
+input[type=range]{width:100%;accent-color:var(--cam)}
+/* huy chương */
+.giay{position:relative;background:#FFFEF3 center/100% 100% no-repeat;aspect-ratio:1000/1300;max-width:440px;margin:0 auto;border-radius:12px;box-shadow:0 10px 30px -12px rgba(20,32,107,.35);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:17% 16% 24%}
+.giay img.hc{width:40%;margin-bottom:2px}
+.giay h2{font-size:24px;margin:0}
+.giay p{font-size:13.5px;line-height:1.4;margin:.25em 0}
+@media (min-width:480px){.giay p{font-size:15px}.giay h2{font-size:26px}}
+.logo2{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:14px}
+.logo2 img{height:40px;background:#fff;border-radius:10px;padding:4px 8px;box-shadow:0 0 0 1.5px var(--vien)}
+.sach{list-style:none;padding:0;margin:0}.sach li{margin:0 0 12px}
+#tiep{border:2px solid var(--vang)}
+#amb{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;width:42px;height:42px;border-radius:50%;background:rgba(255,254,243,.94);border:1.5px solid var(--vien);font-size:19px;line-height:1;box-shadow:0 2px 8px rgba(20,32,107,.12)}
+#amb.tat{opacity:.6}
+</style>
+</head>
+<body>
+<div id="nen"></div>
+<div id="hud" hidden>
+  <img id="namhud" alt="Bé Nấm">
+  <button class="chip" id="vebd" hidden></button>
+  <div class="chip" id="clchip">💎 <b id="clso">0</b> <small id="clnhan"></small></div>
+</div>
+<main id="app"></main>
+<button id="amb" aria-label="Bật tắt âm thanh">🔊</button>
+<script>
+var CFG={"id": "sua-me-muon-loai", "level": 1, "chu": {"0001": "Quặng mỏ Châu ngọc của {ten}", "0002": "Sữa Mẹ Muôn Loài · Game cả nhà cùng chơi", "0003": "Cả nhà cùng bé Nấm và bạn Gấu Trúc Tròn đi một vòng quanh Trái Đất, gặp các bạn nhỏ đang rúc vào lòng mẹ, rồi trở về nhà mình.", "0004": "Bạn nhỏ tên là gì nhỉ?", "0005": "Bạn nhỏ", "0006": "Hôm nay ai chơi cùng bạn nhỏ? Ví dụ Mẹ, Bố, Bà", "0007": "Bố Mẹ", "0008": "Bố Mẹ hoặc người giám hộ hãy đọc hướng dẫn trước khi bắt đầu nhé.", "0009": "Hướng dẫn cho Bố Mẹ", "0010": "Level 1 · Khởi động. Hai lựa chọn, hình lớn, bố mẹ đọc to cho bé nghe.", "0011": "Cả nhà bắt đầu thôi!", "0012": "Chào mừng cả nhà quay lại!", "0013": "Lần trước cả nhà đã đi tới trạm {tram}. Mình đi tiếp từ đó nhé?", "0014": "Chơi tiếp | Chơi lại từ đầu", "0101": "Chào {ten}, chào {nguoi}! Mình là Gấu Trúc Tròn. Hồi còn bé xíu, mình nằm gọn trong lòng mẹ và bú sữa mẹ mỗi ngày. Hôm nay mình rủ cả nhà đi thăm các bạn nhỏ khắp Trái Đất nhé.", "0102": "Cả nhà ngồi sát vào nhau. Mình cùng hít vào thật chậm, rồi thở ra thật dài, ba lần nhé.", "0103": "Hít vào… thở ra… lần {n}", "0104": "Bây giờ cả nhà ôm nhau một cái thật ấm, như mẹ gấu trúc ôm con vậy.", "0105": "Cả nhà ôm nhau rồi", "0106": "Mỗi người nói một lời cảm ơn người ngồi bên cạnh. Bạn nhỏ nói trước nhé.", "0107": "Cả nhà đã cảm ơn nhau", "0111": "Trước khi lên đường, cả nhà cùng xem một đoạn phim ngắn. Mình để ý xem các bạn nhỏ đang làm gì trong lòng mẹ nhé.", "0112": "Cả nhà xem xong rồi", "0113": "Máy chưa có mạng nên phim chưa mở được. Cả nhà cứ đi tiếp nhé, lúc khác mình xem sau.", "0201": "Trước khi lên đường, cả nhà đoán thử ba câu này nhé. Không có đúng sai đâu, cứ chọn theo điều mình nghĩ. Cuối chuyến đi mình sẽ gặp lại ba câu này.", "0202": "Hổ con, voi con, cá voi con lúc mới sinh uống gì?", "0203": "Sữa của mẹ mình | Nước suối và lá cây", "0204": "Sữa của mẹ hải cẩu có hợp với em bé người không?", "0205": "Hợp lắm, sữa nào cũng như nhau | Không, sữa mỗi loài hợp với con của loài đó", "0206": "Theo cả nhà, mẹ cho con những gì khi cho con bú?", "0207": "Chỉ có sữa thôi | Sữa, vòng tay và hơi ấm của mẹ", "0301": "Đây là quả địa cầu của cả nhà. Mỗi điểm dừng là một vùng đất có các bạn nhỏ đang chờ. Bạn nhỏ chạm vào điểm sáng đầu tiên nhé.", "0302": "Rừng tre | Rừng mưa | Rừng sâu | Thảo nguyên | Sa mạc | Băng tuyết và biển sâu | Nhà mình", "0303": "Đi hết sáu vùng đất, cả nhà sẽ về tới Nhà mình.", "0401": "Giữa rừng tre xanh mát, mẹ gấu trúc ngồi tựa gốc cây. Trong lòng mẹ có một chú gấu trúc con nhỏ xíu, hồng hồng, đang bú sữa.", "0402": "Gấu trúc con mới sinh nhỏ lắm, nằm gọn trong lòng mẹ và chưa mở mắt. Mẹ ôm con suốt ngày đêm và cho con bú sữa của mẹ.", "0403": "Gấu trúc con đang bú sữa của ai?", "0404": "Sữa của mẹ gấu trúc | Sữa của mẹ hổ", "0405": "Đúng rồi! Gấu trúc con bú sữa của mẹ gấu trúc. Mẹ nào cũng có sữa vừa đúng cho con mình.", "0406": "Mình nhìn lại nhé. Bạn nhỏ trong lòng mẹ có lông đen trắng, giống hệt mẹ gấu trúc đấy.", "0407": "{nguoi} kể cho {ten} nghe nhé. Ngày con mới sinh, con nhỏ cỡ nào? Ai bế con đầu tiên?", "0408": "Cả nhà đã kể xong", "0409": "Gấu trúc con mới sinh chỉ nặng chừng một trăm gam, nhỏ hơn mẹ chín trăm lần. Em bé người lúc mới sinh chỉ nhỏ hơn mẹ chừng hai mươi lần thôi.\nNguồn: Li và Smith, Đại học Duke, tạp chí Journal of Anatomy, 2019.", "0410": "Sách 68 Ngộ Nhận nhắc rằng trẻ sơ sinh giống một thai nhi vừa ra đời, chưa phải người lớn thu nhỏ. Bé cần được ôm sát người mẹ, da tiếp da, để thấy yên lòng.\nNguồn: sách 68 Ngộ Nhận và Giác Ngộ, ngộ nhận số 12 và 17.", "0501": "Trong rừng mưa ẩm ướt, mẹ khỉ đột ôm con vào ngực. Trên cành cây gần đó, mẹ sóc cũng đang cho sóc con bú.", "0502": "Khỉ đột con bám chặt vào ngực mẹ và bú sữa mẹ mấy năm liền. Sóc con mới sinh chưa có lông, nằm trong tổ ấm và bú sữa mẹ sóc.", "0503": "Hai bạn nhỏ bị lạc mẹ rồi. Bạn nhỏ đưa mỗi bạn về với đúng mẹ của mình nhé.", "0504": "khỉ đột con → mẹ khỉ đột | sóc con → mẹ sóc", "0505": "Hai bạn nhỏ đã về với mẹ rồi. Bạn nào cũng rúc ngay vào lòng mẹ để bú sữa.", "0506": "{nguoi} kể cho {ten} nghe nhé. Hồi bé xíu, con thích được bế thế nào? Con có hay bám chặt lấy mẹ như khỉ đột con không?", "0601": "Rừng sâu đầy hoa vàng hoa trắng. Mẹ gấu nâu ôm con, mẹ hươu đứng cho con bú, mẹ hổ nằm nghỉ cho đàn con rúc vào, và mẹ lợn rừng nằm cho bầy heo con bú no.", "0602": "Gấu nâu sinh con trong hang giữa mùa đông lạnh giá, rồi cho con bú trong hang. Hươu con vừa sinh đã đứng dậy tìm bú mẹ. Heo rừng con có những sọc dài trên lưng, trông như quả dưa.", "0603": "Bốn bạn nhỏ đang tìm mẹ. Bạn nhỏ giúp các bạn ấy nhé.", "0604": "gấu nâu con → mẹ gấu nâu | hươu con → mẹ hươu | hổ con → mẹ hổ | heo rừng con → mẹ lợn rừng", "0605": "Heo rừng con có sọc trên lưng. Còn mẹ lợn rừng thì sao?", "0606": "Mẹ cũng có sọc y hệt | Mẹ không có sọc, lông mẹ đen sẫm", "0607": "Bạn nhìn kỹ lắm! Con không giống hệt mẹ, nhưng heo con vẫn bú sữa của mẹ lợn rừng.", "0608": "Mình nhìn lại hình nhé. Mẹ lợn rừng có bộ lông đen sẫm, chỉ heo con mới có sọc thôi.", "0609": "{nguoi} kể cho {ten} nghe nhé. Con giống bố hay giống mẹ ở chỗ nào? Chỗ nào chỉ riêng con mới có?", "0701": "Thảo nguyên vàng rực dưới chân núi tuyết. Sư tử con nằm cạnh bố mẹ, ngựa vằn con đi sát bên mẹ, hươu cao cổ con ngẩng cổ lên tìm bụng mẹ, còn voi con nép dưới chân voi mẹ.", "0702": "Voi con bú sữa bằng miệng, không bú bằng vòi đâu. Lúc bú, voi con vắt cái vòi nhỏ sang một bên cho khỏi vướng.", "0703": "Bốn bạn nhỏ trên thảo nguyên đang chạy về với mẹ. Bạn nhỏ chỉ đường giúp nhé.", "0704": "sư tử con → mẹ sư tử | ngựa vằn con → mẹ ngựa vằn | hươu cao cổ con → mẹ hươu cao cổ | voi con → mẹ voi", "0711": "Voi con bú sữa mẹ bằng gì?", "0712": "Bằng cái vòi | Bằng cái miệng", "0713": "Giỏi quá! Voi con bú bằng miệng, giống em bé người vậy. Cái vòi thì vắt sang một bên.", "0714": "Nghe thì hợp lý lắm, nhưng voi con bú bằng miệng đấy. Cái vòi nhỏ được vắt sang một bên.", "0715": "{nguoi} kể cho {ten} nghe nhé. Hồi con mới biết bú, con bú thế nào? Con có hay ngủ gật lúc đang bú không?", "0801": "Giữa sa mạc nắng chói, cát vàng trải dài tới tận chân trời. Mẹ lạc đà cúi đầu, nhắm mắt thật hiền, cho lạc đà con bú.", "0802": "Sa mạc nóng và rất ít nước. Vậy mà mẹ lạc đà vẫn có sữa cho con mỗi ngày, để lạc đà con lớn lên giữa cát vàng.", "0803": "Ở giữa sa mạc khô nóng, lạc đà con lấy gì để uống?", "0804": "Sữa của mẹ lạc đà | Nước ngọt đóng chai", "0805": "Đúng rồi! Dù ở nơi khô nóng nhất, mẹ lạc đà vẫn có sữa cho con mình.", "0806": "Sa mạc không có tiệm nào bán nước đâu. Lạc đà con bú sữa của mẹ lạc đà đấy.", "0807": "{nguoi} kể cho {ten} nghe nhé. Những ngày con còn nhỏ, có hôm nào nóng nực hay mệt mỏi mà bố mẹ vẫn chăm con không?", "0808": "Em bé bú mẹ hoàn toàn trong sáu tháng đầu không cần uống thêm nước, kể cả ở xứ nóng. Sữa mẹ đã có đủ nước cho bé, giống lạc đà con giữa sa mạc.\nNguồn: Tổ chức Y tế Thế giới (WHO); sách 68 Ngộ Nhận và Giác Ngộ, ngộ nhận số 36.", "0901": "Ở vùng băng tuyết, mẹ gấu Bắc Cực ngồi ôm con trắng muốt, mẹ hải cẩu nằm trên tảng băng cho con bú. Dưới biển sâu, cá voi con bơi sát bụng mẹ để bú sữa.", "0902": "Sữa của mẹ hải cẩu và mẹ gấu Bắc Cực rất béo. Nhờ vậy con mau lớn và có một lớp mỡ dày giữ ấm giữa trời băng giá. Cá voi con thì bú mẹ ngay dưới nước.", "0903": "Ba bạn nhỏ ở nơi lạnh nhất Trái Đất đang tìm mẹ. Bạn nhỏ giúp nhé.", "0904": "gấu Bắc Cực con → mẹ gấu Bắc Cực | hải cẩu con → mẹ hải cẩu | cá voi con → mẹ cá voi", "0905": "Vì sao sữa của mẹ hải cẩu lại rất béo?", "0906": "Để hải cẩu con béo tròn trông cho vui | Để hải cẩu con có lớp mỡ giữ ấm giữa băng tuyết", "0907": "Đúng rồi! Sữa mẹ hải cẩu vừa hợp với hải cẩu con sống giữa băng tuyết. Sữa mỗi loài hợp với con của loài đó.", "0908": "Hải cẩu con tròn trịa trông vui thật, nhưng lớp mỡ ấy là để giữ ấm giữa băng tuyết đấy.", "0909": "{nguoi} kể cho {ten} nghe nhé. Những đêm lạnh khi con còn bé, bố mẹ ủ ấm cho con thế nào?", "0910": "Hải cẩu mũ trùm có sữa béo nhất từng đo được. Mẹ chỉ cho con bú chừng bốn ngày, vậy mà hải cẩu con nặng gấp đôi lúc mới sinh.\nNguồn: Bowen, Oftedal và Boness, tạp chí Canadian Journal of Zoology, 1985.", "0951": "Cả nhà về tới Nhà mình rồi! Ở đây có một em bé người đang ngồi chơi. Mình cùng nhìn xem em bé đang làm gì nhé.", "0952": "Em bé ngồi chơi cạnh một hộp sữa bột thật to. Em bé giơ hai tay về phía hộp sữa và gọi: \"Mama!\"", "0953": "Hộp sữa bột có phải là mẹ của em bé không?", "0954": "Phải, hộp sữa là mẹ | Không, mẹ của em bé là một người mẹ có vòng tay ấm", "0955": "Đúng rồi! Hộp sữa không ôm được em bé. Mẹ của em bé là một người mẹ thật, có vòng tay ấm áp.", "0956": "Mình nghĩ lại nhé. Hộp sữa không biết ôm, không biết hát ru. Mẹ của em bé là một người mẹ thật.", "0957": "Gấu trúc con bú sữa mẹ gấu trúc, voi con bú sữa mẹ voi. Vậy em bé người hợp nhất với sữa gì?", "0958": "Sữa mẹ người | Sữa của mẹ hải cẩu", "0959": "Đúng rồi! Mẹ của muôn loài đều nuôi con bằng sữa của chính loài mình, và em bé người cũng vậy.", "0960": "Sữa mẹ hải cẩu béo quá, hợp với hải cẩu con thôi. Em bé người hợp nhất với sữa mẹ người.", "0961": "Giọt sữa đầu tiên mẹ cho em bé gọi là sữa non, có màu vàng nhạt. Em bé lớn dần thì sữa mẹ cũng đổi dần theo, vừa đúng với em bé từng ngày.", "0962": "Có những em bé không bú mẹ được, vì mẹ ốm hay vì lý do khác. Các em vẫn được bố mẹ ôm ấp và yêu thương mỗi ngày.", "0963": "Điều quý nhất mẹ trao cho con là vòng tay, hơi ấm và tình thương.", "0966": "Sữa mẹ người còn biết đổi theo em bé. Khi em bé bị ốm, trong sữa mẹ có thêm nhiều tế bào bảo vệ. Em bé khỏi rồi, sữa lại trở về như cũ.\nNguồn: Riskin và cộng sự, tạp chí Pediatric Research, 2012.", "0967": "Mỗi loại sữa mang đặc điểm của loài mình. Sữa bò nhiều đạm gấp chừng ba lần sữa mẹ người, vì bê cần lớn xương thịt thật nhanh. Bé dưới mười hai tháng không uống sữa bò hay sữa dê tươi thay cho sữa mẹ.\nNguồn: Viện Nhi khoa Hoa Kỳ (AAP), khuyến nghị 1992; Ziegler, tạp chí Nutrition Reviews, 2011; sách 68 Ngộ Nhận và Giác Ngộ, ngộ nhận số 2.", "0968": "Nuôi con bằng sữa mẹ là việc của cả bố và mẹ. Bố bế con, pha nước cho mẹ, đỡ việc nhà, là bố đang cùng nuôi con bằng sữa mẹ.\nNguồn: sách 68 Ngộ Nhận và Giác Ngộ, ngộ nhận số 64.", "0964": "Sữa mẹ người để nuôi em bé người.", "0965": "{nguoi} kể cho {ten} nghe nhé. Lần đầu tiên bế con trong tay, bố mẹ đã nghĩ gì?", "1001": "Cả nhà còn nhớ ba câu đoán lúc đầu không? Mình chọn lại nhé, rồi so xem lần này có khác không.", "1002": "Mẹ của muôn loài đều nuôi con bằng sữa của mình. Hổ con, voi con, cá voi con đều bú sữa mẹ.", "1003": "Sữa mỗi loài hợp với con của loài đó. Sữa hải cẩu rất béo cho con sống giữa băng tuyết, còn sữa mẹ người hợp với em bé người.", "1004": "Lúc cho con bú, mẹ trao cả sữa, vòng tay và hơi ấm. Vì vậy em bé thấy yên lòng khi nằm trong lòng mẹ.", "1005": "Lúc đầu cả nhà chọn {truoc}. Bây giờ cả nhà chọn {sau}. Cả nhà đã cùng nhau biết thêm một điều mới.", "1101": "Xưởng nghệ thuật", "1102": "Bạn nhỏ vẽ một cặp mẹ con mà bạn thích nhất trong chuyến đi hôm nay. Hoặc cả nhà chụp chung một tấm ảnh thật vui.", "1103": "{nguoi} viết một dòng gửi {ten} nhé.", "1104": "Ví dụ, ngày con bé xíu, mẹ thích nhất lúc...", "1105": "Cất vào kỷ niệm", "1106": "Để lần sau", "1201": "Hũ Yêu thương", "1202": "Cả nhà có {cl} Châu Lộc. Mình trao một ít vào Hũ Yêu thương để gửi tới các em bé khác nhé.", "1203": "Thương trẻ thơ Việt Nam | Quỹ Robi Smiles | Nơi gia đình mình tự chọn", "1204": "Cảm ơn cả nhà. Có thêm một em bé được yêu thương nhờ tấm lòng của gia đình mình.", "1205": "Để lần sau", "1301": "Gia đình Sữa Mẹ", "1302": "{ten} và {nguoi} đã đi một vòng quanh Trái Đất, gặp mười lăm cặp mẹ con, và cùng nhau nhớ rằng sữa mẹ người để nuôi em bé người.", "1303": "Cả nhà có tất cả {cl} Châu Lộc", "1304": "🌱 Về Vườn Game-học", "1401": "Hướng dẫn cho Bố Mẹ", "1402": "Đây là game cả nhà cùng chơi. Bé chạm và chọn, bố mẹ đọc to các thẻ và kể chuyện ở Góc cả nhà. Mỗi lượt chơi khoảng mười lăm phút.", "1403": "Bé biết rằng mẹ của muôn loài đều nuôi con bằng sữa của chính loài mình, và sữa mẹ người là để nuôi em bé người.", "1404": "Ở cuối mỗi trạm có một Góc cả nhà. Bố mẹ kể cho bé nghe một chuyện ngày bé còn nhỏ. Không có câu trả lời đúng sai, bé chỉ cần được nghe.", "1405": "Kiến thức về loài vật là điều phổ thông, đã đơn giản cho bé. Theo khuyến nghị của Tổ chức Y tế Thế giới, em bé nên được bú mẹ hoàn toàn trong sáu tháng đầu, rồi bú tiếp cùng ăn dặm đến hai tuổi hoặc lâu hơn.\nNguồn: Tổ chức Y tế Thế giới (WHO) và UNICEF.", "1411": "Nguồn khoa học trong game: Tổ chức Y tế Thế giới (WHO) và UNICEF; Viện Nhi khoa Hoa Kỳ (AAP), 1992; Riskin và cộng sự, Pediatric Research, 2012; Ziegler, Nutrition Reviews, 2011; Bowen, Oftedal và Boness, Canadian Journal of Zoology, 1985; Li và Smith, Journal of Anatomy, 2019; sách 68 Ngộ Nhận và Giác Ngộ.", "1406": "Nếu bé nhà mình không được bú mẹ, bố mẹ cứ yên tâm chơi cùng con. Game không chê trách ai. Điều bé cần nhất là được ôm ấp và yêu thương.", "1407": "Châu Lộc là điểm trong game, giống tiền trong Cờ tỷ phú. Không đổi ra tiền thật, không bị trừ khi chọn sai.", "1408": "Game tự lưu sau mỗi bước. Lần sau mở lại, cả nhà chọn Chơi tiếp để đi tiếp từ chỗ đã dừng.", "1409": "Game không gửi dữ liệu đi đâu, không có quảng cáo, không nhắc tên hãng sữa nào.", "1410": "Về Trang Chào", "1501": "Tiếp nhé", "1502": "Bỏ qua", "1503": "Về bản đồ", "1504": "Bố mẹ đọc to", "1505": "Lượt của bé", "1506": "Góc cả nhà", "1507": "Dành cho bố mẹ", "1508": "Biết thêm một điều", "1509": "Chạm vào một bạn nhỏ, rồi chạm vào mẹ của bạn ấy.", "1510": "Chưa phải mẹ của bạn ấy rồi. Mình thử mẹ khác nhé.", "1511": "Bấm vào đây rồi cùng thở nhé", "1513": "Đã xong", "1514": "Câu {n} trên 3", "1515": "Vẽ | Chọn ảnh | Xóa hình", "1516": "Cả nhà trao {so} Châu Lộc", "1517": "Trao vào Hũ", "1518": "Cả nhà đã trao {so} Châu Lộc cho {quy}", "1519": "Tải giấy chứng nhận", "1520": "Châu Lộc"}};
+var ANH={"A01": "../../tep/4557e567aef8a3ac.webp", "A02": "../../tep/3ab7d1eb32747ecb.webp", "A03": "../../tep/b0a3d54dd19bfd58.webp", "A04": "../../tep/302674bbf221d85f.webp", "A05": "../../tep/9c066f44a7b1e674.webp", "A06": "../../tep/bc83085f55ca5b52.webp", "A07": "../../tep/7544cd1733af0879.webp", "B01": "../../tep/974a89fc94406b6f.webp", "B02": "../../tep/db9e0abf18821478.webp", "B03": "../../tep/6c7c9af6039ecca3.webp", "B04": "../../tep/fda1e605c41703ad.webp", "B05": "../../tep/0a830f8e1ea3ab47.webp", "B06": "../../tep/46cc0db7c6a3b9c4.webp", "B07": "../../tep/d40185369abf9806.webp", "B08": "../../tep/436d080c32022854.webp", "B09": "../../tep/03dee79681d375eb.webp", "B10": "../../tep/e14e33aa72a96ccf.webp", "B11": "../../tep/c3c74479facde05b.webp", "B12": "../../tep/e7767e55f4c90fe8.webp", "H01": "../../tep/335f00896154cf2d.webp", "H02": "../../tep/c54dcffce7f51e46.webp", "H03": "../../tep/17ad76925ef7c222.webp", "H04": "../../tep/13ecc87a895f08fa.webp", "H05": "../../tep/3422860903feadc9.webp", "H06": "../../tep/84f384c7b5fd56e0.webp", "H07": "../../tep/944682ded3d22e72.webp", "H08": "../../tep/a6aa9896c546e27a.webp", "H09": "../../tep/fa379c363f5ff28f.webp", "H10": "../../tep/78da8de6f6fb257d.webp", "M01C": "../../tep/728cc71bbe08ddfd.webp", "M01M": "../../tep/ad21e300c57a79fe.webp", "M01N": "../../tep/c2fbbd0e5ab177dc.webp", "M02C": "../../tep/938479994ad2e938.webp", "M02M": "../../tep/af100b7e92934466.webp", "M02N": "../../tep/ced575397fae37f3.webp", "M03C": "../../tep/9f785ee19cc4390a.webp", "M03M": "../../tep/c6bf726424f5a717.webp", "M03N": "../../tep/affabcadc93933b5.webp", "M04C": "../../tep/d99c2540157c0298.webp", "M04M": "../../tep/efe27e0649cc37da.webp", "M04N": "../../tep/fb7d01059100caf3.webp", "M05C": "../../tep/57f960f624bbb471.webp", "M05M": "../../tep/b2cf96266d61d6df.webp", "M05N": "../../tep/926fdc2c37ff9b9f.webp", "M06C": "../../tep/67b4c3790804cd2d.webp", "M06M": "../../tep/c2f8960db5713a1c.webp", "M06N": "../../tep/eddccdcd557a61c4.webp", "M07C": "../../tep/a496177fa807ee39.webp", "M07M": "../../tep/e0c57ff5cca47c77.webp", "M07N": "../../tep/a3fe9a9910ff0a3c.webp", "M08C": "../../tep/5f3c762fccfed70f.webp", "M08M": "../../tep/34c68cddf8df6749.webp", "M08N": "../../tep/6976bcac5aff49a0.webp", "M09C": "../../tep/27d3e8e62a077319.webp", "M09M": "../../tep/f97f7dd20ca54d31.webp", "M09N": "../../tep/607970c35d0984cb.webp", "M10C": "../../tep/19e09ad6cd37ad14.webp", "M10M": "../../tep/b745be6952a0c5b9.webp", "M10N": "../../tep/b588d30fea2ec313.webp", "M11C": "../../tep/95202d6f2e987376.webp", "M11M": "../../tep/507d60f073194a6e.webp", "M11N": "../../tep/6a323e15cf1ff47e.webp", "M12C": "../../tep/3fd8b7b36a0ea1da.webp", "M12M": "../../tep/becb3f062579102f.webp", "M12N": "../../tep/4d3f57393bead936.webp", "M13C": "../../tep/83d207d06caa57b3.webp", "M13M": "../../tep/2992c2b15ebee6f0.webp", "M13N": "../../tep/f197dbf93440992c.webp", "M14C": "../../tep/36cb47260f906259.webp", "M14M": "../../tep/1781b67b35f5534d.webp", "M14N": "../../tep/707564e3d45db589.webp", "M15C": "../../tep/097b857771fba76d.webp", "M15M": "../../tep/fa807db3cfa422ad.webp", "M15N": "../../tep/f3faaf05c79276d2.webp", "P01": "../../tep/f35f2d7855a75308.webp", "P02": "../../tep/35b4e6f18cecf640.webp", "P03": "../../tep/f8061061a2df5539.webp", "P04": "../../tep/0693a400c9f51bbc.webp", "P05": "../../tep/0869d13221a7b984.webp", "P06": "../../tep/85c665db1b7b058e.webp", "P07": "../../tep/0d5004978f589c80.webp", "NAM": "../../tep/1945869dcfb2eab7.webp", "Q01": "../../tep/c7b8998af2d100d2.png", "Q02": "../../tep/714e0faa08985302.png"};
+var AM_GAME={"bam": "../../tep/5d91111b7557a27c.mp3", "dung": "../../tep/bac742c4df0a0764.mp3", "sai": "../../tep/9eebc292ab323129.mp3", "sang": "../../tep/5c40438bf6a09195.mp3", "xong": "../../tep/fce5c8095b22529c.mp3", "nen": "../../tep/732e5777383e906e.mp3"};
+(function(){
+"use strict";
+var C=CFG.chu, A=ANH, LKEY="vw-"+CFG.id+"-l"+CFG.level;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function raw(k,v){var s=C[k];if(s==null){console.error("thiếu khối "+k);return "";}v=v||{};return s.replace(/\{(\w+)\}/g,function(m,n){return n in v?v[n]:(n==="ten"?S.ten:n==="nguoi"?S.nguoi:n==="cl"?S.cl:m);});}
+function T(k,v){return raw(k,v).split("\n").map(function(l){return /^Nguồn:/.test(l)?'<small class="nguon">'+esc(l)+"</small>":"<p>"+esc(l)+"</p>";}).join("");}
+function L(k,v){return esc(raw(k,v));}
+function O(k){return raw(k).split(/\s*\|\s*/);}
+function img(code,cls,alt){return '<img class="'+(cls||"")+'" src="'+A[code]+'" alt="'+esc(alt||"")+'">';}
+var $=function(s){return document.querySelector(s);};
+
+/* ---------- âm thanh: tiếng bấm, đúng, sai, lấp lánh, xong trạm, nhạc nền nhỏ ---------- */
+var AMK=LKEY+":am",tat=0,nhac=null,luc=0,AU={};
+try{tat=localStorage.getItem(AMK)==="0"?1:0;}catch(e){}
+function am(k,vol){luc=Date.now();if(tat||typeof AM_GAME==="undefined"||!AM_GAME[k])return;try{var a=AU[k]||(AU[k]=new Audio(AM_GAME[k]));var b=a.paused?a:a.cloneNode();b.volume=vol||.6;b.currentTime=0;var pr=b.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}}
+function nhacNen(){if(typeof AM_GAME==="undefined"||!AM_GAME.nen)return;if(!nhac){nhac=new Audio(AM_GAME.nen);nhac.loop=true;nhac.volume=.16;}
+  if(tat||(P&&P.view==="phim"))nhac.pause();else{var pr=nhac.play();if(pr&&pr.catch)pr.catch(function(){});}}
+function veNut(){var b=$("#amb");b.textContent=tat?"🔇":"🔊";b.classList.toggle("tat",!!tat);}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button,a.nut");
+  if(b&&b.id!=="amb"&&Date.now()-luc>60)am("bam",.45);nhacNen();});
+$("#amb").onclick=function(){tat=tat?0:1;try{localStorage.setItem(AMK,tat?"0":"1");}catch(e){}veNut();};
+veNut();
+
+/* ---------- trạng thái và lưu tiến độ ---------- */
+var S,P;
+function moi(){return{ten:"",nguoi:"",cl:0,nghi:0,phim:0,cong:[],ve:[],done:[],xuong:null,hu:null,ended:0,da:{}};}
+function save(){try{localStorage.setItem(LKEY,JSON.stringify({S:S,P:P}));}catch(e){}}
+function load(){try{var d=JSON.parse(localStorage.getItem(LKEY)||"null");if(d&&d.S&&d.P)return d;}catch(e){}return null;}
+function cong(n,khoa){ /* cộng Châu Lộc một lần cho mỗi việc */
+  if(khoa){if(S.da[khoa])return;S.da[khoa]=1;}
+  S.cl+=n;$("#clso").textContent=S.cl;var b=document.createElement("div");b.className="cl-bay";b.textContent="+"+n+" 💎";document.body.appendChild(b);setTimeout(function(){b.remove();},1300);save();}
+
+/* ---------- bảy trạm ---------- */
+var TEN=O("0302");
+var NEN=["B02","B03","B04","B05","B06","B07","B09"];
+var MC=["M01N","M02N","M04N","M11N","M12N","M14N","P01"];
+var GHIM=[[.27,.27],[.52,.21],[.80,.34],[.80,.56],[.68,.74],[.30,.74],[.22,.55]];
+var TRAM=[
+ [{k:"canh",c:"0401",h:["M01N"]},{k:"that",c:"0402",h:["M01C"]},
+  {k:"hoi",q:"0403",o:"0404",d:0,oh:["M01M","M06M"],ok:"0405",no:"0406"},
+  {k:"them",c:"0409",h:["M01C"]},{k:"goc",c:"0407"},{k:"bome",c:"0410"}],
+ [{k:"canh",c:"0501",h:["M02N","M03N"]},{k:"that",c:"0502",h:["M03C"]},
+  {k:"ghep",c:"0503",m:["M02","M03"],xong:"0505"},{k:"goc",c:"0506"}],
+ [{k:"canh",c:"0601",h:["M04N","M05N","M06N","M07N"]},{k:"that",c:"0602",h:["M07C"]},
+  {k:"ghep",c:"0603",m:["M04","M05","M06","M07"]},
+  {k:"hoi",q:"0605",o:"0606",d:1,qh:"M07N",ok:"0607",no:"0608"},{k:"goc",c:"0609"}],
+ [{k:"canh",c:"0701",h:["M08N","M09N","M10N","M11N"]},{k:"that",c:"0702",h:["M11N"]},
+  {k:"ghep",c:"0703",m:["M08","M09","M10","M11"]},
+  {k:"hoi",q:"0711",o:"0712",d:1,qh:"M11C",ok:"0713",no:"0714"},{k:"goc",c:"0715"}],
+ [{k:"canh",c:"0801",h:["M12N"]},{k:"that",c:"0802",h:["M12C"]},
+  {k:"hoi",q:"0803",o:"0804",d:0,oh:["M12M",null],ok:"0805",no:"0806"},{k:"goc",c:"0807"},{k:"bome",c:"0808"}],
+ [{k:"canh",c:"0901",h:["M13N","M14N","M15N"]},{k:"that",c:"0902",h:["M15N"],b:"B08"},
+  {k:"ghep",c:"0903",m:["M13","M14","M15"]},
+  {k:"hoi",q:"0905",o:"0906",d:1,qh:"M14N",ok:"0907",no:"0908"},{k:"them",c:"0910",h:["M14C"]},{k:"goc",c:"0909"}],
+ [{k:"loi",c:"0951",g:"A02"},{k:"canh",c:"0952",h:["P02"]},
+  {k:"hoi",q:"0953",o:"0954",d:1,oh:["P03","P04"],ok:"0955",no:"0956"},
+  {k:"hoi",q:"0957",o:"0958",d:0,oh:["P01","M14M"],ok:"0959",no:"0960"},
+  {k:"that",c:"0961",h:["H01"]},{k:"diu",c:["0962","0963"],h:["P05"]},{k:"them",c:"0966",h:["P01"]},
+  {k:"goc",c:"0965"},{k:"bome",c:["0967","0968"],h:["P05"]},{k:"ket",c:"0964",h:["P06"],b:"B12"}]
+];
+
+/* ---------- khung màn ---------- */
+function nen(b){$("#nen").style.backgroundImage=b?"url("+A[b]+")":"none";}
+function hud(on,map){$("#hud").hidden=!on;$("#vebd").hidden=!map;$("#clso").textContent=S.cl;}
+function ve(html){var a=$("#app");a.innerHTML=html;window.scrollTo(0,0);}
+function bam(sel,fn){var e=$(sel);if(e)e.onclick=fn;}
+function boqua(){return '<button class="boqua" id="bq">'+L("1502")+"</button>";}
+function ban(gt,html){return '<div class="ban">'+img(gt,"gt","Gấu Trúc Tròn")+'<div class="loi">'+html+"</div></div>";}
+
+function go(view,o){P=Object.assign({view:view},o||{});save();R();}
+function R(){var f=V[P.view]||V.chao;f();if(nhac)nhacNen();}
+
+var V={};
+/* trang chào */
+V.chao=function(){nen("B01");hud(false);
+  var d=load(),tiep="";
+  if(d&&d.P&&d.P.view!=="chao"&&d.S&&d.S.ten&&!d.S.ended){var ten=TEN[(d.P.tr!=null?d.P.tr:(d.S.done.length?Math.max.apply(null,d.S.done):0))]||TEN[0];var b=O("0014");
+    tiep='<div class="the" id="tiep"><h2>'+L("0012")+"</h2>"+T("0013",{tram:esc(ten)})+'<div class="hang"><button class="nut" id="ct">'+esc(b[0])+'</button><button class="nut phu" id="cl0">'+esc(b[1])+"</button></div></div>";}
+  ve(tiep+'<div class="the">'+img("A07","hinh","Bé Nấm và Gấu Trúc Tròn")+
+   "<h1>"+L("0001",{ten:esc(S.ten||raw("0005"))})+"</h1><h2>"+L("0002")+"</h2>"+T("0003")+
+   '<label class="l" for="ten">'+L("0004")+'</label><input class="o" id="ten" maxlength="24" autocomplete="off" value="'+esc(S.ten)+'">'+
+   '<label class="l" for="nguoi">'+L("0006")+'</label><input class="o" id="nguoi" maxlength="24" autocomplete="off" value="'+esc(S.nguoi)+'">'+
+   '<div class="phanhoi no">'+T("0008")+"</div>"+'<p style="font-size:15px;color:var(--nhat);margin-top:10px">'+L("0010")+"</p>"+
+   '<button class="nut xanh" id="batdau">'+L("0011")+'</button><button class="nut phu" id="hd">'+L("0009")+"</button>"+
+   '<div class="logo2">'+img("Q01","","Quỹ Thương trẻ thơ")+img("Q02","","Quỹ Robi Smiles")+"</div></div>");
+  bam("#hd",function(){go("bome2",{tu:"chao"});});
+  bam("#batdau",function(){S=moi();S.ten=sach($("#ten").value)||raw("0005");S.nguoi=sach($("#nguoi").value)||raw("0007");go("nghi",{st:0});});
+  bam("#ct",function(){S=d.S;P=d.P;save();R();});
+  bam("#cl0",function(){try{localStorage.removeItem(LKEY);localStorage.removeItem(LKEY+":tranh");}catch(e){}S=moi();P={view:"chao"};R();});
+};
+function sach(s){return String(s||"").replace(/[<>{}"`\\]/g,"").replace(/\s+/g," ").trim().slice(0,24);}
+
+/* trang Bố Mẹ */
+V.bome2=function(){nen("B01");hud(false);
+  ve('<div class="the"><h1>'+L("1401")+'</h1><ul class="sach">'+["1402","1403","1404","1405","1406","1407","1408","1409","1411"].map(function(k){return"<li>"+T(k)+"</li>";}).join("")+
+   '</ul><div class="logo2">'+img("Q01","","Quỹ Thương trẻ thơ")+img("Q02","","Quỹ Robi Smiles")+'</div><button class="nut" id="lui">'+L("1410")+"</button></div>");
+  bam("#lui",function(){go(P.tu||"chao");});
+};
+
+/* nghi thức mở đầu */
+V.nghi=function(){nen("B01");hud(true);var st=P.st||0,h="";
+  if(st===0)h=ban("A01",T("0101"))+'<button class="nut" id="nx">'+L("1501")+"</button>";
+  if(st===1)h='<span class="nhan nha">'+L("1506")+"</span>"+ban("A06",T("0102"))+'<div class="vong" id="vong" role="button" tabindex="0">'+L("1511")+"</div>";
+  if(st===2)h='<span class="nhan nha">'+L("1506")+"</span>"+img("A06","hinh","")+T("0104")+'<button class="nut" id="nx">'+L("0105")+"</button>";
+  if(st===3)h='<span class="nhan nha">'+L("1506")+"</span>"+img("A05","hinh","")+T("0106")+'<button class="nut" id="nx">'+L("0107")+"</button>";
+  ve('<div class="the">'+h+boqua()+"</div>");
+  var tiep=function(diem){if(diem)cong(2,"nghi"+st);if(st<3)go("nghi",{st:st+1});else{S.nghi=1;go("phim");}};
+  bam("#nx",function(){tiep(st>0);});bam("#bq",function(){tiep(false);});
+  var v=$("#vong");if(v){var n=0,chay=0;v.onclick=function(){if(chay)return;chay=1;n++;v.classList.add("vao");v.textContent=raw("0103",{n:n});
+    setTimeout(function(){v.classList.remove("vao");setTimeout(function(){chay=0;if(n>=3){tiep(true);}else v.textContent=raw("0103",{n:n})+" ✓";},3000);},3000);};}
+};
+
+/* xem phim UNICEF */
+V.phim=function(){nen("B01");hud(true);
+  var mang=navigator.onLine!==false;
+  ve('<div class="the">'+img("P07","hinh ngang","Cả nhà xem phim")+'<span class="nhan">'+L("1504")+"</span>"+T("0111")+
+   (mang?'<div style="position:relative;aspect-ratio:16/9;margin-top:10px"><iframe style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:14px" src="https://www.youtube-nocookie.com/embed/-kgJpS3vc4c?rel=0&playsinline=1" title="Phim UNICEF" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'+
+     ""
+   :'<div class="phanhoi no">'+T("0113")+"</div>")+
+   '<button class="nut" id="nx">'+L("0112")+"</button>"+boqua()+"</div>");
+  bam("#nx",function(){cong(2,"phim");S.phim=1;go("cong",{st:0});});bam("#bq",function(){S.phim=1;go("cong",{st:0});});
+};
+
+/* Cổng khởi hành: ba câu, không chấm */
+var CQ=[["0202","0203"],["0204","0205"],["0206","0207"]];
+V.cong=function(){nen("B10");hud(true);var st=P.st||0,q=CQ[st],o=O(q[1]);
+  ve('<div class="the"><span class="nhan nha">'+L("1514",{n:st+1})+"</span>"+(st===0?ban("A03",T("0201")):"")+
+   "<h2>"+L(q[0])+'</h2><div class="chon">'+o.map(function(x,i){return'<button data-i="'+i+'">'+esc(x)+"</button>";}).join("")+"</div>"+boqua()+"</div>");
+  [].forEach.call(document.querySelectorAll(".chon button"),function(b){b.onclick=function(){S.cong[st]=+b.dataset.i;b.classList.add("da");cong(1,"cong"+st);setTimeout(sau,350);};});
+  function sau(){if(st<2)go("cong",{st:st+1});else go("map");}
+  bam("#bq",sau);
+};
+
+/* bản đồ */
+V.map=function(){nen(null);hud(true,false);
+  var dang=dangTram();
+  var g=GHIM.map(function(p,i){var xong=S.done.indexOf(i)>=0,khoa=!xong&&i!==dang;
+    return'<button class="ghim'+(xong?" xong":"")+(khoa?" khoa":"")+(i===dang?" dang":"")+'" data-i="'+i+'" style="left:'+p[0]*100+"%;top:"+p[1]*100+'%">'+
+      (xong?img(MC[i],"mc",""):"")+img(xong||i===dang?"H06":"H05","p","")+"<span>"+esc(TEN[i])+(xong?" ✓":"")+"</span></button>";}).join("");
+  var mo=S.done.indexOf(6)>=0;
+  ve('<div class="the" style="padding:12px">'+ban("A02",T(dang===6&&S.done.length<6?"0303":"0301"))+'<div class="bd">'+img("B11","","Quả địa cầu")+g+"</div>"+
+   '<div class="o2"><button data-t="xuong"'+(mo?"":' class="khoa"')+">"+img("A07","","")+L("1101")+(S.xuong?" ✓":"")+"</button>"+
+   '<button data-t="hu"'+(mo?"":' class="khoa"')+">"+img("Q01","","")+L("1201")+(S.hu?" ✓":"")+"</button></div></div>");
+  [].forEach.call(document.querySelectorAll(".ghim"),function(b){b.onclick=function(){var i=+b.dataset.i;if(b.classList.contains("khoa")){if(i===6){var p=document.querySelector(".ban .loi");p.innerHTML=T("0303");}return;}go("tram",{tr:i,st:0});};});
+  [].forEach.call(document.querySelectorAll(".o2 button"),function(b){b.onclick=function(){if(!mo)return;go(b.dataset.t);};});
+};
+function dangTram(){for(var i=0;i<6;i++)if(S.done.indexOf(i)<0)return i;return S.done.indexOf(6)<0?6:-1;}
+
+/* một trạm */
+V.tram=function(){var tr=P.tr,st=P.st||0,b=TRAM[tr][st];if(!b){xongTram(tr);return;}
+  nen(b.b||NEN[tr]);hud(true,true);$("#vebd").textContent="🗺 "+raw("1503");$("#vebd").onclick=function(){go("map");};
+  var di=function(diem){if(diem)cong(diem,"t"+tr+"-"+st);go("tram",{tr:tr,st:st+1});};
+  var tde='<h2 style="font-size:16px;color:var(--nhat);margin:0 0 6px">'+esc((tr+1)+" · "+TEN[tr])+"</h2>";
+  var hs=function(h){return !h?"":h.length===1?img(h[0],"hinh",""):'<div class="luoihinh">'+h.map(function(x){return img(x,"","");}).join("")+"</div>";};
+  var cs=function(c){return [].concat(c).map(function(k){return T(k);}).join("");};
+  var h="";
+  if(b.k==="loi")h=ban(b.g,T(b.c));
+  if(b.k==="canh"||b.k==="that")h='<span class="nhan">'+L("1504")+"</span>"+hs(b.h)+'<div class="loi">'+cs(b.c)+"</div>";
+  if(b.k==="them")h='<span class="nhan">'+L("1508")+"</span>"+hs(b.h)+'<div class="loi">'+cs(b.c)+"</div>";
+  if(b.k==="diu")h='<span class="nhan">'+L("1504")+"</span>"+hs(b.h)+'<div class="loi">'+cs(b.c)+"</div>";
+  if(b.k==="bome")h='<span class="nhan bm">'+L("1507")+"</span>"+hs(b.h)+'<div class="loi">'+cs(b.c)+"</div>";
+  if(b.k==="goc")h='<span class="nhan nha">'+L("1506")+"</span>"+ban("A05",T(b.c))+'<button class="nut" id="nx">'+L("0408")+"</button>";
+  if(b.k==="ket")h=hs(b.h)+'<div class="ket">'+L(b.c)+"</div>";
+  if(b.k==="hoi"){var o=O(b.o);
+    h='<span class="nhan be">'+L("1505")+"</span>"+(b.qh?img(b.qh,"hinh",""):"")+"<h2>"+L(b.q)+'</h2><div class="chon'+(b.oh?" hai":"")+'">'+
+      o.map(function(x,i){return'<button data-i="'+i+'">'+(b.oh&&b.oh[i]?img(b.oh[i],"",""):"")+"<span>"+esc(x)+"</span></button>";}).join("")+'</div><div id="ph"></div>';}
+  if(b.k==="ghep")h='<span class="nhan be">'+L("1505")+"</span>"+ban("A02",T(b.c))+'<p style="font-size:14px;color:var(--nhat)">'+L("1509")+'</p><div class="ghep" id="gh"></div><div id="ph"></div>';
+  if(h.indexOf('id="nx"')<0&&b.k!=="hoi"&&b.k!=="ghep")h+='<button class="nut" id="nx">'+L("1501")+"</button>";
+  ve('<div class="the">'+tde+h+boqua()+"</div>");
+  bam("#nx",function(){di(b.k==="goc"?3:1);});bam("#bq",function(){di(0);});
+  if(b.k==="hoi")hoi(b,di);
+  if(b.k==="ghep")ghep(b,di);
+};
+function hoi(b,di){var xong=0;
+  [].forEach.call(document.querySelectorAll(".chon button"),function(bt){bt.onclick=function(){if(xong)return;var i=+bt.dataset.i,ph=$("#ph");
+    if(i===b.d){xong=1;am("dung");bt.classList.add("dung");ph.innerHTML='<div class="phanhoi ok">'+ban("A04",T(b.ok))+'</div><button class="nut" id="nx">'+L("1501")+"</button>";bam("#nx",function(){di(3);});ph.scrollIntoView({behavior:"smooth",block:"nearest"});}
+    else{am("sai",.5);bt.classList.remove("sai");void bt.offsetWidth;bt.classList.add("sai");ph.innerHTML='<div class="phanhoi no">'+T(b.no)+"</div>";}};});
+}
+function tron(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function ghep(b,di){var con=tron(b.m),me=tron(b.m),sel=null,con_lai=b.m.length,g=$("#gh"),dk=b.m.length>3?' style="grid-template-columns:repeat(2,1fr)"':"";
+  g.innerHTML="<h3>🐾</h3><div class=\"dong\""+dk+">"+con.map(function(m){return'<button data-c="'+m+'">'+img(m+"C","","")+"</button>";}).join("")+
+    "</div><h3>💛</h3><div class=\"dong\""+dk+">"+me.map(function(m){return'<button data-m="'+m+'">'+img(m+"M","","")+"</button>";}).join("")+"</div>";
+  if(b.m.length>3&&innerWidth>560)[].forEach.call(g.querySelectorAll(".dong"),function(d){d.style.gridTemplateColumns="repeat("+b.m.length+",1fr)";});
+  [].forEach.call(g.querySelectorAll("[data-c]"),function(x){x.onclick=function(){[].forEach.call(g.querySelectorAll(".chon1"),function(y){y.classList.remove("chon1");});sel=x;x.classList.add("chon1");$("#ph").innerHTML="";};});
+  [].forEach.call(g.querySelectorAll("[data-m]"),function(x){x.onclick=function(){if(x.classList.contains("xong")||!sel)return;
+    if(sel.dataset.c===x.dataset.m){am("sang",.55);x.classList.remove("sai");x.classList.add("xong");x.querySelector("img").src=A[x.dataset.m+"N"];x.insertAdjacentHTML("beforeend",'<span class="tim">💗</span>');sel.classList.add("an");sel.classList.remove("chon1");sel=null;
+      cong(2,"g"+x.dataset.m);if(--con_lai===0){$("#ph").innerHTML=(b.xong?'<div class="phanhoi ok">'+ban("A04",T(b.xong))+"</div>":'<div class="phanhoi ok">'+ban("A04","<p>💗</p>")+"</div>")+'<button class="nut" id="nx">'+L("1501")+"</button>";bam("#nx",function(){di(1);});$("#ph").scrollIntoView({behavior:"smooth",block:"nearest"});}}
+    else{am("sai",.5);x.classList.remove("sai");void x.offsetWidth;x.classList.add("sai");$("#ph").innerHTML='<div class="phanhoi no">'+T("1510")+"</div>";}};});
+}
+function xongTram(tr){am("xong",.6);if(S.done.indexOf(tr)<0)S.done.push(tr);save();if(tr===6)go("ve",{st:0});else go("map");}
+
+/* Cổng về */
+V.ve=function(){nen("B12");hud(true);var st=P.st||0,q=CQ[st],o=O(q[1]),chon=S.ve[st];
+  var h='<span class="nhan nha">'+L("1514",{n:st+1})+"</span>"+(st===0?ban("A03",T("1001")):"")+"<h2>"+L(q[0])+'</h2><div class="chon">'+
+    o.map(function(x,i){return'<button data-i="'+i+'"'+(chon===i?' class="da"':"")+">"+esc(x)+"</button>";}).join("")+'</div><div id="ph"></div>';
+  ve('<div class="the">'+h+boqua()+"</div>");
+  var giai=function(){var ph=$("#ph"),tr=S.cong[st];ph.innerHTML='<div class="phanhoi ok">'+ban("A04",T(["1002","1003","1004"][st])+
+      (tr!=null?T("1005",{truoc:"“"+esc(o[tr])+"”",sau:"“"+esc(o[S.ve[st]])+"”"}):""))+'</div><button class="nut" id="nx">'+L("1501")+"</button>";bam("#nx",sau);};
+  [].forEach.call(document.querySelectorAll(".chon button"),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll(".chon button"),function(y){y.classList.remove("da");});b.classList.add("da");S.ve[st]=+b.dataset.i;cong(2,"ve"+st);giai();};});
+  if(chon!=null)giai();
+  function sau(){if(st<2)go("ve",{st:st+1});else go(S.xuong?(S.hu?"huy":"hu"):"xuong");}
+  bam("#bq",sau);
+};
+
+/* Xưởng nghệ thuật */
+V.xuong=function(){nen("B12");hud(true,true);$("#vebd").textContent="🗺 "+raw("1503");$("#vebd").onclick=function(){go("map");};
+  var nut=O("1515"),mau=["#14206B","#F96726","#F9C12D","#4E9F2E","#EB5CAC","#8B5A2B"];
+  ve('<div class="the"><h2>'+L("1101")+"</h2>"+ban("A07",T("1102"))+'<canvas id="cv" width="800" height="600"></canvas>'+
+   '<div class="mau">'+mau.map(function(m,i){return'<button data-m="'+m+'"'+(i?"":' class="on"')+' style="background:'+m+'" aria-label="màu"></button>';}).join("")+"</div>"+
+   '<div class="hang"><label class="nut phu" style="margin-top:0;text-align:center">'+esc(nut[1])+'<input type="file" id="tep" accept="image/*" hidden></label><button class="nut phu" id="xoa" style="margin-top:0">'+esc(nut[2])+"</button></div>"+
+   '<label class="l" for="dong">'+L("1103")+'</label><textarea class="o" id="dong" rows="2" maxlength="160" placeholder="'+L("1104")+'">'+esc(S.xuong&&S.xuong.dong||"")+"</textarea>"+
+   '<button class="nut" id="luu">'+L("1105")+'</button><button class="boqua" id="bq">'+L("1106")+"</button></div>");
+  var cv=$("#cv"),cx=cv.getContext("2d"),ve_=0,mauHt=mau[0];
+  function trang(){cx.fillStyle="#fff";cx.fillRect(0,0,800,600);}
+  trang();try{var cu=localStorage.getItem(LKEY+":tranh");if(cu){var im=new Image();im.onload=function(){cx.drawImage(im,0,0,800,600);};im.src=cu;}}catch(e){}
+  function pt(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)*800/r.width,(e.clientY-r.top)*600/r.height];}
+  cv.onpointerdown=function(e){ve_=1;cv.setPointerCapture(e.pointerId);var p=pt(e);cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineWidth=9;cx.lineCap="round";cx.lineJoin="round";cx.strokeStyle=mauHt;};
+  cv.onpointermove=function(e){if(!ve_)return;var p=pt(e);cx.lineTo(p[0],p[1]);cx.stroke();};
+  cv.onpointerup=cv.onpointercancel=function(){ve_=0;};
+  [].forEach.call(document.querySelectorAll(".mau button"),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll(".mau button"),function(y){y.classList.remove("on");});b.classList.add("on");mauHt=b.dataset.m;};});
+  bam("#xoa",trang);
+  $("#tep").onchange=function(){var f=this.files[0];if(!f)return;var u=URL.createObjectURL(f),im=new Image();im.onload=function(){trang();var k=Math.min(800/im.width,600/im.height),w=im.width*k,h=im.height*k;cx.drawImage(im,(800-w)/2,(600-h)/2,w,h);URL.revokeObjectURL(u);};im.src=u;};
+  bam("#luu",function(){try{localStorage.setItem(LKEY+":tranh",cv.toDataURL("image/jpeg",.7));}catch(e){}S.xuong={dong:sach2($("#dong").value)};cong(5,"xuong");go(S.hu?"huy":"hu");});
+  bam("#bq",function(){go(S.hu?"huy":"hu");});
+};
+function sach2(s){return String(s||"").replace(/[<>{}`\\]/g,"").trim().slice(0,160);}
+
+/* Hũ Yêu thương */
+V.hu=function(){nen("B12");hud(true,true);$("#vebd").textContent="🗺 "+raw("1503");$("#vebd").onclick=function(){go("map");};
+  var q=O("1203"),chon=0,so=Math.max(1,Math.round(S.cl/2));
+  ve('<div class="the"><h2>'+L("1201")+"</h2>"+ban("A05",T("1202"))+'<div class="quy">'+q.map(function(x,i){return'<button data-q="'+i+'"'+(i?"":' class="on"')+">"+(i<2?img(i?"Q02":"Q01","",""):'<span style="width:64px;text-align:center;font-size:28px">🌱</span>')+"<span>"+esc(x)+"</span></button>";}).join("")+"</div>"+
+   '<p id="sotrao" style="margin-top:12px">'+L("1516",{so:so})+'</p><input type="range" id="rg" min="1" max="'+Math.max(1,S.cl)+'" value="'+so+'">'+
+   '<button class="nut" id="trao">'+L("1517")+'</button><button class="boqua" id="bq">'+L("1205")+"</button></div>");
+  [].forEach.call(document.querySelectorAll(".quy button"),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll(".quy button"),function(y){y.classList.remove("on");});b.classList.add("on");chon=+b.dataset.q;};});
+  $("#rg").oninput=function(){so=+this.value;$("#sotrao").textContent=raw("1516",{so:so});};
+  bam("#trao",function(){S.hu={quy:q[chon],so:so};save();
+    ve('<div class="the" style="text-align:center">'+img(chon<2?(chon?"Q02":"Q01"):"A05","hinh","")+"<h2>"+L("1516",{so:so})+"</h2>"+T("1204")+'<button class="nut" id="nx">'+L("1501")+"</button></div>");
+    bam("#nx",function(){go("huy");});});
+  bam("#bq",function(){go("huy");});
+};
+
+/* Huy chương */
+V.huy=function(){nen("B12");hud(true,true);$("#vebd").textContent="🗺 "+raw("1503");$("#vebd").onclick=function(){go("map");};
+  if(!S.ended){S.ended=1;save();am("xong",.6);}
+  ve('<div class="giay" style="background-image:url('+A.H10+')">'+img("H09","hc","Huy chương")+"<h2>"+L("1301")+"</h2>"+T("1302")+"<p><b>"+L("1303")+"</b></p>"+
+   (S.hu?"<p>"+L("1518",{so:S.hu.so,quy:esc(S.hu.quy)})+"</p>":"")+"</div>"+
+   '<div class="the" style="text-align:center">'+img("P06","hinh","Cả nhà ôm nhau")+'<button class="nut phu" id="tai">'+L("1519")+'</button><a class="nut xanh" style="text-decoration:none;text-align:center" href="https://vietwise.edu.vn" target="_blank" rel="noopener">'+L("1304")+"</a>"+
+   '<div class="logo2">'+img("Q01","","Quỹ Thương trẻ thơ")+img("Q02","","Quỹ Robi Smiles")+"</div></div>");
+  bam("#tai",taiGiay);
+};
+function taiGiay(){var c=document.createElement("canvas");c.width=1000;c.height=1300;var x=c.getContext("2d");
+  function anh(k){return new Promise(function(r){var i=new Image();i.onload=function(){r(i);};i.src=A[k];});}
+  Promise.all([anh("H10"),anh("H09")]).then(function(a){x.fillStyle="#FFFEF3";x.fillRect(0,0,1000,1300);x.drawImage(a[0],0,0,1000,1300);x.drawImage(a[1],330,230,340,340);
+    x.textAlign="center";x.fillStyle="#14206B";x.font="600 54px Quicksand, Nunito, sans-serif";x.fillText(raw("1301"),500,650);
+    function viet(t,y,cao,rong){var chu=t.split(" "),dong="";chu.forEach(function(w){var u=dong?dong+" "+w:w;if(x.measureText(u).width>rong){x.fillText(dong,500,y);y+=cao;dong=w;}else dong=u;});if(dong)x.fillText(dong,500,y);return y;}
+    x.font="400 30px Nunito, sans-serif";x.fillStyle="#1E2440";var y=viet(raw("1302"),720,42,640);
+    x.font="600 34px Quicksand, Nunito, sans-serif";x.fillStyle="#8A6200";y=viet(raw("1303"),y+70,44,620);
+    if(S.hu){x.font="400 26px Nunito, sans-serif";x.fillStyle="#1E2440";viet(raw("1518",{so:S.hu.so,quy:S.hu.quy}),y+48,36,560);}
+    var l=document.createElement("a");l.download="giay-chung-nhan-gia-dinh-sua-me.png";l.href=c.toDataURL("image/png");document.body.appendChild(l);l.click();l.remove();});}
+
+/* khởi động */
+$("#namhud").src=A.NAM;$("#clnhan").textContent=raw("1520");
+var d0=load();S=moi();P={view:"chao"};if(d0&&d0.S){S.ten=d0.S.ten;S.nguoi=d0.S.nguoi;}
+window.__VW={S:function(){return S;},P:function(){return P;},go:go};
+R();
+})();
+</script>
+</body>
+</html>

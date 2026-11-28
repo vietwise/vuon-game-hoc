@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chặng 3 — Mục Đích Sống · We Are One</title>
+<!--
+  BẢN MẪU V2 — GAME HÓA THEO 8 ĐỘNG LỰC OCTALYSIS (Yu-kai Chou)
+  Chặng 3: Mục Đích Sống — Game Thủ Minh Triết · Mẹ Sữa Lên Trình
+  Dựng 14/09/2026. Giữ nguyên cái LÝ của Unity in Diversity chương 1 & 3.
+  Ánh xạ 8 động lực xem bảng trong wiki: "Game Hóa V2 - Ánh Xạ Octalysis"
+-->
+<!-- Be Vietnam Pro thay cho Lato: Lato KHÔNG có bộ dấu tiếng Việt trên Google Fonts,
+     gặp "ậ/ụ/ữ" trình duyệt phải mượn font hệ thống nên dấu lệch và chữ so le. -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Be+Vietnam+Pro:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* ── FONT NHÚNG THẲNG: Be Vietnam Pro, không phụ thuộc mạng hay máy ── */
+@font-face{font-family:'BVP';font-style:normal;font-weight:400;font-display:swap;
+src:url(../../tep/f1ab404ea60c33fa.woff2) format('woff2');
+unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'BVP';font-style:normal;font-weight:400;font-display:swap;
+src:url(../../tep/312fd8b5df050590.woff2) format('woff2');
+unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'BVP';font-style:normal;font-weight:700;font-display:swap;
+src:url(../../tep/d2679bb511c420a3.woff2) format('woff2');
+unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'BVP';font-style:normal;font-weight:700;font-display:swap;
+src:url(../../tep/a60e689cb4455252.woff2) format('woff2');
+unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --tim:#701f5a; --tim-sang:#aa369e; --xanh:#3f6f6a;
+  --vang:#eec459; --vang-ruc:#f5c70f; --nga:#f5f1e8;
+  --muc:#3a2c38;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#4d1340 0%,var(--tim) 45%,#5c1a52 100%);
+  font-family:'BVP','Segoe UI',-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--nga);min-height:100vh}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 60px}
+
+/* ── THANH TRẠNG THÁI: điểm châu lộc, túi ngọc, ngọn lửa ── */
+.hud{position:sticky;top:0;z-index:50;background:rgba(61,16,52,.93);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(238,196,89,.28);padding:9px 16px;margin:0 -16px 18px}
+.hud-row{display:flex;gap:10px;align-items:center;justify-content:space-between;max-width:648px;margin:0 auto}
+.hud-item{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;letter-spacing:.3px}
+.hud-item .num{font-family:'Playfair Display','BVP','Segoe UI',Cambria,Georgia,serif;font-size:17px;color:var(--vang-ruc);
+  transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.hud-item .num.pop{transform:scale(1.55)}
+.nut-am{background:none;border:none;color:var(--vang);font-size:15px;cursor:pointer;padding:2px 4px;line-height:1;opacity:.8}
+.nut-am:hover{opacity:1}
+.flame-bar{flex:1;max-width:110px;height:7px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+.flame-fill{height:100%;width:30%;border-radius:99px;
+  background:linear-gradient(90deg,var(--xanh),var(--vang),var(--vang-ruc));transition:width .8s ease}
+
+/* ── THANH 5 CHẶNG ── */
+.pway{display:flex;gap:5px;margin:0 0 22px}
+.pway div{flex:1;text-align:center;font-size:9.5px;letter-spacing:.6px;text-transform:uppercase;
+  color:rgba(245,241,232,.42);padding:7px 2px 6px;border-top:2px solid rgba(245,241,232,.18);font-weight:700}
+.pway div.on{color:var(--vang-ruc);border-top-color:var(--vang-ruc)}
+.pway div.done{color:rgba(238,196,89,.62);border-top-color:rgba(238,196,89,.45)}
+
+/* ── MÀN ── */
+.man{animation:vao .5s ease}
+@keyframes vao{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;background:rgba(238,196,89,.14);border:1px solid rgba(238,196,89,.4);
+  color:var(--vang);font-size:10.5px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;
+  padding:5px 12px;border-radius:99px;margin-bottom:14px}
+h1{font-family:'Playfair Display','BVP','Segoe UI',Cambria,Georgia,serif;font-size:clamp(27px,6.4vw,40px);line-height:1.16;margin:0 0 14px;font-weight:900}
+h2{font-family:'Playfair Display','BVP','Segoe UI',Cambria,Georgia,serif;font-size:clamp(22px,4.8vw,29px);line-height:1.24;margin:0 0 13px;font-weight:700}
+p{font-size:16px;line-height:1.72;margin:0 0 15px;color:rgba(245,241,232,.93)}
+.nho{font-size:14px;color:rgba(245,241,232,.66);line-height:1.62}
+em.hl{font-style:normal;color:var(--vang-ruc);font-weight:700}
+
+/* ── NÚT ── */
+.btn{display:inline-block;background:var(--vang-ruc);color:var(--tim);border:none;
+  font-family:'BVP','Segoe UI',-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;font-size:16px;font-weight:900;letter-spacing:.3px;
+  padding:15px 30px;border-radius:11px;cursor:pointer;margin-top:8px;
+  box-shadow:0 5px 0 #c9a20c;transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #c9a20c}
+.btn.phu{background:transparent;color:var(--vang);border:1.5px solid rgba(238,196,89,.5);
+  box-shadow:none;font-size:14px;padding:11px 20px;font-weight:700}
+.btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:0 5px 0 #c9a20c}
+.hang{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+
+/* ── LỰA CHỌN ── */
+.chon{display:block;width:100%;text-align:left;background:rgba(245,241,232,.07);
+  border:1.5px solid rgba(245,241,232,.2);color:var(--nga);font-family:'BVP','Segoe UI',-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;
+  font-size:15.5px;line-height:1.55;padding:15px 17px;border-radius:11px;margin-bottom:10px;
+  cursor:pointer;transition:.18s}
+.chon:hover:not(:disabled){background:rgba(245,241,232,.13);border-color:rgba(238,196,89,.55);transform:translateX(3px)}
+.chon:disabled{cursor:default}
+.chon.dung{background:rgba(63,111,106,.42);border-color:#6fd8a8}
+.chon.sai{background:rgba(120,30,60,.34);border-color:rgba(255,255,255,.24);opacity:.62}
+.chon.picked{background:rgba(238,196,89,.18);border-color:var(--vang)}
+
+/* ── PHẢN HỒI (học ngay trong game) ── */
+.phanhoi{background:rgba(245,241,232,.96);color:var(--muc);border-radius:13px;
+  padding:19px 20px;margin-top:14px;animation:vao .4s ease;border-left:5px solid var(--vang-ruc)}
+.phanhoi .dau{font-family:'Playfair Display','BVP','Segoe UI',Cambria,Georgia,serif;font-size:17px;font-weight:700;
+  color:var(--tim);margin-bottom:9px;display:flex;align-items:center;gap:8px}
+.phanhoi p{color:var(--muc);font-size:15px;line-height:1.68;margin:0 0 11px}
+.phanhoi p:last-child{margin-bottom:0}
+.phanhoi .thuong{display:inline-block;background:var(--tim);color:var(--vang-ruc);
+  font-size:12px;font-weight:900;letter-spacing:.6px;padding:5px 12px;border-radius:99px;margin-top:5px}
+
+/* ── 4 LÁ BÀI ÚP ── */
+.bai-luoi{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
+.bai{position:relative;aspect-ratio:1/1.5;min-height:236px;perspective:900px;cursor:pointer;background:none;border:none;padding:0}
+.bai-trong{position:relative;width:100%;height:100%;transition:transform .65s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.bai.lat .bai-trong{transform:rotateY(180deg)}
+.mat{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;padding:13px;text-align:center}
+.mat-truoc{background:linear-gradient(150deg,var(--tim-sang),var(--tim));
+  border:2px solid rgba(238,196,89,.45);gap:9px}
+.mat-truoc .hoa{font-size:34px;opacity:.92}
+.mat-truoc .nhan{font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--vang);font-weight:900}
+.mat-sau{background:var(--nga);color:var(--muc);transform:rotateY(180deg);
+  border:2px solid var(--vang-ruc);justify-content:flex-start;gap:7px;overflow:auto;padding:14px 12px}
+.mat-sau .bieu{font-size:26px;margin-top:2px;flex:none}
+.mat-sau .ten{font-family:'Playfair Display','BVP','Segoe UI',Cambria,Georgia,serif;font-size:15px;font-weight:700;color:var(--tim);line-height:1.2;flex:none}
+.mat-sau .mo{font-size:12px;line-height:1.5;color:#5a4a56}
+.bai.lat{cursor:default}
+
+/* ── TÚI CHÂU NGỌC ── */
+.tui{display:flex;gap:7px;justify-content:center;margin:16px 0 4px;min-height:34px;flex-wrap:wrap}
+.ngoc{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:15px;background:radial-gradient(circle at 32% 28%,#fff6cf,var(--vang-ruc) 58%,#c9920b);
+  box-shadow:0 0 14px rgba(245,199,15,.5);animation:roi .55s cubic-bezier(.3,1.5,.5,1)}
+.ngoc.trong{background:rgba(255,255,255,.07);box-shadow:none;border:1.5px dashed rgba(238,196,89,.3)}
+@keyframes roi{from{opacity:0;transform:translateY(-22px) scale(.3)}to{opacity:1;transform:none}}
+
+/* ── HỘP TRÍCH DẪN / HỒ SƠ ── */
+.hop{background:rgba(63,111,106,.24);border:1px solid rgba(238,196,89,.3);
+  border-radius:13px;padding:18px 19px;margin:16px 0}
+.hop .nhan-hop{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--vang);font-weight:900;margin-bottom:9px}
+.trich{font-family:'Playfair Display','BVP','Segoe UI',Cambria,Georgia,serif;font-size:19px;line-height:1.5;color:var(--vang);
+  font-style:italic;border-left:3px solid var(--vang-ruc);padding-left:16px;margin:16px 0}
+
+/* ── SỐ NHẢY ── */
+.so-lon{font-family:'Playfair Display','BVP','Segoe UI',Cambria,Georgia,serif;font-size:clamp(40px,10vw,62px);
+  font-weight:900;color:var(--vang-ruc);line-height:1;text-align:center;margin:6px 0 4px}
+
+/* ── Ô VIẾT ── */
+textarea{width:100%;background:rgba(245,241,232,.95);border:2px solid rgba(238,196,89,.5);
+  border-radius:11px;padding:14px;font-family:'BVP','Segoe UI',-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;font-size:15.5px;
+  color:var(--muc);line-height:1.6;resize:vertical;min-height:88px}
+textarea:focus{outline:none;border-color:var(--vang-ruc)}
+
+/* ── HUY HIỆU ── */
+.huy{text-align:center;padding:26px 20px;background:radial-gradient(circle at 50% 34%,rgba(238,196,89,.24),transparent 68%);
+  border-radius:18px;margin:8px 0 4px}
+.huy .vong{width:118px;height:118px;margin:0 auto 15px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#fff4c4,var(--vang-ruc) 55%,#b8860b);
+  display:flex;align-items:center;justify-content:center;font-size:54px;
+  box-shadow:0 0 42px rgba(245,199,15,.55);animation:hien 1s cubic-bezier(.3,1.4,.5,1)}
+@keyframes hien{from{transform:scale(.2) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+.huy .ten-huy{font-family:'Playfair Display','BVP','Segoe UI',Cambria,Georgia,serif;font-size:25px;font-weight:900;color:var(--vang-ruc);margin-bottom:7px}
+
+/* ── 7 MẢNH GHÉP ── */
+.manh{display:flex;gap:6px;justify-content:center;margin:18px 0 6px}
+.manh span{width:29px;height:29px;border-radius:6px;border:1.5px solid rgba(238,196,89,.35);
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;
+  color:rgba(238,196,89,.38)}
+.manh span.co{background:var(--vang-ruc);color:var(--tim);border-color:var(--vang-ruc);
+  box-shadow:0 0 15px rgba(245,199,15,.5)}
+
+/* ── PHÁO HOA CHÚC MỪNG ── */
+.phao{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
+.hat{position:absolute;width:9px;height:9px;border-radius:2px;animation:bay 1.5s ease-out forwards}
+@keyframes bay{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(115vh) rotate(650deg)}}
+
+hr.ngan{border:none;border-top:1px solid rgba(238,196,89,.22);margin:22px 0}
+.giua{text-align:center}
+
+/* ── KÍNH PHÓNG ĐẠI (chặng 2) ── */
+.kinh{background:radial-gradient(circle at 50% 45%,rgba(170,54,158,.34),rgba(61,16,52,.6) 70%);
+  border:2px solid rgba(238,196,89,.4);border-radius:16px;padding:26px 20px;text-align:center;margin:18px 0;
+  min-height:238px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px}
+.kinh .bieu{font-size:58px;line-height:1;transition:transform .6s cubic-bezier(.3,1.3,.4,1)}
+.kinh .bieu.to{transform:scale(1.3)}
+.kinh .muc{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--vang);font-weight:900}
+.kinh .noi{font-size:15.5px;line-height:1.62;color:rgba(245,241,232,.95);max-width:430px}
+.nac-hang{display:flex;gap:5px;justify-content:center;margin:12px 0 4px}
+.nac-hang span{width:34px;height:5px;border-radius:99px;background:rgba(255,255,255,.18);transition:.3s}
+.nac-hang span.co{background:var(--vang-ruc);box-shadow:0 0 9px rgba(245,199,15,.6)}
+
+/* ── GHÉP CẶP (chặng 2) ── */
+.ghep-nhan{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--vang);
+  font-weight:900;margin:15px 0 8px}
+.ghep-hang{display:flex;gap:9px;flex-wrap:wrap}
+.the{flex:1;min-width:calc(33.33% - 6px);background:rgba(245,241,232,.08);
+  border:1.5px solid rgba(245,241,232,.22);color:var(--nga);font-family:inherit;font-size:13.5px;
+  line-height:1.4;padding:13px 11px;border-radius:11px;cursor:pointer;transition:.18s;
+  text-align:center;font-weight:700}
+.the:hover:not(:disabled){border-color:var(--vang);background:rgba(245,241,232,.14)}
+.the.chon-roi{background:rgba(238,196,89,.22);border-color:var(--vang-ruc)}
+.the.xong{background:rgba(63,111,106,.4);border-color:#6fd8a8;opacity:.72;cursor:default}
+.the.truot{animation:lac .4s}
+@keyframes lac{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.the:disabled{cursor:default}
+
+/* ── NĂM CHỮ P TRONG TỰ NHIÊN ── */
+.p-o{background:rgba(63,111,106,.2);border:1px solid rgba(238,196,89,.28);
+  border-radius:12px;margin-bottom:9px;overflow:hidden}
+.p-dau{width:100%;background:none;border:none;color:var(--vang);font-family:inherit;
+  font-size:15px;font-weight:900;text-align:left;padding:14px 16px;cursor:pointer;
+  display:flex;justify-content:space-between;gap:10px}
+.p-dau:hover{background:rgba(238,196,89,.09)}
+.p-than{padding:0 16px 15px;font-size:14.5px;line-height:1.66;color:rgba(245,241,232,.9)}
+
+/* ── NGÃ RẼ BỐN CON ĐƯỜNG (chặng 3) ── */
+.nga{display:block;width:100%;text-align:left;background:rgba(245,241,232,.07);
+  border:1.5px solid rgba(245,241,232,.2);color:var(--nga);font-family:inherit;
+  padding:15px 17px;border-radius:12px;margin-bottom:10px;cursor:pointer;transition:.18s}
+.nga:hover:not(:disabled){background:rgba(245,241,232,.13);border-color:rgba(238,196,89,.55);transform:translateX(3px)}
+.nga .nga-ten{font-size:15.5px;font-weight:900;color:var(--vang);margin-bottom:4px}
+.nga .nga-mo{font-size:13.5px;line-height:1.5;color:rgba(245,241,232,.8)}
+.nga:disabled{cursor:default;opacity:.55}
+.nga.tot{background:rgba(63,111,106,.42);border-color:#6fd8a8;opacity:1}
+.nga.kem{background:rgba(120,30,60,.3);border-color:rgba(255,255,255,.22)}
+
+/* ── BẢNG SỐ NHẢY (chặng 3) ── */
+.bang-so{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:16px 0}
+.o-so{background:rgba(63,111,106,.24);border:1px solid rgba(238,196,89,.3);
+  border-radius:12px;padding:15px 12px;text-align:center}
+.o-so .con{font-family:'Playfair Display','BVP','Segoe UI',Cambria,Georgia,serif;
+  font-size:30px;font-weight:900;color:var(--vang-ruc);line-height:1.1}
+.o-so .nhan-so{font-size:12px;line-height:1.4;color:rgba(245,241,232,.8);margin-top:5px}
+
+/* ── S.M.I.L.E. ── */
+.smile-o{display:flex;gap:12px;align-items:flex-start;background:rgba(245,241,232,.06);
+  border:1px solid rgba(238,196,89,.24);border-radius:12px;padding:14px 15px;margin-bottom:9px;
+  cursor:pointer;transition:.18s}
+.smile-o:hover{background:rgba(245,241,232,.11);border-color:rgba(238,196,89,.5)}
+.smile-o .chu{font-family:'Playfair Display','Cambria',serif;font-size:30px;font-weight:900;
+  color:var(--vang-ruc);line-height:1;width:30px;flex:none;text-align:center}
+.smile-o .noi-dung{flex:1}
+.smile-o .tieu{font-size:14.5px;font-weight:900;color:var(--vang);margin-bottom:3px}
+.smile-o .phut{font-size:11px;color:rgba(245,241,232,.55);margin-bottom:5px}
+.smile-o .than-s{font-size:14px;line-height:1.6;color:rgba(245,241,232,.9)}
+.smile-o.mo{background:rgba(63,111,106,.3);border-color:rgba(111,216,168,.5)}
+
+/* ── NHÂN VẬT DẪN ĐƯỜNG ── */
+.nv-thoai{display:flex;gap:13px;align-items:flex-start;margin:18px 0;
+  background:rgba(245,241,232,.07);border:1.5px solid rgba(238,196,89,.32);
+  border-radius:16px;padding:15px 16px 15px 13px}
+.nv-thoai .nv{width:78px;height:78px;flex:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+.nv-thoai .loi{flex:1;font-size:15px;line-height:1.68;color:rgba(245,241,232,.95);padding-top:4px}
+.nv-thoai .loi strong{color:var(--vang-ruc)}
+.nv-to{width:150px;height:150px;margin:0 auto 6px;display:block;
+  filter:drop-shadow(0 5px 14px rgba(0,0,0,.4));animation:nvvao .7s cubic-bezier(.3,1.4,.5,1)}
+@keyframes nvvao{from{opacity:0;transform:translateY(18px) scale(.85)}to{opacity:1;transform:none}}
+/* nhân vật ló ra ở mọi hộp phản hồi — dẫn dắt xuyên suốt */
+  background-image:url(../../tep/35e2860dfad84184.png);background-size:contain;
+
+
+
+/* bìa lá bài: một hình duy nhất, cô bé cầm dấu hỏi */
+.mat-truoc .nv-bia{width:96px;height:96px;filter:drop-shadow(0 3px 9px rgba(0,0,0,.4))}
+
+/* ── NĂM TƯ THẾ NHÂN VẬT DẪN ĐƯỜNG ── */
+.nv-ngoc,.nv-hoi,.nv-guong,.nv-cup,.nv-duoc{background-size:contain;background-repeat:no-repeat;background-position:center}
+.nv-ngoc{background-image:url(../../tep/198dcf6a734fc51e.png)}
+.nv-hoi{background-image:url(../../tep/293512ff5208a1bb.png)}
+.nv-guong{background-image:url(../../tep/ca4c0ca3406ba453.png)}
+.nv-cup{background-image:url(../../tep/29f6cc2967f2c295.png)}
+.nv-duoc{background-image:url(../../tep/6288a39b3b758785.png)}
+/* nhân vật ló ra ở mọi hộp phản hồi */
+.phanhoi{position:relative;padding-left:64px}
+.phanhoi::before{content:'';position:absolute;left:8px;top:14px;width:46px;height:46px;background-size:contain;background-repeat:no-repeat;background-position:center;background-image:url(../../tep/198dcf6a734fc51e.png)}
+/* bìa lá bài: chỉ một hình, cô bé cầm dấu hỏi */
+.mat-truoc .nv-bia{width:64%;aspect-ratio:1;min-width:104px;filter:drop-shadow(0 4px 11px rgba(0,0,0,.4))}
+.mat-truoc .nhan{display:none}
+
+/* ── BỐN PHẨM CHẤT (huy hiệu tầng hai) ── */
+.pc-nhan{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--vang);
+  font-weight:900;margin:20px 0 10px;text-align:center}
+.pc-luoi{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:6px}
+.pc-o{background:rgba(255,255,255,.05);border:1.5px dashed rgba(238,196,89,.28);
+  border-radius:13px;padding:13px 11px;text-align:center;transition:.4s}
+.pc-o .pc-bt{font-size:26px;line-height:1;filter:grayscale(1);opacity:.34;transition:.4s}
+.pc-o .pc-ten{font-family:'Playfair Display','BVP','Segoe UI',Cambria,Georgia,serif;
+  font-size:15.5px;font-weight:700;color:rgba(245,241,232,.42);margin:5px 0 4px;transition:.4s}
+.pc-o .pc-mo{font-size:11.8px;line-height:1.5;color:rgba(245,241,232,.4)}
+.pc-o.co{background:radial-gradient(circle at 50% 24%,rgba(238,196,89,.22),rgba(112,31,90,.42) 72%);
+  border:1.5px solid var(--vang-ruc);box-shadow:0 0 16px rgba(245,199,15,.22)}
+.pc-o.co .pc-bt{filter:none;opacity:1}
+.pc-o.co .pc-ten{color:var(--vang-ruc)}
+.pc-o.co .pc-mo{color:rgba(245,241,232,.9)}
+</style>
+</style>
+</head>
+<body>
+
+<div class="phao" id="phao"></div>
+
+<div class="hud">
+  <div class="hud-row">
+    <div class="hud-item">💎 <span class="num" id="cl">0</span> châu lộc</div>
+    <div class="hud-item">🔥
+      <div class="flame-bar"><div class="flame-fill" id="lua"></div></div>
+    </div>
+    <button class="nut-am" id="nut-am" onclick="doiAm()" title="Bật âm thanh">🔇</button>
+    <div class="hud-item">🏅 <span class="num" id="huyso">0</span>/7</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="pway" id="pway">
+  <div data-p="1">Mục đích</div>
+  <div data-p="2">Nguồn lực</div>
+  <div data-p="3">Quy luật</div>
+  <div data-p="4">Tạo kết quả</div>
+  <div data-p="5">Thịnh vượng</div>
+</div>
+
+
+
+<!-- ══ MÀN 0 · TRIỆU TẬP ══ -->
+<div class="man" id="m0">
+  <div class="tag">Chặng 3 / 7 · We Are One</div>
+  <h1>Câu Hỏi "Vì Sao"</h1>
+  <div class="nv-thoai"><div class="nv-duoc nv"></div><div class="loi">Đây là chặng mình thích nhất. Vì nó hỏi đúng cái câu mà hầu như ai cũng né: <strong>rốt cuộc mình làm những việc này để làm gì?</strong></div></div>
+  <p>Chào bạn, <em class="hl">Game-thủ-minh-triết</em>.</p>
+  <p>Hai chặng vừa rồi bạn đã <em>cảm</em> được sự kết nối, rồi <em>chứng minh</em> được nó. Giờ tới phần khó nhất: <strong>làm gì với điều đó?</strong></p>
+  <p>Con đường năm bước bắt đầu ở đây — chữ P đầu tiên. Và nó bắt đầu bằng một câu hỏi mà hầu hết chúng ta né tránh vì bận quá: <em class="hl">rốt cuộc mình làm những việc này để làm gì?</em></p>
+  <div class="hop">
+    <div class="nhan-hop">Nhiệm vụ chặng 3</div>
+    <p style="margin:0;font-size:15px">Phân biệt được <strong>mục đích thật</strong> với khẩu hiệu treo tường, học <strong>công cụ S.M.I.L.E. 5 phút</strong>, chọn đúng <strong>ngã rẽ</strong> của mình, và mang về <strong>mảnh ghép thứ ba</strong>.</p>
+  </div>
+  <div class="hang"><button class="btn" onclick="batDau()">Bắt đầu →</button></div>
+</div>
+
+<!-- ══ MÀN 1 · KHẨU HIỆU HAY MỤC ĐÍCH? ══ -->
+<div class="man" id="m1" hidden>
+  <div class="tag">Mục đích · Đánh thức</div>
+  <h2>Ba câu này, câu nào là mục đích thật?</h2>
+  <p class="nho">"Bước đầu tiên trên con đường tới hạnh phúc là hiểu trật tự của vũ trụ, và vị trí của mình trong đó." — Lothar Schafer</p>
+  <p>Gia đình nào, tổ chức nào cũng có một "mục đích". Nhưng phần lớn dừng lại ở một câu treo trên tường, không dẫn dắt hành động nào. Thử phân biệt:</p>
+  <div id="dapan1">
+    <button class="chon" onclick="doan1(this,0)">"Trở thành đơn vị số một thị trường trong ba năm tới"</button>
+    <button class="chon" onclick="doan1(this,1)">"Nuôi dạy con nên người, gia đình hạnh phúc"</button>
+    <button class="chon" onclick="doan1(this,2)">"Mỗi đứa trẻ đi qua tay mình được đánh thức đúng cái vốn đã có sẵn trong nó — và mình đo điều đó bằng việc con có dám là chính con không"</button>
+  </div>
+  <div id="ph1"></div>
+</div>
+
+<!-- ══ MÀN 2 · SOI GƯƠNG ══ -->
+<div class="man" id="m2" hidden>
+  <div class="tag">Mục đích · Soi gương</div>
+  <div class="nv-thoai"><div class="nv-guong nv"></div><div class="loi">Câu này hơi khó thành thật. Nhưng <strong>soi đúng thì đoạn sau mới có ích</strong>.</div></div>
+  <h2>Mình đang ở đâu?</h2>
+  <p>Không có câu đúng sai — chỉ là một cách nhẹ nhàng để tự soi lại.</p>
+  <div id="dapan2">
+    <button class="chon" onclick="soi(this,1)">Mình có nhiều việc phải làm mỗi ngày, nhưng ít khi hỏi "vì sao" đằng sau đó</button>
+    <button class="chon" onclick="soi(this,2)">Gia đình/nhóm mình có mục tiêu chung, nhưng ít khi thật sự nhắc lại nó</button>
+    <button class="chon" onclick="soi(this,3)">Mình khá rõ mục đích của mình, nhưng đôi khi hành động lại đi ngược lại nó</button>
+    <button class="chon" onclick="soi(this,4)">Mình đã sống rõ ràng với một mục đích lớn hơn bản thân rồi</button>
+  </div>
+  <div id="ph2"></div>
+</div>
+
+<!-- ══ MÀN 3 · PHÁ VỠ ══ -->
+<div class="man" id="m3" hidden>
+  <div class="tag">Mục đích · Phá vỡ nhận thức cũ</div>
+  <h2>Một điều rất nhiều người vẫn tin</h2>
+  <p><strong>"Mục đích sống là tích lũy tài sản — kiếm thật nhiều tiền, để không bị ai xem thường."</strong></p>
+  <p class="nho">Đúng hay sai? Chọn sai vẫn được châu lộc.</p>
+  <div id="dapan3">
+    <button class="chon" onclick="pha(this,false)">Đúng — phải kiếm thật nhiều tiền thì mới được coi trọng</button>
+    <button class="chon" onclick="pha(this,true)">Sai — mục đích sống là hạnh phúc, hữu ích và tiến hóa</button>
+  </div>
+  <div id="ph3"></div>
+</div>
+
+<!-- ══ MÀN 4 · S.M.I.L.E. ══ -->
+<div class="man" id="m4" hidden>
+  <div class="tag">Nguồn lực · Giải mã</div>
+  <h2>S.M.I.L.E. — năm phút mỗi ngày</h2>
+  <p>Những công cụ quen thuộc như mục tiêu SMART vẫn hữu ích, nhưng thường bỏ quên mục đích rộng lớn hơn. Đây là khung năm bước kết hợp khát vọng cá nhân, ý thức tập thể, và ý định mang tính vũ trụ.</p>
+  <p class="nho">Bấm từng chữ để mở. Cả năm bước gộp lại chỉ mất <strong>năm tới mười phút</strong>.</p>
+  <div id="smile-luoi"></div>
+  <div class="tui" id="tui"></div>
+  <p class="giua nho" id="dem-s">0 / 5 bước đã mở</p>
+  <div id="ph4"></div>
+</div>
+
+<!-- ══ MÀN 5 · BỐN NGÃ RẼ ══ -->
+<div class="man" id="m5" hidden>
+  <div class="tag">Quy luật · Trở về gốc rễ</div>
+  <h2>Bốn ngã rẽ, chọn một</h2>
+  <p>Có bốn cách để "làm kinh doanh" — và thật ra, đây cũng là bốn cách để sống bất kỳ mục đích nào trong đời.</p>
+  <p class="nho">Chọn ngã rẽ bạn thấy mình đang đi <em>thật sự</em>, không phải ngã rẽ bạn muốn người khác thấy.</p>
+  <div id="dapan5">
+    <button class="nga" onclick="ngaRe(this,'vutru')">
+      <div class="nga-ten">1 · Theo Luật của Vũ Trụ</div>
+      <div class="nga-mo">Xem việc mình làm là cơ hội thực hành ý chí thiêng liêng. Thành công đo bằng tác động tích cực tạo ra, không chỉ bằng lợi nhuận.</div>
+    </button>
+    <button class="nga" onclick="ngaRe(this,'daoduc')">
+      <div class="nga-ten">2 · Theo Đạo Đức</div>
+      <div class="nga-mo">Tin rằng làm điều tốt và giữ đạo đức là nền móng của sự nghiệp bền vững. Tạo giá trị cộng hưởng với sự chính trực.</div>
+    </button>
+    <button class="nga" onclick="ngaRe(this,'tuanthu')">
+      <div class="nga-ten">3 · Chỉ Tuân Thủ Luật Pháp</div>
+      <div class="nga-mo">Làm đúng quy định, không sai luật. Cần thiết — nhưng đặt lý trí lên trên cảm xúc.</div>
+    </button>
+    <button class="nga" onclick="ngaRe(this,'chientruong')">
+      <div class="nga-ten">4 · Xem Kinh Doanh Như Chiến Trường</div>
+      <div class="nga-mo">Cạnh tranh không ngừng nghỉ, thắng thua rõ ràng, ai mạnh người đó còn lại.</div>
+    </button>
+  </div>
+  <div id="ph5"></div>
+</div>
+
+<!-- ══ MÀN 6 · CHỨNG MINH ══ -->
+<div class="man" id="m6" hidden>
+  <div class="tag">Quy luật · Chứng minh</div>
+  <h2>Hồ sơ vừa được mở khóa</h2>
+  <p class="nho">Bắt đầu từ một cam kết rất nhỏ: nuôi con đầu lòng bằng chế độ ăn tự nhiên, không kháng sinh, và sữa mẹ. Nhưng người cha ấy muốn nuôi cả tâm trí và tâm hồn con, không chỉ thân thể.</p>
+  <div class="hop">
+    <div class="nhan-hop">Hồ sơ · Vinh Bach, cộng đồng Cha Mẹ Tỉnh Thức</div>
+    <p style="margin:0 0 10px;font-size:15px">Sứ mệnh cá nhân đó lớn dần thành một sứ mệnh rộng hơn. Sau <strong>ba năm</strong>:</p>
+    <div class="bang-so" id="bang"></div>
+  </div>
+  <p>Người thầy đầu tiên của anh là chị Hồng — người giới thiệu anh với cách nuôi dạy con tỉnh thức, <strong>để lương tâm đánh thức phản hồi nội tại</strong>, thay vì bám vào niềm tin quen thuộc kiểu "thương cho roi cho vọt".</p>
+  <div class="trich">"Những giá trị dẫn dắt chúng tôi là yêu thương, khiêm nhường, phụng sự, cộng hưởng, kiên trì, công bằng, vượt qua khó khăn, và hợp nhất."</div>
+  <div class="hang"><button class="btn" onclick="sang(7)">Vậy mình bắt đầu từ đâu? →</button></div>
+</div>
+
+<!-- ══ MÀN 7 · BA VIỆC ══ -->
+<div class="man" id="m7" hidden>
+  <div class="tag">Tạo kết quả · Ba việc</div>
+  <h2>Ba việc, chọn một để làm thật</h2>
+  <p>Không cần làm cả ba. Chọn <em class="hl">một</em> việc bạn thấy mình làm được trong tuần này.</p>
+  <div id="dapan7">
+    <button class="chon" onclick="viec(this,'smile')">🧘 Chạy thử S.M.I.L.E. trước một việc quan trọng</button>
+    <button class="chon" onclick="viec(this,'viet')">✍️ Viết lại mục đích bằng một câu sống được</button>
+    <button class="chon" onclick="viec(this,'chon')">🧭 Chọn "Luật Vũ Trụ" hoặc "Đạo Đức" ở quyết định gần nhất</button>
+  </div>
+  <div id="ph7"></div>
+</div>
+
+<!-- ══ MÀN 8 · KẾT CHẶNG ══ -->
+<div class="man" id="m8" hidden>
+  <div class="tag">Thịnh vượng · Kết chặng</div>
+  <div class="nv-thoai"><div class="nv-cup nv"></div><div class="loi">Chọn được ngã rẽ của mình là việc khó nhất chặng này. <strong>Bạn làm xong rồi.</strong></div></div>
+  <div class="huy">
+    <div class="vong">🧭</div>
+    <div class="ten-huy">Người Cầm La Bàn</div>
+    <p class="nho" style="margin:0">Huy hiệu chặng 3 — dành cho người lựa chọn trong sự tỉnh thức, không chọn vô minh theo quán tính.</p>
+  </div>
+
+  <div class="manh" id="manh"></div>
+  <div id="pc-bang"></div>
+  <p class="giua nho">Mảnh ghép <strong>3/7</strong> đã vào tay bạn.</p>
+
+  <hr class="ngan">
+
+  <h2>Một việc, cảm được ngay hôm nay</h2>
+  <p id="viec-rieng"></p>
+  <p><strong>Và một thói quen để dừng lại:</strong> viết mục đích một lần rồi cất đi. Một mục đích sống được là mục đích được <em>nhắc lại</em> — không phải được treo lên.</p>
+
+  <hr class="ngan">
+
+  <p><strong>Câu hỏi mang về:</strong> nếu ngày mai bạn phải chọn giữa lợi ích ngắn hạn và điều đúng đắn, bạn sẽ nhận ra mình đang đứng ở ngã rẽ nào?</p>
+  <textarea id="ghi" placeholder="Viết ra đây..."></textarea>
+  <div class="hang">
+    <button class="btn phu" onclick="luuGhi()">Cất vào túi châu ngọc</button>
+    <span class="nho" id="bao-luu"></span>
+  </div>
+
+  <div class="trich">"Chọn con đường thịnh vượng và có nguyên tắc. Đây không chỉ là chuyện làm ăn — đó là chuyện định hình một thế giới tốt đẹp hơn, bằng chính hành động của mình."</div>
+  <p class="nho" style="text-align:right;margin-top:-6px">— NHẤT PHƯƠNG HỒNG · <em>Unity in Diversity</em>, Chương 4</p>
+
+  <hr class="ngan">
+
+  <div class="hop">
+    <div class="nhan-hop">Chặng 4 đang chờ · còn khóa</div>
+    <p style="margin:0;font-size:15px"><strong>Nguồn Lực.</strong><br>
+    Bạn đã có mục đích. Nhưng một mình bạn thì đi được bao xa? Chặng sau nói về thứ mà hầu hết tổ chức gọi sai tên suốt hàng chục năm — và cái giá của việc gọi sai đó.</p>
+  </div>
+  <div class="hang"><button class="btn" onclick="baoKhoa()">Chơi chặng tiếp theo! →</button></div>
+  <p class="giua nho" style="margin-top:22px">Tổng kết chặng 3: <strong id="tk"></strong></p>
+</div>
+
+</div>
+
+<script>
+
+/* ═══ BỐN PHẨM CHẤT — huy hiệu tầng hai ═══
+   Không phát theo chặng, mà nhận ra qua CÁCH người học chơi.
+   Đo xuyên suốt cả hành trình, lưu chung một chỗ cho 9 trang. */
+var PC_KEY='weareone_phamchat';
+var CHANG=3;
+var PHAM_CHAT=[
+  {ma:'hieuky', bt:'🔍', ten:'Hiếu Kỳ',
+   mo:'Bạn ghé Cổng Khởi Hành trước khi vào chặng đầu — muốn biết mình đang đứng ở đâu đã, rồi mới đi.',
+   chua:'Mở khi bạn làm bảy câu ở Cổng Khởi Hành.'},
+  {ma:'thichnghi', bt:'🌿', ten:'Thích Nghi',
+   mo:'Bạn từng chọn sai — và vẫn đi tiếp, rồi làm đúng. Phẩm chất này chỉ lộ ra sau một lần sai.',
+   chua:'Chỉ mở được sau một lần chọn sai mà vẫn đi tới cùng.'},
+  {ma:'benchi', bt:'🔥', ten:'Bền Chí',
+   mo:'Bạn đi trọn cả bảy chặng, không bỏ dở giữa đường.',
+   chua:'Mở khi bạn đi tới cuối chặng 7.'},
+  {ma:'anlac', bt:'🪷', ten:'An Lạc',
+   mo:'Bạn đi trọn hai chặng nói về bên trong — nhìn ra châu ngọc ở người khác, và giữ mình đúng khi không ai nhìn.',
+   chua:'Mở khi bạn đi hết chặng 4 và chặng 5 — hoặc viết phần phản tư ở bốn chặng.'}
+];
+function pcDoc(){
+  try{var d=JSON.parse(localStorage.getItem(PC_KEY)); return d&&typeof d==='object'?d:{};}catch(e){return {};}
+}
+function pcGhi(d){try{localStorage.setItem(PC_KEY,JSON.stringify(d));}catch(e){}}
+/* ghi nhận một dấu vết; loai: 'cong' | 'sai' | 'chang' | 'viet' */
+function pcGhiNhan(loai,so){
+  var d=pcDoc();
+  if(loai==='cong'){ d.cong=true; }
+  else if(loai==='sai'){ d.sai=true; }
+  else { d[loai]=d[loai]||[]; if(d[loai].indexOf(so)<0)d[loai].push(so); }
+  pcGhi(d);
+}
+function pcTinh(){
+  var d=pcDoc();
+  return {
+    hieuky: !!d.cong,
+    thichnghi: !!d.sai && (d.chang||[]).length>0,
+    benchi: (d.chang||[]).length>=7 || (d.chang||[]).indexOf(7)>=0,
+    anlac: (d.viet||[]).length>=4 || ((d.chang||[]).indexOf(4)>=0 && (d.chang||[]).indexOf(5)>=0)
+  };
+}
+/* vẽ bảng bốn phẩm chất vào một element */
+function pcVe(dich){
+  var el=(typeof dich==='string')?document.getElementById(dich):dich;
+  if(!el)return;
+  var kq=pcTinh(), moi=[], html='<div class="pc-nhan">Bốn phẩm chất trên đường đi</div><div class="pc-luoi">';
+  for(var i=0;i<PHAM_CHAT.length;i++){
+    var p=PHAM_CHAT[i], co=kq[p.ma];
+    if(co)moi.push(p);
+    html+='<div class="pc-o'+(co?' co':'')+'" title="'+(co?p.mo:p.chua)+'">'+
+      '<div class="pc-bt">'+p.bt+'</div><div class="pc-ten">'+p.ten+'</div>'+
+      '<div class="pc-mo">'+(co?p.mo:p.chua)+'</div></div>';
+  }
+  html+='</div>';
+  el.innerHTML=html;
+  return moi.length;
+}
+
+/* ═══ ÂM THANH — sinh trực tiếp bằng Web Audio, không dùng file nhạc ═══
+   Mặc định TẮT: người học của khóa này hay mở bài lúc con đang ngủ.
+   Người chơi tự bật bằng nút loa trên thanh trạng thái; lựa chọn được nhớ lại. */
+var amBat=false, ctxAm=null;
+try{amBat=localStorage.getItem('weareone_am')==='1';}catch(e){}
+function ctx(){
+  if(!ctxAm){try{ctxAm=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}}
+  if(ctxAm.state==='suspended')ctxAm.resume();
+  return ctxAm;
+}
+/* một nốt đơn: tần số, thời lượng, độ trễ, âm lượng */
+function not(f,dai,tre,to){
+  var c=ctx(); if(!c)return;
+  var o=c.createOscillator(), g=c.createGain();
+  o.type='sine'; o.frequency.value=f;
+  var t0=c.currentTime+(tre||0);
+  g.gain.setValueAtTime(0,t0);
+  g.gain.linearRampToValueAtTime(to||0.12,t0+0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+dai);
+  o.connect(g); g.connect(c.destination);
+  o.start(t0); o.stop(t0+dai+0.05);
+}
+function keu(loai){
+  if(!amBat)return;
+  if(loai==='dung'){not(660,.16,0,.1); not(880,.28,.1,.1);}
+  else if(loai==='sai'){not(300,.2,0,.08); not(240,.26,.12,.07);}
+  else if(loai==='ngoc'){not(1320,.1,0,.07); not(1760,.18,.07,.06);}
+  else if(loai==='mo'){not(523,.14,0,.08); not(659,.14,.09,.08); not(784,.3,.18,.09);}
+  else if(loai==='huy'){
+    var g=[523,659,784,1047];
+    for(var i=0;i<4;i++)not(g[i],.55,i*.13,.1);
+  }
+  else if(loai==='cham'){not(440,.09,0,.05);}
+}
+function doiAm(){
+  amBat=!amBat;
+  try{localStorage.setItem('weareone_am',amBat?'1':'0');}catch(e){}
+  var n=document.getElementById('nut-am');
+  if(n){n.textContent=amBat?'🔊':'🔇'; n.title=amBat?'Tắt âm thanh':'Bật âm thanh';}
+  if(amBat)keu('mo');
+}
+/* ═══ TRẠNG THÁI ═══ */
+var S={cl:0,lua:30,ten:'',man:0,viec:''};
+var KEY='weareone_c3';
+try{var cu=localStorage.getItem('weareone_c1'); if(cu){var d=JSON.parse(cu); if(d&&d.ten)S.ten=d.ten;}}catch(e){}
+function luu(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+var hienCL=0, rafCL=null, chotCL=null;
+function themCL(n){
+  S.cl+=n;
+  var el=document.getElementById('cl'), tu=hienCL, den=S.cl, b=null;
+  if(rafCL)cancelAnimationFrame(rafCL);
+  rafCL=requestAnimationFrame(function chay(t){
+    if(!b)b=t; var k=Math.min((t-b)/500,1);
+    hienCL=Math.round(tu+(den-tu)*k); el.textContent=hienCL;
+    if(k<1)rafCL=requestAnimationFrame(chay); else{rafCL=null;hienCL=den;el.textContent=den;}
+  });
+  if(chotCL)clearTimeout(chotCL);
+  chotCL=setTimeout(function(){
+    if(rafCL){cancelAnimationFrame(rafCL);rafCL=null;}
+    hienCL=S.cl; el.textContent=S.cl;
+  },620);
+  el.classList.add('pop'); setTimeout(function(){el.classList.remove('pop')},360);
+  luu();
+}
+document.addEventListener('visibilitychange',function(){
+  if(!document.hidden){hienCL=S.cl;document.getElementById('cl').textContent=S.cl;}
+});
+function datLua(v){S.lua=Math.max(8,Math.min(100,v));document.getElementById('lua').style.width=S.lua+'%';luu();}
+function themLua(n){datLua(S.lua+n);}
+function phaohoa(){
+  keu('dung');
+  var m=['#f5c70f','#eec459','#aa369e','#6fd8a8','#f5f1e8'],h=document.getElementById('phao');
+  for(var i=0;i<34;i++){
+    var d=document.createElement('div'); d.className='hat';
+    d.style.left=Math.random()*100+'%'; d.style.top='-14px';
+    d.style.background=m[i%m.length];
+    d.style.animationDelay=(Math.random()*.35)+'s';
+    d.style.animationDuration=(1.1+Math.random()*.9)+'s';
+    h.appendChild(d); (function(x){setTimeout(function(){x.remove()},2300)})(d);
+  }
+}
+function sang(n){
+  for(var i=0;i<=8;i++){var e=document.getElementById('m'+i); if(e)e.hidden=true;}
+  document.getElementById('m'+n).hidden=false;
+  S.man=n; luu();
+  var p=n<=3?1:(n===4?2:(n<=6?3:(n===7?4:5)));
+  var o=document.querySelectorAll('#pway div');
+  for(var j=0;j<o.length;j++){
+    o[j].className=''; var pp=+o[j].dataset.p;
+    if(pp<p)o[j].className='done'; else if(pp===p)o[j].className='on';
+  }
+  keu('cham');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function khoa(id){
+  var b=document.querySelectorAll('#'+id+' .chon, #'+id+' .nga');
+  for(var i=0;i<b.length;i++)b[i].disabled=true;
+}
+function baoKhoa(){alert('Chặng 4 sẽ mở khi bản đầy đủ hoàn thành.');}
+function batDau(){themCL(10); sang(1);}
+
+/* ═══ MÀN 1 · KHẨU HIỆU HAY MỤC ĐÍCH ═══ */
+function doan1(b,i){
+  khoa('dapan1');
+  var dung=(i===2);
+  b.className='chon '+(dung?'dung':'sai');
+  document.querySelectorAll('#dapan1 .chon')[2].classList.add('dung');
+  if(dung)phaohoa();
+  if(!dung){keu('sai'); pcGhiNhan('sai');} themCL(dung?30:15); themLua(dung?10:5);
+  document.getElementById('ph1').innerHTML=
+    '<div class="phanhoi"><div class="dau">'+(dung?'✅ Đúng rồi':'💡 Cùng soi kỹ ba câu')+'</div>'+
+    '<p><strong>Câu 1</strong> là một <em>mục tiêu</em> — đo được, có hạn chót, nhưng đạt xong rồi thì hết. Nó không trả lời "vì sao".</p>'+
+    '<p><strong>Câu 2</strong> là một <em>khẩu hiệu</em> — ai cũng gật đầu, nhưng ngày mai bạn vẫn không biết phải làm gì khác đi. Đây là loại câu hay được treo lên tường nhất.</p>'+
+    '<p><strong>Câu 3</strong> mới là một <em>mục đích thật</em>: nó nói rõ mình phụng sự ai, tạo ra điều gì cho họ, và <strong>có một cách để biết mình đang đi đúng hay lệch</strong>. Nó lớn hơn bản thân mình, nhưng vẫn dẫn được một hành động cụ thể vào sáng mai.</p>'+
+    '<p>Đó là ranh giới: <strong>mục tiêu đạt xong thì hết, mục đích thì dẫn đường suốt.</strong></p>'+
+    '<span class="thuong">+'+(dung?30:15)+' châu lộc</span></div>'+
+    '<div class="hang"><button class="btn" onclick="sang(2)">Giờ soi lại mình →</button></div>';
+}
+
+/* ═══ MÀN 2 · SOI GƯƠNG ═══ */
+function soi(b,m){
+  khoa('dapan2'); b.classList.add('picked');
+  datLua([0,22,42,66,88][m]); themCL(20);
+  var t=[
+    '',
+    '<p>Bận tới mức không kịp hỏi "vì sao" — đó là chỗ phần lớn người lớn đang đứng, không riêng bạn.</p><p>Điều hay là: <strong>bạn không cần thêm thời gian để có mục đích.</strong> Công cụ ở màn sau chỉ mất năm phút, và nó chen vừa vào trước bất kỳ việc gì bạn vốn đã làm.</p>',
+    '<p>Có mục tiêu chung mà ít khi nhắc lại — thì nó đang ở đúng trạng thái "treo tường". Không sai, chỉ là chưa sống.</p><p>Mục đích sống được là mục đích <strong>được nhắc lại thường xuyên</strong>. S.M.I.L.E. ở màn sau chính là cơ chế nhắc lại đó.</p>',
+    '<p>Biết rõ mục đích nhưng hành động đôi khi đi ngược — đây là trạng thái trung thực nhất, và cũng khó chịu nhất.</p><p>Màn <em>Bốn ngã rẽ</em> sắp tới sẽ cho bạn thấy chính xác chỗ mình hay trượt, và trượt về hướng nào.</p>',
+    '<p>Vậy chặng này với bạn là để <strong>mài sắc thêm</strong>. Hãy để ý riêng phần S.M.I.L.E. — đó là chỗ biến một mục đích đã rõ thành một nhịp lặp mỗi ngày.</p>'
+  ][m];
+  document.getElementById('ph2').innerHTML=
+    '<div class="phanhoi"><div class="dau">🔥 Ngọn lửa của bạn: '+S.lua+'%</div>'+t+
+    '<span class="thuong">+20 châu lộc</span></div>'+
+    '<div class="hang"><button class="btn" onclick="sang(3)">Tiếp →</button></div>';
+}
+
+/* ═══ MÀN 3 · PHÁ VỠ ═══ */
+function pha(b,dung){
+  khoa('dapan3');
+  b.className='chon '+(dung?'dung':'sai');
+  document.querySelectorAll('#dapan3 .chon')[1].classList.add('dung');
+  if(dung)phaohoa();
+  if(!dung){keu('sai'); pcGhiNhan('sai');} themCL(dung?30:18); themLua(dung?8:4);
+  document.getElementById('ph3').innerHTML=
+    '<div class="phanhoi"><div class="dau">'+(dung?'✅ Đúng vậy':'💡 Chỗ này rất nhiều người mắc')+'</div>'+
+    '<p>Tiền không xấu, và mục đích thật sự không chống lại tiền. Nhưng khi <em>tích lũy</em> trở thành mục đích cuối, thì đích đến luôn lùi thêm một bước — bao nhiêu cũng chưa đủ, vì thứ mình thật sự đi tìm không phải tiền, mà là <strong>được coi trọng</strong>.</p>'+
+    '<p>Một mục đích thật phải <strong>cộng hưởng với mục đích lớn hơn của vũ trụ</strong>, không dừng ở một mục tiêu ngắn hạn đo đếm được.</p>'+
+    '<p>Ba nguyên lý bạn thu được ở chặng 2 áp thẳng vào đây: <strong>Toàn Ảnh</strong> — hành động của mình phản chiếu mục đích lớn hơn, nên hãy mở tầm nhìn từ mục tiêu đơn lẻ sang mục tiêu bao trùm. <strong>Phân Đồ</strong> — cùng một mục đích phải áp được ở mọi quy mô, từ một bữa cơm tới cả tổ chức. <strong>Vòng Lặp Phản Hồi</strong> — cân nhắc ảnh hưởng của việc mình làm lên người khác và môi trường.</p>'+
+    '<span class="thuong">+'+(dung?30:18)+' châu lộc</span></div>'+
+    '<div class="hang"><button class="btn" onclick="sang(4)">Vậy thực hành thế nào? →</button></div>';
+}
+
+/* ═══ MÀN 4 · S.M.I.L.E. ═══ */
+var SMILE=[
+  {chu:'S',tieu:'Chân thành trong ý định',phut:'1–2 phút · Sincerity in Intentions',
+   noi:'Lặng lẽ nhìn lại mục tiêu cá nhân của mình, xem nó có gắn với mục đích của nhóm và của vũ trụ không. Đây là lúc nội quan — kết nối với một ý định vô ngã và một trái tim thuần khiết.'},
+  {chu:'M',tieu:'Chánh niệm',phut:'1–2 phút · Mindfulness',
+   noi:'Cả nhóm cùng một khoảng thiền ngắn, tập trung vào mục tiêu chung. Một chủ đề thiền như <strong>"Chúng Ta Là Một"</strong> nuôi sự hợp nhất, gắn năng lượng từng người với mục tiêu chung.'},
+  {chu:'I',tieu:'Nhạy cảm nội tại',phut:'1–2 phút · Interoceptive',
+   noi:'Để ý những tín hiệu bên trong mình. Từng người hiểu <em>động lực thật</em> của mình là gì, trong quan hệ với mục tiêu của nhóm và của vũ trụ. Đây là bước dễ bị bỏ nhất, và cũng là bước thành thật nhất.'},
+  {chu:'L',tieu:'Lắng nghe phản hồi từ vũ trụ',phut:'1–2 phút · Listening',
+   noi:'Cởi mở với những dấu hiệu và sự dẫn dắt từ bên ngoài. Ghi lại những gì chợt đến trong lúc thiền và lắng nghe, để mang ra bàn với nhóm — nuôi dưỡng trực giác tập thể.'},
+  {chu:'E',tieu:'Nhiệt huyết với mục đích chung',phut:'Giai đoạn cuối · Enthusiasm',
+   noi:'Dùng chính những gì vừa thu được để cùng bàn và chuyển hóa thành hành động. Đam mê tập thể biến thành việc làm cụ thể, cộng hưởng với một mục đích lớn hơn.'}
+];
+var daMoS=0;
+(function dungS(){
+  var l=document.getElementById('smile-luoi');
+  for(var i=0;i<5;i++){
+    l.innerHTML+='<div class="smile-o" id="so'+i+'" onclick="moS('+i+')">'+
+      '<div class="chu">'+SMILE[i].chu+'</div><div class="noi-dung">'+
+      '<div class="tieu">'+SMILE[i].tieu+'</div><div class="phut">'+SMILE[i].phut+'</div>'+
+      '<div class="than-s" id="ths'+i+'" hidden>'+SMILE[i].noi+'</div></div></div>';
+  }
+  var t=document.getElementById('tui');
+  for(var j=0;j<5;j++)t.innerHTML+='<div class="ngoc trong" id="ng'+j+'"></div>';
+})();
+function moS(i){
+  var t=document.getElementById('ths'+i);
+  if(t.dataset.da)return;
+  t.hidden=false; t.dataset.da='1';
+  document.getElementById('so'+i).classList.add('mo');
+  daMoS++; themCL(18); themLua(4);
+  var ng=document.getElementById('ng'+(daMoS-1)); ng.className='ngoc'; ng.textContent='💎'; keu('ngoc');
+  document.getElementById('dem-s').innerHTML='<strong>'+daMoS+'</strong> / 5 bước đã mở';
+  if(daMoS===5){
+    phaohoa(); themCL(40);
+    document.getElementById('ph4').innerHTML=
+      '<div class="phanhoi"><div class="dau">😊 Đủ năm bước</div>'+
+      '<p>Ban đầu những thực hành nội quan này nghe hơi khác thường. Nhưng chúng sớm cho thấy hiệu quả trong việc cân bằng giữa <strong>khát vọng cá nhân, mục tiêu nhóm, và sự cộng hưởng với vũ trụ</strong>.</p>'+
+      '<p>Không chỉ nâng hiệu suất — mà làm cho mỗi buổi họp, mỗi bữa cơm gia đình, trở nên có nghĩa hơn.</p>'+
+      '<span class="thuong">+40 châu lộc thưởng trọn bộ</span></div>'+
+      '<div class="hang"><button class="btn" onclick="sang(5)">Giờ chọn ngã rẽ của mình →</button></div>';
+  }
+}
+
+/* ═══ MÀN 5 · BỐN NGÃ RẼ ═══ */
+var NGA={
+  vutru:{tot:true,dau:'🌟 Ngã rẽ thứ nhất',
+    noi:'<p>Đây là con đường sách gọi là <strong>Con Đường 5P Khôn Ngoan</strong> — ôm lấy sự thịnh vượng chung, nơi thành công đo bằng tác động tích cực mình tạo ra. Một hành trình hướng tới tăng trưởng tập thể, hài hòa, và sự xuất sắc chung.</p><p>Nếu bạn thật sự đang đi ở đây, điều cần giữ là <em>đừng để nó thành khẩu hiệu</em>. Mỗi quyết định khó là một lần con đường này được kiểm chứng lại.</p>'},
+  daoduc:{tot:true,dau:'🤝 Ngã rẽ thứ hai',
+    noi:'<p>Đây là con đường vững. Làm điều tốt và giữ đạo đức chính là nền móng của một sự nghiệp bền vững — tạo ra giá trị cộng hưởng với sự chính trực và tôn trọng mọi bên liên quan.</p><p>Bước tiếp theo tự nhiên của nó là ngã rẽ thứ nhất: không chỉ <em>không làm điều sai</em>, mà chủ động hỏi việc mình làm đang đóng góp gì cho cái toàn thể.</p>'},
+  tuanthu:{tot:false,dau:'📋 Ngã rẽ thứ ba',
+    noi:'<p>Tuân thủ luật pháp là <strong>cần thiết, nhưng chưa đủ</strong>. Chỉ tập trung vào quy định thường đặt lý trí lên trên cảm xúc, và dễ dẫn tới một môi trường cứng nhắc, thiếu cảm hứng.</p><p>Rất nhiều tổ chức tử tế đang mắc ở đây mà không biết: không ai làm gì sai cả, nhưng cũng chẳng ai thấy việc mình làm có nghĩa gì.</p><p>Câu hỏi để đi tiếp: <em>ngoài việc không phạm luật, mình đang tạo ra điều gì?</em></p>'},
+  chientruong:{tot:false,dau:'⚔️ Ngã rẽ thứ tư',
+    noi:'<p>Sách nói thẳng: <strong>đây là con đường nên tránh xa.</strong> Nhìn mọi thứ như một cuộc cạnh tranh không ngừng có thể mang lại chiến thắng ngắn hạn, nhưng thường phải trả giá bằng những mối quan hệ lâu dài và uy tín.</p><p>Nếu bạn thành thật chọn ngã rẽ này — thì chính sự thành thật đó đã là bước đầu tiên rồi. Hầu hết người đang đi ở đây đều tin mình đang ở ngã rẽ số hai.</p><p>Nhớ lại Diễm Nguyễn ở chặng trước: đội ngũ của cô mạnh lên <em>sau khi</em> bỏ hẳn xếp hạng và cạnh tranh nội bộ.</p>'}
+};
+function ngaRe(b,k){
+  khoa('dapan5');
+  var n=NGA[k];
+  b.classList.add(n.tot?'tot':'kem');
+  themCL(30); themLua(n.tot?8:4);
+  if(n.tot)phaohoa();
+  document.getElementById('ph5').innerHTML=
+    '<div class="phanhoi"><div class="dau">'+n.dau+'</div>'+n.noi+
+    '<p style="font-family:\'Playfair Display\',serif;font-size:17px;color:var(--tim);line-height:1.5"><strong>Đây không chỉ là chuyện làm ăn — đó là chuyện định hình một thế giới tốt đẹp hơn, bằng chính hành động của mình.</strong></p>'+
+    '<span class="thuong">+30 châu lộc</span></div>'+
+    '<div class="hang"><button class="btn" onclick="moHoSo()">Mở hồ sơ người đã đi ngã rẽ thứ nhất →</button></div>';
+}
+
+/* ═══ MÀN 6 · BẢNG SỐ NHẢY ═══ */
+var SOLIEU=[
+  {den:1000,hau:'+',nhan:'phụ huynh cùng phát triển và thức tỉnh với con'},
+  {den:100,hau:'',nhan:'huấn luyện viên nòng cốt được đào tạo'},
+  {den:20,hau:'+',nhan:'câu lạc bộ và cộng đồng được lập ra'},
+  {den:30,hau:'+',nhan:'tỉnh thành có mặt, và 5 quốc gia khác'}
+];
+function moHoSo(){
+  sang(6);
+  var bang=document.getElementById('bang');
+  if(!bang.dataset.da){
+    bang.dataset.da='1'; bang.innerHTML='';
+    for(var i=0;i<4;i++)bang.innerHTML+='<div class="o-so"><div class="con" id="con'+i+'">0</div><div class="nhan-so">'+SOLIEU[i].nhan+'</div></div>';
+    for(var j=0;j<4;j++)(function(idx){
+      var el=document.getElementById('con'+idx), b=null, xong=false, D=SOLIEU[idx].den, H=SOLIEU[idx].hau;
+      if(document.hidden){el.textContent=D.toLocaleString('vi-VN')+H; return;}
+      setTimeout(function(){
+        requestAnimationFrame(function ch(t){
+          if(xong)return;
+          if(!b)b=t; var k=Math.min((t-b)/1300,1); var e=1-Math.pow(1-k,3);
+          el.textContent=Math.round(D*e).toLocaleString('vi-VN')+(k>=1?H:'');
+          if(k<1)requestAnimationFrame(ch); else xong=true;
+        });
+        setTimeout(function(){if(!xong){xong=true;el.textContent=D.toLocaleString('vi-VN')+H;}},1500);
+      },idx*220);
+    })(j);
+    setTimeout(phaohoa,1400);
+  }
+  themCL(25);
+}
+
+/* ═══ MÀN 7 · BA VIỆC ═══ */
+var VIEC={
+  smile:{ten:'Chạy thử S.M.I.L.E.',
+    noi:'Trước một cuộc họp, một quyết định lớn, hay đơn giản là đầu ngày mai — dành <strong>năm tới mười phút</strong> đi qua đúng năm bước: chân thành với ý định, vài phút chánh niệm, cảm nhận động lực thật bên trong, ghi lại điều chợt đến, rồi hành động bằng nhiệt huyết.'},
+  viet:{ten:'Viết lại mục đích bằng một câu sống được',
+    noi:'Viết <strong>một câu</strong> mục đích cho gia đình, nhóm, hay công việc của mình — không phải khẩu hiệu để treo, mà một câu bạn thật sự đọc lại được mỗi tuần và vẫn thấy đúng. Nhớ ba dấu hiệu ở màn đầu: phụng sự ai, tạo ra gì, và làm sao biết mình đang đi đúng.'},
+  chon:{ten:'Chọn ngã rẽ ở quyết định gần nhất',
+    noi:'Lần tới khi phải chọn giữa lợi ích ngắn hạn và điều đúng đắn, dừng lại đúng ba giây và tự hỏi: <strong>mình đang chọn theo Luật Vũ Trụ, theo Đạo Đức — hay đang trượt về phía chiến trường?</strong> Chính ba giây đó là ranh giới quyết định một mục đích có bền hay không.'}
+};
+function viec(b,k){
+  khoa('dapan7'); b.classList.add('picked');
+  S.viec=k; luu(); themCL(30); themLua(10); phaohoa();
+  var v=VIEC[k];
+  document.getElementById('ph7').innerHTML=
+    '<div class="phanhoi"><div class="dau">🎁 '+v.ten+'</div><p>'+v.noi+'</p>'+
+    '<span class="thuong">+30 châu lộc · việc riêng đã mở</span></div>'+
+    '<div class="hang"><button class="btn" onclick="ketChang()">Kết chặng →</button></div>';
+}
+
+/* ═══ MÀN 8 · KẾT ═══ */
+function ketChang(){
+  pcGhiNhan('chang',CHANG);
+  keu('huy');
+  sang(8); themCL(50); datLua(100); phaohoa();
+  document.getElementById('huyso').textContent='3';
+  var v=VIEC[S.viec]||VIEC.viet;
+  document.getElementById('viec-rieng').innerHTML=v.noi;
+  var m=document.getElementById('manh'); m.innerHTML='';
+  for(var i=1;i<=7;i++)m.innerHTML+='<span class="'+(i<=3?'co':'')+'">'+i+'</span>';
+  pcVe('pc-bang');
+  document.getElementById('tk').textContent=S.cl+' châu lộc · 5/5 bước S.M.I.L.E. · ngọn lửa 100%';
+  setTimeout(phaohoa,700);
+}
+function luuGhi(){
+  var v=document.getElementById('ghi').value.trim();
+  if(!v){document.getElementById('bao-luu').textContent='Viết một dòng thôi cũng được.';return;}
+  S.ghi=v; luu(); pcGhiNhan('viet',CHANG); themCL(20);
+  document.getElementById('bao-luu').innerHTML='✅ Đã cất. <strong>+20 châu lộc</strong>';
+}
+
+/* ===== SCORM glue (skill dong-goi-scorm, 16/09/2026) ===== */
+var SCORM = (function(){
+  var api = null, version = null, initialized = false;
+  function findAPI(win){
+    var tries = 0;
+    while(win && tries < 500){
+      try{
+        if(win.API) return {api: win.API, version: "1.2"};
+        if(win.API_1484_11) return {api: win.API_1484_11, version: "2004"};
+      }catch(e){ return null; }
+      var next;
+      try{ next = (win.parent && win.parent !== win) ? win.parent : null; }catch(e){ next = null; }
+      if(!next) break;
+      win = next; tries++;
+    }
+    return null;
+  }
+  function locate(){
+    var found = null;
+    try{ found = findAPI(window); }catch(e){ found = null; }
+    if(!found){ try{ if(window.opener) found = findAPI(window.opener); }catch(e){ found = null; } }
+    if(found){ api = found.api; version = found.version; return true; }
+    return false;
+  }
+  function init(){
+    if(!locate()) return false;
+    try{
+      initialized = version === "1.2"
+        ? (api.LMSInitialize("") === "true" || api.LMSInitialize("") === true)
+        : (api.Initialize("") === "true" || api.Initialize("") === true);
+    }catch(e){ initialized = false; }
+    return initialized;
+  }
+  function setValue(key, val){
+    if(!initialized) return;
+    try{ version === "1.2" ? api.LMSSetValue(key, String(val)) : api.SetValue(key, String(val)); }catch(e){}
+  }
+  function commit(){ if(!initialized) return; try{ version === "1.2" ? api.LMSCommit("") : api.Commit(""); }catch(e){} }
+  function finish(){ if(!initialized) return; try{ version === "1.2" ? api.LMSFinish("") : api.Terminate(""); }catch(e){} }
+  function reportProgress(raw, max, completed){
+    if(!initialized) return;
+    if(version === "1.2"){
+      setValue("cmi.core.score.min", 0); setValue("cmi.core.score.max", max); setValue("cmi.core.score.raw", raw);
+      setValue("cmi.core.lesson_status", completed ? "completed" : "incomplete");
+    } else {
+      setValue("cmi.score.min", 0); setValue("cmi.score.max", max); setValue("cmi.score.raw", raw);
+      setValue("cmi.completion_status", completed ? "completed" : "incomplete");
+      if(completed) setValue("cmi.success_status", "passed");
+    }
+    commit();
+  }
+  return {init:init, reportProgress:reportProgress, finish:finish, isActive:function(){return initialized;}};
+})();
+try{ SCORM.init(); }catch(e){}
+window.addEventListener("beforeunload", function(){ try{ SCORM.finish(); }catch(e){} });
+try{ SCORM.reportProgress(0,1,false); }catch(e){}
+(function(){
+  var FINAL = 8;
+  var _origSang = window.sang;
+  if(typeof _origSang === "function"){
+    window.sang = function(n){
+      _origSang(n);
+      if(n===FINAL){ try{ SCORM.reportProgress(1,1,true); }catch(e){} }
+    };
+  }
+})();
+</script>
+</body>
+</html>

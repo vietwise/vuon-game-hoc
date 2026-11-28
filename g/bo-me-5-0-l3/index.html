@@ -1,0 +1,2175 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>window.NLBM_LEVEL = 3;</script>
+<title>Mini Game: Nghề làm bố mẹ 5.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap">
+<style>
+  /* Bảng màu & font theo trang chủ Vườn Game-học Vietwise (vietwise.edu.vn) — xem phong-cach-vietwise.md */
+  :root{
+    --bg:#FFFEF3;
+    --surface:#FFFFFF;
+    --surface-2:#F3F5FF;
+    --ink:#0018F9;
+    --ink-soft:#1E2A8C;
+    --ink-faint:#4B57A8;
+    --line:rgba(0,24,249,.16);
+    --gold:#F9C12D;
+    --gold-deep:#F96726;
+    --gold-bg:#FFF6D9;
+    --rose:#F96726;
+    --rose-deep:#DF4E0E;
+    --rose-bg:#FFEADF;
+    --teal:#4E9F2E;
+    --teal-deep:#3D8023;
+    --teal-bg:#EAF5E4;
+    --royal:#0018F9;
+    --ivory:#FFFEF3;
+    --bad:#DF0000;
+    --serif:'Playfair Display','Cambria','Times New Roman',Georgia,serif;
+    --shadow: 0 18px 44px -28px rgba(0,24,249,.5);
+    --shadow-sm: 0 6px 18px -10px rgba(0,24,249,.35);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0012C2;
+      --surface:#3F8A24;
+      --surface-2:#4E9F2E;
+      --ink:#FFFEF3;
+      --ink-soft:rgba(255,254,243,.78);
+      --ink-faint:rgba(255,254,243,.5);
+      --line:rgba(249,193,45,.26);
+      --gold:#F9C12D;
+      --gold-deep:#F9C12D;
+      --gold-bg:rgba(249,193,45,.16);
+      --rose:#F96726;
+      --rose-deep:#FF9A63;
+      --rose-bg:rgba(249,103,38,.2);
+      --teal:#5DB63A;
+      --teal-deep:#8FD46F;
+      --teal-bg:rgba(78,159,46,.24);
+      --shadow: 0 18px 44px -24px rgba(0,0,0,.6);
+      --shadow-sm: 0 6px 18px -10px rgba(0,0,0,.5);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0012C2;
+    --surface:#3F8A24;
+    --surface-2:#4E9F2E;
+    --ink:#FFFEF3;
+    --ink-soft:rgba(255,254,243,.78);
+    --ink-faint:rgba(255,254,243,.5);
+    --line:rgba(249,193,45,.26);
+    --gold:#F9C12D;
+    --gold-deep:#F9C12D;
+    --gold-bg:rgba(249,193,45,.16);
+    --rose:#F96726;
+    --rose-deep:#FF9A63;
+    --rose-bg:rgba(249,103,38,.2);
+    --teal:#5DB63A;
+    --teal-deep:#8FD46F;
+    --teal-bg:rgba(78,159,46,.24);
+    --shadow: 0 18px 44px -24px rgba(0,0,0,.6);
+    --shadow-sm: 0 6px 18px -10px rgba(0,0,0,.5);
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Be Vietnam Pro',system-ui,-apple-system,sans-serif;
+    padding:0 16px;
+    padding-block:20px 60px;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Baloo 2',system-ui,sans-serif;
+    text-wrap:balance;
+    margin:0;
+  }
+  #app{max-width:560px;margin:0 auto;position:relative;}
+  a{color:inherit;}
+  button{font-family:inherit;}
+  .hidden{display:none!important;}
+
+  /* ---------- background motif ---------- */
+  .bg-drops{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;}
+  .bg-drops span{
+    position:absolute;border-radius:50% 50% 50% 0;
+    opacity:.14;transform:rotate(45deg);
+  }
+  .bg-drops span:nth-child(1){width:180px;height:180px;background:var(--gold);top:-40px;right:-50px;}
+  .bg-drops span:nth-child(2){width:120px;height:120px;background:var(--rose);bottom:10%;left:-40px;}
+  .bg-drops span:nth-child(3){width:90px;height:90px;background:var(--teal);bottom:-30px;right:8%;}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    display:flex;align-items:center;gap:10px;
+    padding:6px 2px 18px;
+  }
+  .brand{display:flex;align-items:center;gap:8px;flex:1;min-width:0;}
+  .brand-mark{
+    width:34px;height:34px;flex:none;border-radius:50% 50% 50% 4px;
+    background:linear-gradient(135deg,var(--gold),var(--rose));
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;transform:rotate(-8deg);box-shadow:var(--shadow-sm);
+  }
+  .brand-text{font-family:'Baloo 2';font-weight:700;font-size:15px;line-height:1.15;}
+  .brand-text small{display:block;font-family:'Be Vietnam Pro';font-weight:500;font-size:11px;color:var(--ink-soft);letter-spacing:.02em;}
+  .status-chips{display:flex;gap:6px;flex:none;}
+  .chip{
+    display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;
+    padding:6px 9px;border-radius:99px;font-variant-numeric:tabular-nums;
+    white-space:nowrap;font-family:'Baloo 2';border:1px solid var(--line);
+    background:var(--surface);position:relative;
+  }
+  .chip-cl{color:var(--gold-deep);background:var(--gold-bg);border-color:transparent;}
+  .chip-medal{color:var(--rose-deep);background:var(--rose-bg);border-color:transparent;}
+  .chip-sound{color:var(--ink-soft);cursor:pointer;padding:6px 8px;font-size:14px;}
+  .chip-sound.on{color:var(--teal);background:var(--teal-bg);border-color:transparent;}
+  .cl-float{
+    position:absolute;top:-6px;right:6px;font-family:'Baloo 2';font-weight:800;
+    font-size:13px;color:var(--gold-deep);opacity:0;pointer-events:none;
+    animation:clFloat 1.1s ease forwards;
+  }
+  @keyframes clFloat{
+    0%{opacity:0;transform:translateY(0);}
+    15%{opacity:1;}
+    100%{opacity:0;transform:translateY(-22px);}
+  }
+  @media (prefers-reduced-motion: reduce){ .cl-float{animation:none;opacity:0;} }
+
+  /* ---------- screens ---------- */
+  .screen{display:none;}
+  .screen.active{display:block;animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){
+    .screen.active{animation:none;}
+  }
+
+  /* ---------- HOME ---------- */
+  .hero{
+    background:linear-gradient(165deg,var(--surface),var(--surface-2));
+    border:1px solid var(--line);
+    border-radius:28px;padding:30px 24px 26px;
+    text-align:center;box-shadow:var(--shadow);
+    margin-bottom:18px;
+  }
+  .hero .eyebrow{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--gold-bg);color:var(--gold-deep);
+    font-size:12px;font-weight:600;padding:5px 12px;border-radius:99px;margin-bottom:14px;
+  }
+  .hero h1{font-size:30px;font-weight:800;color:var(--ink);line-height:1.15;}
+  .hero h1 em{font-style:normal;color:var(--rose);}
+  .hero p{font-size:14.5px;color:var(--ink-soft);margin-top:10px;line-height:1.55;}
+  .hero-badge{
+    margin:18px auto 6px;width:84px;height:96px;position:relative;
+  }
+  .cta-row{margin-top:20px;display:flex;flex-direction:column;gap:10px;}
+  .btn{
+    border:none;border-radius:16px;padding:14px 18px;font-weight:700;font-size:15px;
+    cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    transition:transform .15s ease, box-shadow .15s ease;font-family:'Be Vietnam Pro';
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-primary{background:var(--rose);color:#fff;box-shadow:0 8px 20px -8px var(--rose);}
+  .btn-primary:hover{background:var(--rose-deep);}
+  .btn-ghost{background:transparent;color:var(--ink-soft);border:1.5px solid var(--line);}
+  .btn-gold{background:var(--gold);color:#3A2205;box-shadow:0 8px 20px -8px var(--gold);}
+  .btn-teal{background:var(--teal);color:#fff;}
+  .btn-sm{padding:9px 14px;font-size:13px;border-radius:12px;}
+  .btn-block{width:100%;}
+
+  .fact-strip{
+    display:flex;gap:10px;overflow-x:auto;padding:2px 4px 6px 2px;margin:0 -4px 18px -2px;
+    scrollbar-width:none;
+  }
+  .fact-strip::-webkit-scrollbar{display:none;}
+  .fact-chip{
+    flex:none;background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:10px 14px;font-size:12px;color:var(--ink-soft);min-width:140px;
+  }
+  .fact-chip b{display:block;font-family:'Baloo 2';font-size:18px;color:var(--ink);font-weight:700;}
+
+  /* ---------- MAP ---------- */
+  .map-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;}
+  .map-head h2{font-size:20px;font-weight:700;}
+  .map-head span{font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+  .path{position:relative;display:flex;flex-direction:column;gap:14px;}
+  .chapter-card{
+    position:relative;display:flex;gap:14px;align-items:center;
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:14px;box-shadow:var(--shadow-sm);
+  }
+  .chapter-card.done{border-color:var(--gold);}
+  .roman{
+    flex:none;width:46px;height:46px;border-radius:14px;
+    background:var(--rose-bg);color:var(--rose-deep);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Baloo 2';font-weight:700;font-size:16px;
+  }
+  .chapter-card.done .roman{background:var(--gold-bg);color:var(--gold-deep);}
+  .chapter-body{flex:1;min-width:0;}
+  .chapter-body h3{font-size:14.5px;font-weight:700;line-height:1.3;font-family:'Be Vietnam Pro';}
+  .chapter-meta{font-size:11.5px;color:var(--ink-faint);margin-top:2px;}
+  .bar{height:6px;border-radius:99px;background:var(--surface-2);margin-top:8px;overflow:hidden;}
+  .bar i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .3s ease;}
+  .chapter-go{
+    flex:none;width:38px;height:38px;border-radius:50%;border:none;
+    background:var(--surface-2);color:var(--ink);font-size:16px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .chapter-card.done .chapter-go{background:var(--gold);color:#3A2205;}
+  .medal-name{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--gold-deep);margin-top:4px;}
+
+  .medals-btn-row{margin:16px 0;}
+  .medal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;}
+  .medal-slot{
+    background:var(--surface-2);border-radius:16px;padding:12px 8px;text-align:center;
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+  }
+  .medal-slot .m-icon{
+    width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:22px;background:linear-gradient(150deg,var(--gold),var(--rose));
+    box-shadow:var(--shadow-sm);
+  }
+  .medal-slot.locked .m-icon{background:var(--line);filter:grayscale(1);opacity:.6;}
+  .medal-slot .m-roman{font-family:'Baloo 2';font-size:11px;font-weight:700;color:var(--ink-faint);}
+  .medal-slot .m-name{font-size:10.5px;font-weight:600;color:var(--ink-soft);line-height:1.3;}
+  .medal-slot.locked .m-name{color:var(--ink-faint);}
+
+  .medal-reveal{
+    text-align:center;margin:14px 0;padding:18px;border-radius:18px;
+    background:linear-gradient(160deg,var(--gold-bg),var(--surface));border:1px solid var(--line);
+  }
+  .medal-reveal .m-icon-big{
+    width:64px;height:64px;margin:0 auto 8px;border-radius:50%;
+    background:linear-gradient(150deg,var(--gold),var(--rose));
+    display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:var(--shadow);
+  }
+  .medal-reveal .m-title{font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--gold-deep);}
+  .medal-reveal .m-label{font-family:'Baloo 2';font-size:17px;font-weight:700;color:var(--ink);margin-top:2px;}
+  .cl-earned{font-size:12.5px;color:var(--ink-soft);margin-top:6px;}
+  .cl-earned b{color:var(--gold-deep);}
+
+  .byline{
+    font-size:12px;color:var(--ink-soft);margin-top:8px;font-weight:600;
+    display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;
+  }
+  .byline .dot-sep{color:var(--ink-faint);}
+
+  /* ---------- sprite guide ---------- */
+  .sprite-bubble{
+    display:flex;gap:12px;align-items:flex-start;
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:12px 14px;box-shadow:var(--shadow-sm);
+  }
+  .sprite-avatar{
+    width:56px;height:61px;flex:none;object-fit:contain;
+    filter:drop-shadow(0 3px 6px rgba(43,31,46,.18));
+  }
+  .sprite-avatar.lg{width:76px;height:83px;}
+  .sprite-say{min-width:0;}
+  .sprite-name{
+    display:block;font-size:10px;font-weight:700;color:var(--rose-deep);
+    text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px;
+  }
+  .sprite-say p{font-size:13px;color:var(--ink);line-height:1.5;margin:0;}
+  .hero .sprite-bubble{margin-top:16px;text-align:left;}
+  .play-head .sprite-bubble{margin-top:12px;}
+  .modal-badge .sprite-bubble{margin-top:12px;text-align:left;}
+
+  .card-sprite-badge{
+    position:absolute;top:-14px;left:18px;width:40px;height:44px;
+    border-radius:50%;background:var(--surface);border:2px solid var(--gold-bg);
+    box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;
+    opacity:0;transform:scale(.6);transition:opacity .2s ease, transform .2s ease;
+    pointer-events:none;overflow:hidden;
+  }
+  .card-sprite-badge img{width:100%;height:100%;object-fit:contain;transform:translateY(6px) scale(1.5);}
+  .card.revealed .card-sprite-badge{opacity:1;transform:scale(1);}
+
+  .results-cta{
+    margin-top:20px;background:linear-gradient(160deg,var(--teal-bg),var(--surface));
+    border:1px solid var(--line);border-radius:20px;padding:18px;text-align:center;
+  }
+  .results-cta p{font-size:13px;color:var(--ink-soft);margin:6px 0 14px;}
+
+  /* ---------- PLAY ---------- */
+  .play-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+  .back-btn{
+    width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+    background:var(--surface);cursor:pointer;font-size:16px;flex:none;
+  }
+  .play-title{flex:1;min-width:0;}
+  .play-title h2{font-size:15px;font-weight:700;}
+  .dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--line);}
+  .dot.done{background:var(--gold);}
+  .dot.current{background:var(--rose);width:16px;border-radius:4px;}
+
+  .card-stage{position:relative;min-height:400px;}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:26px;
+    padding:26px 22px 22px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:16px;min-height:400px;
+    cursor:grab;user-select:none;touch-action:pan-y;
+  }
+  .card:active{cursor:grabbing;}
+  .card-tag{
+    align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.03em;
+    text-transform:uppercase;padding:5px 11px;border-radius:99px;
+  }
+  .tag-myth{background:var(--rose-bg);color:var(--rose-deep);}
+  .tag-truth{background:var(--gold-bg);color:var(--gold-deep);}
+  .card-num{font-family:'Baloo 2';font-size:13px;color:var(--ink-faint);font-weight:600;}
+  .card-text{font-family:'Baloo 2';font-size:22px;font-weight:600;line-height:1.35;color:var(--ink);flex:1;display:flex;align-items:center;}
+  .card-text.truth-text{font-size:17px;font-family:'Be Vietnam Pro';font-weight:500;line-height:1.55;}
+  .card-hint{font-size:12px;color:var(--ink-faint);text-align:center;}
+  .swipe-actions{display:flex;gap:10px;}
+  .swipe-actions .btn{flex:1;flex-direction:column;gap:4px;padding:14px 8px;font-size:13px;}
+  .swipe-actions .btn span.big{font-size:20px;}
+  .choice-echo{font-size:12.5px;color:var(--ink-soft);display:flex;align-items:center;gap:6px;}
+  .choice-echo b{color:var(--ink);}
+  .continue-row{display:flex;justify-content:flex-end;}
+
+  .swipe-flag{
+    position:absolute;top:22px;font-family:'Baloo 2';font-weight:800;font-size:15px;
+    padding:6px 12px;border-radius:10px;border:3px solid;opacity:0;
+    transform:rotate(-12deg);pointer-events:none;
+  }
+  .swipe-flag.left{left:18px;border-color:var(--rose);color:var(--rose);}
+  .swipe-flag.right{right:18px;border-color:var(--teal);color:var(--teal);transform:rotate(12deg);}
+
+  /* ---------- chapter done ---------- */
+  .recap{
+    background:var(--surface);border:1px solid var(--line);border-radius:24px;
+    padding:26px 22px;text-align:center;box-shadow:var(--shadow);
+  }
+  .recap .big-emoji{font-size:40px;}
+  .recap h2{font-size:20px;margin-top:8px;}
+  .recap p{font-size:13.5px;color:var(--ink-soft);margin-top:8px;line-height:1.5;}
+  .recap-stats{display:flex;gap:10px;margin:18px 0;}
+  .recap-stat{flex:1;background:var(--surface-2);border-radius:14px;padding:12px 8px;}
+  .recap-stat b{display:block;font-family:'Baloo 2';font-size:22px;}
+  .recap-stat span{font-size:11px;color:var(--ink-soft);}
+
+  /* ---------- results modal ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(20,10,18,.55);
+    display:flex;align-items:flex-end;justify-content:center;z-index:50;
+    padding:0;
+  }
+  .overlay.hidden{display:none;}
+  .modal{
+    width:100%;max-width:560px;background:var(--surface);
+    border-radius:26px 26px 0 0;padding:26px 22px 28px;
+    box-shadow:0 -10px 40px rgba(0,0,0,.3);
+    max-height:92vh;overflow-y:auto;
+  }
+  .modal-badge{
+    width:100%;text-align:center;margin-bottom:6px;
+  }
+  .modal-badge .lvl{
+    font-family:'Baloo 2';font-weight:800;font-size:20px;color:var(--rose);
+  }
+  .modal h2{text-align:center;font-size:22px;margin-top:6px;}
+  .modal .sub{text-align:center;font-size:13.5px;color:var(--ink-soft);margin-top:6px;line-height:1.5;}
+  .modal-stats{display:flex;gap:10px;margin:18px 0;}
+  .form-row{margin-bottom:12px;}
+  .form-row label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margin-bottom:5px;}
+  .form-row input{
+    width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;
+    font-size:14px;background:var(--bg);color:var(--ink);font-family:inherit;
+  }
+  .form-row input:focus{outline:2px solid var(--gold);outline-offset:1px;}
+  .home-name-row{margin-top:16px;text-align:left;}
+  .cl-explainer{
+    font-size:12.5px;color:var(--ink-soft);line-height:1.5;text-align:left;
+    background:var(--gold-bg);border-radius:12px;padding:10px 12px;margin-top:10px;
+  }
+  .cl-explainer b{color:var(--gold-deep);}
+  .lead-note{font-size:11px;color:var(--ink-faint);margin-top:10px;line-height:1.5;}
+  .close-modal{
+    display:block;margin:14px auto 0;background:none;border:none;color:var(--ink-soft);
+    font-size:13px;cursor:pointer;text-decoration:underline;
+  }
+  .modal-close-row{display:flex;gap:18px;justify-content:center;}
+  .modal-close-row .close-modal{margin:14px 0 0;}
+  .thanks-box{text-align:center;padding:4px 0;}
+  .thanks-box .big-emoji{font-size:44px;}
+
+  .certificate{
+    border:2px solid var(--gold);border-radius:20px;padding:22px 18px 18px;
+    background:
+      radial-gradient(circle at 12% 8%, var(--gold-bg) 0%, transparent 40%),
+      radial-gradient(circle at 88% 92%, var(--rose-bg) 0%, transparent 40%),
+      var(--surface);
+    text-align:center;position:relative;overflow:hidden;
+  }
+  .cert-ribbon{font-size:34px;}
+  .cert-kicker{
+    font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--gold-deep);margin-top:4px;
+  }
+  .cert-name{font-family:'Baloo 2';font-size:22px;font-weight:700;color:var(--ink);margin-top:8px;}
+  .cert-cl{
+    display:flex;align-items:baseline;justify-content:center;gap:6px;margin-top:10px;
+  }
+  .cert-cl b{font-family:'Baloo 2';font-size:32px;font-weight:800;color:var(--gold-deep);}
+  .cert-cl span{font-size:13px;color:var(--ink-soft);}
+  .cert-meta{
+    display:flex;gap:10px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);
+  }
+  .cert-meta div{flex:1;text-align:center;}
+  .cert-meta span{display:block;font-size:10.5px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.03em;}
+  .cert-meta b{display:block;font-size:12.5px;color:var(--ink);margin-top:3px;font-variant-numeric:tabular-nums;}
+  .cert-sprite{margin-top:16px;text-align:left;}
+
+  footer.credit{
+    text-align:center;font-size:11px;color:var(--ink-faint);margin-top:28px;line-height:1.7;
+  }
+
+  .cover-img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:var(--shadow);margin:0 0 16px;}
+  .chapter-card.locked{opacity:.55;cursor:not-allowed;}
+  .chapter-card.locked .chapter-go{background:var(--line);color:var(--ink-faint);}
+  .roman.lv{flex-direction:column;font-size:10px;line-height:1;text-align:center;text-transform:uppercase;letter-spacing:.04em;}
+  footer.book-credit{display:flex;align-items:center;gap:12px;text-align:left;}
+  footer.book-credit img{width:52px;height:auto;flex:none;border-radius:4px;box-shadow:var(--shadow-sm);}
+  .roman.lv b{display:block;font-size:22px;letter-spacing:0;margin-top:1px;}
+
+  /* ================= LỚP PHONG CÁCH VƯỜN GAME-HỌC VIETWISE =================
+     Chỉ đổi hình thức: nền ngà, chữ xanh hoàng gia, tiêu đề Playfair Display,
+     nút viên thuốc, khối xanh có hoa văn lục giác + ánh sao như trang chủ. */
+  .bg-drops{display:none;}
+  body{line-height:1.6;}
+  h1,h2,h3,.display,.card-text,.brand-text,.cert-name,.m-label,.fact-chip b{font-variant-numeric:lining-nums;}
+  h1,h2,h3,.display{font-family:var(--serif);font-weight:700;letter-spacing:-.005em;}
+
+  /* hoa văn lục giác + ánh sao (y hệt hero trang chủ) */
+  .hero,.results-cta,.medal-reveal{position:relative;overflow:hidden;isolation:isolate;}
+  .hero::before,.results-cta::before,.medal-reveal::before,.love-jar::before{
+    content:"";position:absolute;inset:0;z-index:-1;opacity:.9;pointer-events:none;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='190'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M34 20 L36 26 L42 28 L36 30 L34 36 L32 30 L26 28 L32 26 Z' fill-opacity='.5'/%3E%3Cpath d='M150 96 L151.2 99.6 L154.8 100.8 L151.2 102 L150 105.6 L148.8 102 L145.2 100.8 L148.8 99.6 Z' fill-opacity='.32'/%3E%3Cpath d='M196 152 L197.6 156.8 L202.4 158.4 L197.6 160 L196 164.8 L194.4 160 L189.6 158.4 L194.4 156.8 Z' fill-opacity='.4'/%3E%3Cpath d='M70 140 L71.2 143.6 L74.8 144.8 L71.2 146 L70 149.6 L68.8 146 L65.2 144.8 L68.8 143.6 Z' fill-opacity='.28'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='66'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='1'%3E%3Cpolygon points='0,-22 19.05,-11 19.05,11 0,22 -19.05,11 -19.05,-11'/%3E%3Cpolygon points='19,11 38.05,22 38.05,44 19,55 -0.05,44 -0.05,22'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:220px 190px,38px 66px;
+    -webkit-mask-image:radial-gradient(ellipse at 78% 30%,#000 0%,transparent 75%);
+    mask-image:radial-gradient(ellipse at 78% 30%,#000 0%,transparent 75%);
+  }
+
+  /* ---------- thanh trên ---------- */
+  .brand-mark{border-radius:10px;transform:none;background:#fff;border:1px solid var(--line);}
+  .brand-text{font-family:var(--serif);font-size:16px;color:var(--ink);}
+  .brand-text small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;letter-spacing:.06em;font-size:9.5px;font-weight:600;color:var(--teal);}
+  .chip{border-radius:999px;}
+  .chip-cl{background:var(--rose);color:#FFFEF3;box-shadow:inset 0 -3px 0 rgba(0,0,0,.16);}
+  .chip-medal{background:var(--gold);color:var(--royal);}
+  .chip-sound{background:var(--surface);border-color:var(--line);}
+  .cl-float{color:var(--rose);}
+
+  /* ---------- HOME: khối xanh như hero trang chủ ---------- */
+  .hero{background:var(--royal);color:#FFFEF3;border:none;border-radius:20px;box-shadow:0 24px 60px -28px rgba(0,24,249,.7);}
+  .cover-img{border-radius:14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55);border:3px solid rgba(255,254,243,.9);}
+  .hero .eyebrow{background:transparent;color:var(--gold);padding:0;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;line-height:1.5;}
+  .hero h1{font-family:var(--serif);color:#FFFEF3;font-size:34px;line-height:1.16;}
+  .hero h1 em{font-style:italic;font-weight:600;color:var(--rose);}
+  .hero p{color:rgba(255,254,243,.92);font-size:15px;line-height:1.7;}
+  .hero .byline{color:var(--gold);letter-spacing:.02em;}
+  .hero .byline .dot-sep{color:var(--teal);}
+  .hero .sprite-bubble{background:#fff;color:var(--royal);border:none;}
+  .hero .sprite-bubble p{color:var(--royal);}
+  .hero .form-row label{color:#FFFEF3;}
+  .hero .form-row input{background:#fff;color:var(--royal);border-color:transparent;}
+  .hero .cl-explainer{background:rgba(255,254,243,.1);color:rgba(255,254,243,.92);border:1px solid rgba(249,193,45,.35);}
+  .hero .cl-explainer b{color:var(--gold);}
+  .hero .btn-primary{background:var(--gold);color:var(--royal);box-shadow:0 10px 24px -10px rgba(0,0,0,.5);}
+  .hero .btn-primary:hover{background:#FFFEF3;color:var(--royal);}
+  .fact-chip{border-radius:12px;background:var(--surface);}
+  .fact-chip b{font-family:var(--serif);color:var(--rose);font-size:22px;}
+
+  /* ---------- nút viên thuốc ---------- */
+  .btn{font-family:'Be Vietnam Pro',system-ui,-apple-system,sans-serif;border-radius:999px;min-height:48px;padding:12px 24px;font-weight:600;transition:transform .15s ease,background .15s ease,color .15s ease,box-shadow .15s ease;}
+  .btn:hover{transform:translateY(-1px);}
+  .btn:active{transform:scale(.97);}
+  .btn-primary{background:var(--rose);color:#FFFEF3;box-shadow:0 10px 22px -12px var(--rose);}
+  .btn-primary:hover{background:var(--gold);color:var(--royal);}
+  .btn-gold{background:var(--gold);color:var(--royal);box-shadow:0 10px 22px -12px var(--gold);}
+  .btn-gold:hover{background:var(--rose);color:#FFFEF3;}
+  .btn-teal{background:var(--teal);color:#FFFEF3;}
+  .btn-teal:hover{background:var(--royal);}
+  .btn-ghost{color:var(--ink);border:1.5px solid var(--ink-soft);}
+  .btn-ghost:hover{background:var(--surface-2);}
+  .btn-sm{min-height:40px;padding:8px 18px;font-size:14px;border-radius:999px;}
+  .swipe-actions .btn{border-radius:16px;}
+
+  /* ---------- BẢN ĐỒ ---------- */
+  .map-head h2{font-size:24px;color:var(--rose);}
+  .map-head span{color:var(--teal);font-weight:600;letter-spacing:.04em;}
+  .chapter-card{border-radius:14px;padding:16px;box-shadow:var(--shadow);}
+  .chapter-card.done{border-color:var(--gold);border-width:2px;}
+  .roman,.roman.lv{width:52px;height:52px;border-radius:50%;color:#fff;border:3px solid #fff;
+    box-shadow:0 0 0 3px rgba(249,193,45,.25),0 4px 10px rgba(0,0,0,.22);}
+  .chapter-card:nth-child(1) .roman{background:var(--rose);}
+  .chapter-card:nth-child(2) .roman{background:var(--gold);color:var(--royal);}
+  .chapter-card:nth-child(3) .roman{background:var(--teal);}
+  .chapter-card.done .roman{background:var(--royal);color:var(--gold);}
+  .chapter-body h3{font-family:var(--serif);font-size:17px;color:var(--ink);}
+  .chapter-meta{color:var(--ink-soft);}
+  .bar{background:var(--line);}
+  .bar i{background:linear-gradient(90deg,var(--teal),var(--gold));}
+  .chapter-go{background:var(--royal);color:#FFFEF3;}
+  .chapter-card.done .chapter-go{background:var(--gold);color:var(--royal);}
+  .medal-name{color:var(--rose);}
+  .medal-slot{border-radius:12px;border:1px solid var(--line);background:var(--surface);}
+  .medal-slot .m-icon,.medal-reveal .m-icon-big{background:radial-gradient(circle at 35% 30%,#FFE58A,var(--gold) 55%,var(--rose));border:3px solid #fff;}
+  .medal-slot .m-roman{color:var(--teal);letter-spacing:.08em;}
+  .results-cta{background:var(--teal);color:#FFFEF3;border:none;border-radius:14px;}
+  .results-cta p{color:rgba(255,254,243,.92);font-size:14px;}
+  footer.credit{color:var(--ink-soft);}
+
+  /* ---------- màn chơi ---------- */
+  .play-title h2{font-size:19px;color:var(--rose);}
+  .back-btn{background:var(--royal);color:#FFFEF3;border:none;}
+  .dot{background:var(--line);}
+  .dot.done{background:var(--teal);}
+  .dot.current{background:var(--rose);}
+  .sprite-bubble{border-radius:14px;}
+  .sprite-name{color:var(--teal);letter-spacing:.12em;}
+  .card{border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);}
+  .card-tag{letter-spacing:.12em;}
+  .tag-myth{background:var(--rose);color:#FFFEF3;}
+  .tag-truth{background:var(--teal);color:#FFFEF3;}
+  .card-num{color:var(--teal);font-weight:700;}
+  .card-text{font-family:var(--serif);font-weight:700;font-size:23px;line-height:1.35;color:var(--ink);}
+  .card-text.truth-text{font-family:'Be Vietnam Pro',sans-serif;font-weight:500;font-size:17px;line-height:1.7;}
+  .card-hint{color:var(--ink-soft);}
+  .swipe-flag{font-family:var(--serif);border-radius:999px;}
+  .swipe-flag.left{border-color:var(--rose);color:var(--rose);}
+  .swipe-flag.right{border-color:var(--teal);color:var(--teal);}
+
+  /* ---------- xong level ---------- */
+  .recap{border-radius:18px;}
+  .recap h2{font-size:26px;color:var(--rose);}
+  .recap-stat{border-radius:12px;border:1px solid var(--line);background:var(--surface-2);}
+  .recap-stat b{color:var(--royal);font-size:26px;}
+  .medal-reveal{background:var(--royal);color:#FFFEF3;border:none;border-radius:14px;}
+  .medal-reveal .m-title{color:var(--gold);letter-spacing:.14em;}
+  .medal-reveal .m-label{font-family:var(--serif);color:#FFFEF3;font-size:20px;}
+  .medal-reveal .cl-earned{color:rgba(255,254,243,.86);}
+  .medal-reveal .cl-earned b{color:var(--gold);}
+
+  /* ---------- kết quả & chứng nhận ---------- */
+  .overlay{background:rgba(0,12,110,.55);}
+  .modal{border-radius:20px 20px 0 0;}
+  .modal-badge .lvl{font-family:var(--serif);color:var(--rose);font-size:24px;}
+  .modal h2{color:var(--ink);}
+  .form-row input{border-radius:8px;border-color:var(--line);min-height:46px;}
+  .form-row input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(78,159,46,.25);}
+  .certificate{border-radius:14px;}
+  .cert-kicker{color:var(--teal);letter-spacing:.14em;}
+  .cert-name{font-family:var(--serif);color:var(--ink);font-size:26px;}
+  .cert-cl b{color:var(--rose);}
+  .lead-note{color:var(--ink-soft);}
+
+  /* nền tối: khối xanh lấy viền vàng để tách khỏi nền */
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .hero,
+    :root:not([data-theme="light"]) .medal-reveal{border:1px solid rgba(249,193,45,.35);}
+  }
+  :root[data-theme="dark"] .hero,:root[data-theme="dark"] .medal-reveal{border:1px solid rgba(249,193,45,.35);}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .chapter-go,:root:not([data-theme="light"]) .back-btn{background:var(--gold);color:#0018F9;}
+  }
+  :root[data-theme="dark"] .chapter-go,:root[data-theme="dark"] .back-btn{background:var(--gold);color:#0018F9;}
+
+
+  /* nền tối: thẻ xanh lá trên nền xanh hoàng gia, chữ nhấn vàng cho khỏi lẫn */
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .card-num,:root:not([data-theme="light"]) .sprite-name,:root:not([data-theme="light"]) .medal-slot .m-roman,:root:not([data-theme="light"]) .cert-kicker{color:var(--gold);}
+    :root:not([data-theme="light"]) .btn-teal{background:#FFFEF3;color:#0018F9;}
+    :root:not([data-theme="light"]) .tag-truth{background:#FFFEF3;color:#3F8A24;}
+    :root:not([data-theme="light"]) .dot.done{background:var(--gold);}
+    :root:not([data-theme="light"]) .bar{background:rgba(255,254,243,.25);}
+  }
+  :root[data-theme="dark"] .card-num,:root[data-theme="dark"] .sprite-name,:root[data-theme="dark"] .medal-slot .m-roman,:root[data-theme="dark"] .cert-kicker{color:var(--gold);}
+  :root[data-theme="dark"] .btn-teal{background:#FFFEF3;color:#0018F9;}
+  :root[data-theme="dark"] .tag-truth{background:#FFFEF3;color:#3F8A24;}
+  :root[data-theme="dark"] .dot.done{background:var(--gold);}
+  :root[data-theme="dark"] .bar{background:rgba(255,254,243,.25);}
+  /* ---------- Lọ Tình thương ---------- */
+  .love-jar{background:var(--royal);color:#FFFEF3;border-radius:14px;padding:18px 16px;position:relative;overflow:hidden;isolation:isolate;}
+  .jar-head{display:flex;gap:14px;align-items:center;margin-bottom:12px;}
+  .jar-svg{flex:none;width:64px;height:auto;filter:drop-shadow(0 6px 12px rgba(0,0,0,.3));}
+  #jarFill{transition:y .6s cubic-bezier(.34,1.56,.64,1);}
+  .jar-kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--gold);}
+  .jar-title{font-family:var(--serif);font-size:20px;color:#FFFEF3;margin-top:2px;}
+  .jar-sub{font-size:13px;color:rgba(255,254,243,.9);margin:4px 0 0;line-height:1.5;}
+  .jar-sub b{color:var(--gold);font-family:'Baloo 2',sans-serif;font-size:16px;}
+  .jar-label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,254,243,.8);margin:10px 0 6px;}
+  .jar-options{display:flex;flex-direction:column;gap:8px;}
+  .jar-options.amounts{flex-direction:row;flex-wrap:wrap;}
+  .jar-opt{font:inherit;font-size:14px;font-weight:600;text-align:left;cursor:pointer;min-height:44px;padding:10px 16px;border-radius:999px;border:1.5px solid transparent;background:#FFFEF3;color:#0018F9;transition:transform .15s ease,background .15s ease,color .15s ease;}
+  .jar-options.amounts .jar-opt{flex:1 1 80px;text-align:center;}
+  .jar-opt:hover{transform:translateY(-1px);}
+  .jar-opt.on{background:var(--rose);color:#FFFEF3;border-color:#FFFEF3;box-shadow:0 0 0 3px rgba(249,193,45,.45);}
+  .jar-opt:focus-visible{outline:3px solid var(--teal);outline-offset:3px;}
+  .jar-own{width:100%;margin-top:8px;border:1.5px solid transparent;border-radius:8px;padding:11px 13px;font:inherit;font-size:14px;background:#fff;color:#0018F9;}
+  .love-jar .form-row{margin-top:12px;}
+  .love-jar .form-row label{color:#FFFEF3;}
+  .love-jar .form-row input,.love-jar textarea{background:#fff;color:#0018F9;border-color:transparent;}
+  .form-row textarea{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:11px 13px;font:inherit;font-size:14px;line-height:1.55;resize:vertical;min-height:96px;}
+  .form-row textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(78,159,46,.35);}
+  .jar-msg{min-height:1.2em;font-size:13px;font-weight:600;color:var(--gold);margin:8px 0;}
+  .love-jar .btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+  .love-jar .lead-note{color:rgba(255,254,243,.72);}
+  .cert-feeling{margin:12px 0 0;padding:10px 14px;border-left:3px solid var(--teal);background:var(--teal-bg);border-radius:0 10px 10px 0;font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.55;color:var(--ink);text-align:left;}
+  @media (prefers-reduced-motion: reduce){ #jarFill{transition:none;} .jar-opt{transition:none;} }
+
+  /* ================= ĐỌC DỄ (chị Hồng 01/10/2026: "font chữ khó đọc quá") =================
+     Playfair chỉ còn ở tiêu đề lớn. Mọi chữ để đọc dùng Be Vietnam Pro, cỡ lớn hơn,
+     màu xanh đậm (#0A1478) thay vì xanh hoàng gia chói. */
+  :root{--read:#0A1478;--read-soft:#1E2A8C;}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--read:#FFFEF3;--read-soft:rgba(255,254,243,.88);} }
+  :root[data-theme="dark"]{--read:#FFFEF3;--read-soft:rgba(255,254,243,.88);}
+  body{font-size:16px;color:var(--read);}
+  .card-text{font-family:'Be Vietnam Pro',system-ui,sans-serif;font-weight:700;font-size:21px;line-height:1.5;letter-spacing:0;color:var(--read);}
+  .card-text.truth-text{font-size:18px;font-weight:500;line-height:1.7;color:var(--read);}
+  .chapter-body h3,.play-title h2,.jar-title,.medal-reveal .m-label,.vwh-h3{font-family:'Be Vietnam Pro',system-ui,sans-serif;font-weight:700;letter-spacing:0;}
+  .chapter-body h3{font-size:17px;color:var(--read);}
+  .play-title h2{font-size:17px;}
+  .jar-title{font-size:19px;}
+  .medal-reveal .m-label{font-size:19px;}
+  .hero p,.lede{font-size:16px;line-height:1.75;}
+  .sprite-say p{font-size:15px;line-height:1.65;color:var(--read);}
+  .hero .sprite-bubble p{color:#0A1478;}
+  .sprite-name{font-size:11.5px;letter-spacing:.08em;}
+  .chapter-meta{font-size:13px;color:var(--read-soft);}
+  .card-hint,.choice-echo{font-size:14px;color:var(--read-soft);}
+  .card-num{font-size:14px;}
+  .card-tag{font-size:12.5px;letter-spacing:.08em;}
+  .hero .eyebrow{font-size:12.5px;letter-spacing:.1em;}
+  .brand-text small{font-size:10.5px;letter-spacing:.04em;}
+  .cl-explainer{font-size:14.5px;line-height:1.6;}
+  .fact-chip{font-size:13.5px;color:var(--read-soft);}
+  .map-head span{font-size:13.5px;}
+  .recap p,.modal .sub{font-size:15px;line-height:1.6;color:var(--read-soft);}
+  .recap-stat span{font-size:13px;color:var(--read-soft);}
+  .medal-slot .m-name{font-size:12.5px;color:var(--read-soft);}
+  .form-row label{font-size:14px;}
+  .form-row input,.form-row textarea,.jar-own{font-size:16px;}
+  .lead-note{font-size:12.5px;line-height:1.55;}
+  .jar-sub{font-size:14.5px;}
+  .jar-label{font-size:12.5px;letter-spacing:.06em;}
+  .jar-opt{font-size:15px;}
+  .cert-feeling{font-family:'Be Vietnam Pro',system-ui,sans-serif;font-style:italic;font-weight:500;font-size:16px;color:var(--read);}
+  .cert-meta span{font-size:12px;}
+  .cert-meta b{font-size:14px;}
+  footer.credit{font-size:13px;line-height:1.6;color:var(--read-soft);}
+  .btn{font-size:16px;}
+  .swipe-actions .btn{font-size:15px;}
+
+  /* ================= CHÂN DUNG SAU MỖI LEVEL (chị Hồng 01/10/2026) ================= */
+  .portrait{position:relative;margin:18px 0 4px;padding:20px 18px 18px;border-radius:20px;text-align:left;
+    background:var(--surface);border:2px solid var(--gold);box-shadow:0 10px 26px -18px rgba(0,24,249,.45);}
+  .portrait .p-head{display:flex;align-items:center;gap:12px;}
+  .portrait .p-emoji{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:28px;
+    background:var(--gold-bg);border:2px solid var(--gold);}
+  .portrait .p-kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep);}
+  .portrait .p-name{font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:700;line-height:1.25;color:var(--read);font-variant-numeric:lining-nums;}
+  .portrait .p-desc{margin:12px 0 0;font-size:15.5px;line-height:1.7;color:var(--read);}
+  .portrait .p-tip{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--teal-bg);color:var(--read);font-size:14.5px;line-height:1.6;}
+  .portrait .p-tip b{color:var(--teal-deep);}
+  .recap .portrait p{color:var(--read);}
+  .portrait-list{display:grid;gap:10px;margin:16px 0 4px;text-align:left;}
+  .portrait-list .p-row{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--surface-2);}
+  .portrait-list .p-row.locked{opacity:.6;}
+  .portrait-list .p-emoji{flex:none;font-size:24px;line-height:1.2;}
+  .portrait-list .p-lv{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep);}
+  .portrait-list .p-name{font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:16px;font-weight:700;color:var(--read);}
+  .portrait-list .p-desc{margin-top:2px;font-size:14px;line-height:1.6;color:var(--read-soft);}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .portrait{background:#0A1478;border-color:var(--gold);}
+    :root:not([data-theme="light"]) .portrait .p-emoji{background:rgba(249,193,45,.18);}
+    :root:not([data-theme="light"]) .portrait .p-tip{background:#3F8A24;}
+    :root:not([data-theme="light"]) .portrait .p-tip b,:root:not([data-theme="light"]) .portrait .p-kicker,:root:not([data-theme="light"]) .portrait-list .p-lv{color:var(--gold);}
+  }
+  :root[data-theme="dark"] .portrait{background:#0A1478;border-color:var(--gold);}
+  :root[data-theme="dark"] .portrait .p-emoji{background:rgba(249,193,45,.18);}
+  :root[data-theme="dark"] .portrait .p-tip{background:#3F8A24;}
+  :root[data-theme="dark"] .portrait .p-tip b,:root[data-theme="dark"] .portrait .p-kicker,:root[data-theme="dark"] .portrait-list .p-lv{color:var(--gold);}
+  /* ================= GIAO DIỆN MẸ SỮA · TÍM MẬN (chị Hồng 01/10/2026) =================
+     "Mini Game: Nghề làm bố mẹ 5.0 đổi sang bộ màu tím này". Theo game mẫu Mẹ Sữa Lên Trình
+     Level 1: một nền tím chuyển nhẹ, nhấn vàng, chữ ngà; hộp trong suốt viền vàng mảnh; màu đặc
+     chỉ cho nút vàng, thẻ học (giấy ngà) và phần thưởng. Áp cho cả chế độ sáng lẫn tối.
+     :root:root:root để thắng mọi khối chế độ tối phía trên. Xem phong-cach-vietwise.md. */
+  :root:root:root{
+    --tim:#701F5A; --tim-sang:#AA369E; --tim-dam:#4D1340; --muc:#3A2C38;
+    --vang:#EEC459; --vang-ruc:#F5C70F; --vang-sam:#C9A20C; --nga:#F5F1E8; --ngoc:#3F6F6A; --bac-ha:#6FD8A8;
+    --bg:#701F5A; --surface:rgba(245,241,232,.07); --surface-2:rgba(245,241,232,.1);
+    --ink:#F5F1E8; --ink-soft:rgba(245,241,232,.8); --ink-faint:rgba(245,241,232,.55);
+    --line:rgba(238,196,89,.3);
+    --gold:#F5C70F; --gold-deep:#EEC459; --gold-bg:rgba(238,196,89,.14);
+    --rose:#FF8534; --rose-deep:#FFA066; --rose-bg:rgba(255,133,52,.16);
+    --teal:#3F6F6A; --teal-deep:#6FD8A8; --teal-bg:rgba(63,111,106,.42);
+    --royal:#701F5A; --ivory:#F5F1E8; --bad:#FF8A8A;
+    --read:#F5F1E8; --read-soft:rgba(245,241,232,.8);
+    --shadow:0 18px 44px -24px rgba(0,0,0,.55); --shadow-sm:0 6px 18px -10px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+  :root:root:root{background:#5C1A52;}
+  :root:root:root body{background:linear-gradient(160deg,#4D1340 0%,#701F5A 45%,#5C1A52 100%);min-height:100vh;color:var(--nga);font-variant-numeric:lining-nums;}
+  :root:root:root .chip b,:root:root:root .recap-stat b,:root:root:root .modal-stats b,:root:root:root .cert-cl b,:root:root:root .cert-meta b{font-variant-numeric:lining-nums tabular-nums;}
+  :root:root:root ::selection{background:rgba(245,199,15,.35);}
+  :root:root:root :focus-visible{outline-color:var(--vang-ruc);}
+  /* bỏ hoa văn lục giác của giao diện xanh: mẫu Mẹ Sữa dùng mặt phẳng trong suốt */
+  :root:root:root .hero::before,:root:root:root .results-cta::before,:root:root:root .medal-reveal::before,:root:root:root .love-jar::before{display:none;}
+
+  /* hộp trong suốt + viền vàng mảnh */
+  :root:root:root .hero,:root:root:root .chapter-card,:root:root:root .recap,:root:root:root .sprite-bubble,:root:root:root .medal-slot,:root:root:root .recap-stat,:root:root:root .fact-chip,:root:root:root .cl-explainer,:root:root:root .portrait-list .p-row,:root:root:root .modal-stats > *{
+    background:rgba(245,241,232,.07);border:1px solid rgba(238,196,89,.3);box-shadow:none;color:var(--nga);}
+  :root:root:root .hero{border-radius:16px;}
+  :root:root:root .recap{border-radius:16px;}
+
+  /* thanh trên: nền tối mờ + kẻ vàng mảnh, số vàng */
+  :root:root:root .topbar{background:rgba(61,16,52,.93);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(238,196,89,.28);box-shadow:none;}
+  :root:root:root .brand-mark{background:rgba(245,241,232,.1);border:1px solid rgba(238,196,89,.3);}
+  :root:root:root .brand-text{color:var(--nga);font-weight:700;}
+  :root:root:root .brand-text small{color:var(--vang);}
+  :root:root:root .chip,:root:root:root .chip-cl,:root:root:root .chip-medal,:root:root:root .chip-sound{background:rgba(245,241,232,.08);border:1px solid rgba(238,196,89,.3);color:var(--nga);box-shadow:none;}
+  :root:root:root .chip b{color:var(--vang-ruc);font-family:'Playfair Display',Georgia,serif;font-weight:900;}
+  :root:root:root .cl-float{color:var(--vang-ruc);}
+
+  /* nhãn kiểu viên thuốc vàng (eyebrow, Mini Game) */
+  :root:root:root .hero .eyebrow,:root:root:root .mini-tag{display:inline-block;background:rgba(238,196,89,.14);border:1px solid rgba(238,196,89,.4);color:var(--vang);
+    font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:99px;line-height:1.5;}
+  :root:root:root .mini-tag{margin:12px 0 6px;}
+  :root:root:root .hero h1,:root:root:root .recap h2,:root:root:root .map-head h2,:root:root:root .modal h2{font-family:'Playfair Display',Georgia,serif;font-weight:900;color:var(--nga);}
+  :root:root:root .hero h1{font-size:clamp(30px,8vw,40px);}
+  :root:root:root .hero h1 em,:root:root:root .hero .byline{color:var(--vang-ruc);}
+  :root:root:root .hero .byline .dot-sep{color:var(--vang);}
+  :root:root:root .hero p,:root:root:root .hero .sprite-bubble p,:root:root:root .sprite-say p{color:rgba(245,241,232,.93);}
+  :root:root:root .hero .sprite-bubble{background:rgba(245,241,232,.1);}
+  :root:root:root .sprite-name{color:var(--vang);}
+  :root:root:root .sprite-say b,:root:root:root .cl-explainer b{color:var(--vang-ruc);}
+  :root:root:root .hero .form-row label,:root:root:root .love-jar .form-row label{color:rgba(245,241,232,.75);}
+  :root:root:root .cover-img{border-color:rgba(238,196,89,.6);}
+
+  /* ô nhập: giấy ngà, viền vàng */
+  :root:root:root .form-row input,:root:root:root .form-row textarea,:root:root:root .jar-own,:root:root:root .hero .form-row input,:root:root:root .love-jar .form-row input,:root:root:root .love-jar textarea{
+    background:rgba(245,241,232,.95);color:var(--muc);border:2px solid rgba(238,196,89,.5);border-radius:11px;}
+  :root:root:root .form-row input:focus,:root:root:root .form-row textarea:focus,:root:root:root .jar-own:focus{outline:none;border-color:var(--vang-ruc);box-shadow:0 0 0 3px rgba(245,199,15,.25);}
+
+  /* nút: vàng đặc chữ tím, bóng khối dưới, bấm lún */
+  :root:root:root .btn{border-radius:11px;font-weight:700;letter-spacing:.02em;}
+  :root:root:root .btn-primary,:root:root:root .btn-gold,:root:root:root .hero .btn-primary,:root:root:root .chapter-go,:root:root:root .back-btn{background:var(--vang-ruc);color:var(--tim);border:none;box-shadow:0 5px 0 var(--vang-sam);}
+  :root:root:root .btn-primary:hover,:root:root:root .btn-gold:hover,:root:root:root .hero .btn-primary:hover{background:#FFD52E;color:var(--tim);}
+  :root:root:root .btn-primary:active,:root:root:root .btn-gold:active{transform:translateY(4px);box-shadow:0 1px 0 var(--vang-sam);}
+  :root:root:root .btn-ghost{background:transparent;color:var(--vang);border:1.5px solid rgba(238,196,89,.5);box-shadow:none;}
+  :root:root:root .btn-ghost:hover{background:rgba(238,196,89,.1);}
+  :root:root:root .btn-teal{background:var(--ngoc);color:var(--nga);border:1.5px solid var(--bac-ha);box-shadow:0 5px 0 #2A4C48;}
+  :root:root:root .btn-teal:hover{background:#4A817B;}
+  :root:root:root .swipe-actions .btn{border-radius:11px;}
+
+  /* bản đồ */
+  :root:root:root .map-head span{color:var(--vang);}
+  :root:root:root .chapter-card.done{border:1.5px solid var(--vang-ruc);}
+  :root:root:root .chapter-body h3{color:var(--nga);}
+  :root:root:root .chapter-meta{color:rgba(245,241,232,.66);}
+  :root:root:root .roman,:root:root:root .roman.lv{border-color:var(--nga);box-shadow:0 0 0 3px rgba(238,196,89,.25),0 4px 10px rgba(0,0,0,.3);}
+  :root:root:root .chapter-card:nth-child(1) .roman{background:var(--rose);color:#fff;}
+  :root:root:root .chapter-card:nth-child(2) .roman{background:var(--vang-ruc);color:var(--tim);}
+  :root:root:root .chapter-card:nth-child(3) .roman{background:var(--ngoc);color:#fff;}
+  :root:root:root .chapter-card.done .roman{background:var(--tim-sang);color:var(--vang-ruc);}
+  :root:root:root .bar{background:rgba(255,255,255,.16);}
+  :root:root:root .bar i{background:linear-gradient(90deg,var(--ngoc),var(--vang),var(--vang-ruc));}
+  :root:root:root .medal-name{color:var(--vang-ruc);}
+  :root:root:root .results-cta{background:rgba(63,111,106,.24);border:1px solid rgba(238,196,89,.3);color:var(--nga);}
+  :root:root:root .medal-slot .m-roman,:root:root:root .medal-slot .m-name{color:var(--vang);}
+  :root:root:root footer.credit{color:rgba(245,241,232,.66);}
+
+  /* màn chơi: thẻ là trang giấy ngà (khoảnh khắc học) */
+  :root:root:root .play-title h2{color:var(--nga);}
+  :root:root:root .dot{background:rgba(245,241,232,.18);}
+  :root:root:root .dot.done{background:rgba(238,196,89,.6);}
+  :root:root:root .dot.current{background:var(--vang-ruc);}
+  :root:root:root .card,:root:root:root .portrait,:root:root:root .certificate{
+    --ink:#701F5A; --ink-soft:#5A4A56; --ink-faint:#7A6874; --read:#3A2C38; --read-soft:#5A4A56; --line:rgba(112,31,90,.16);
+    --teal:#3F6F6A; --teal-deep:#2F5753; --teal-bg:rgba(63,111,106,.12); --gold-deep:#8A5A00;
+    background:var(--nga);color:var(--muc);border:2px solid var(--vang-ruc);box-shadow:0 18px 40px -20px rgba(0,0,0,.6);}
+  :root:root:root .card-text{color:var(--muc);}
+  :root:root:root .card-num{color:var(--tim);}
+  :root:root:root .tag-myth{background:var(--tim);color:var(--vang-ruc);}
+  :root:root:root .tag-truth{background:var(--ngoc);color:var(--nga);}
+  :root:root:root .card-hint{color:#5A4A56;}
+  :root:root:root .swipe-flag.left{border-color:var(--rose);color:var(--rose);}
+  :root:root:root .swipe-flag.right{border-color:var(--ngoc);color:var(--ngoc);}
+  :root:root:root .card .sprite-name{color:var(--tim);}
+  :root:root:root .card .sprite-say p{color:var(--muc);}
+
+  /* xong level */
+  :root:root:root .recap p{color:rgba(245,241,232,.9);}
+  :root:root:root .recap-stat b{color:var(--vang-ruc);font-family:'Playfair Display',Georgia,serif;font-weight:900;}
+  :root:root:root .recap-stat span{color:rgba(245,241,232,.7);}
+  :root:root:root .medal-reveal{background:radial-gradient(circle at 50% 34%,rgba(238,196,89,.26),transparent 70%),rgba(245,241,232,.05);border:1px solid rgba(238,196,89,.35);color:var(--nga);}
+  :root:root:root .medal-reveal .m-title{color:var(--vang);}
+  :root:root:root .medal-reveal .m-label{color:var(--nga);}
+  :root:root:root .medal-reveal .m-icon-big,:root:root:root .medal-slot .m-icon{background:radial-gradient(circle at 34% 28%,#FFF4C4,var(--vang-ruc) 55%,#B8860B);border:3px solid var(--nga);box-shadow:0 0 32px rgba(245,199,15,.55);}
+  :root:root:root .medal-reveal .cl-earned b{color:var(--vang-ruc);}
+  /* chân dung: giấy ngà, vạch vàng bên trái như thẻ phản hồi Mẹ Sữa */
+  :root:root:root .portrait{border:none;border-left:5px solid var(--vang-ruc);border-radius:13px;}
+  :root:root:root .portrait .p-name{color:var(--tim);}
+  :root:root:root .portrait .p-kicker{color:#8A5A00;}
+  :root:root:root .portrait .p-emoji{background:rgba(245,199,15,.18);border-color:var(--vang-ruc);}
+  :root:root:root .portrait .p-desc,:root:root:root .recap .portrait p{color:var(--muc);}
+  :root:root:root .portrait .p-tip{background:rgba(63,111,106,.12);color:var(--muc);}
+  :root:root:root .portrait .p-tip b{color:var(--ngoc);}
+
+  /* hộp nhân vật & nút viền nằm trên giấy ngà: đổi sang mực tím */
+  :root:root:root .card .btn-ghost{color:var(--tim);border-color:rgba(112,31,90,.35);}
+  :root:root:root .card .btn-ghost:hover{background:rgba(112,31,90,.06);}
+  :root:root:root .certificate .sprite-bubble,:root:root:root .card .sprite-bubble,:root:root:root .portrait .sprite-bubble{background:rgba(112,31,90,.06);border:1px solid rgba(112,31,90,.16);}
+  :root:root:root .certificate .sprite-say p{color:var(--muc);}
+  :root:root:root .certificate .sprite-name{color:var(--tim);}
+
+  /* kết quả */
+  :root:root:root .overlay{background:rgba(20,8,18,.62);}
+  :root:root:root .modal{background:linear-gradient(160deg,#4D1340 0%,#701F5A 55%,#5C1A52 100%);color:var(--nga);border-top:1px solid rgba(238,196,89,.35);}
+  :root:root:root .modal-badge .lvl{color:var(--vang-ruc);font-weight:900;}
+  :root:root:root .modal .sub{color:rgba(245,241,232,.85);}
+  :root:root:root .portrait-list .p-lv{color:var(--vang);}
+  :root:root:root .portrait-list .p-name{color:var(--nga);}
+  :root:root:root .portrait-list .p-desc{color:rgba(245,241,232,.8);}
+
+  /* Lọ Tình thương: hộp xanh ngọc trong suốt, lựa chọn kiểu Mẹ Sữa */
+  :root:root:root .love-jar{background:rgba(63,111,106,.24);border:1px solid rgba(238,196,89,.3);color:var(--nga);}
+  :root:root:root .jar-kicker,:root:root:root .jar-sub b,:root:root:root .jar-msg{color:var(--vang-ruc);}
+  :root:root:root .jar-title{color:var(--nga);}
+  :root:root:root .jar-opt{background:rgba(245,241,232,.07);color:var(--nga);border:1.5px solid rgba(245,241,232,.22);border-radius:11px;box-shadow:none;}
+  :root:root:root .jar-opt:hover{border-color:rgba(238,196,89,.55);}
+  :root:root:root .jar-opt.on{background:rgba(238,196,89,.2);border-color:var(--vang-ruc);color:var(--nga);box-shadow:none;}
+  :root:root:root .love-jar .lead-note,:root:root:root .lead-note{color:rgba(245,241,232,.66);}
+  /* thẻ cảm ơn: giấy ngà */
+  :root:root:root .cert-kicker{color:var(--ngoc);}
+  :root:root:root .cert-name{color:var(--tim);}
+  :root:root:root .cert-cl b{color:#B8520F;}
+  :root:root:root .cert-feeling{border-left-color:var(--vang-ruc);background:rgba(63,111,106,.1);color:var(--muc);}
+</style>
+
+<div class="bg-drops"><span></span><span></span><span></span></div>
+
+<div id="app">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">👨‍👩‍👧</div>
+      <div class="brand-text">Nghề làm bố mẹ 5.0<br><small>Mini Game · Vietwise</small></div>
+    </div>
+    <div class="status-chips">
+      <div class="chip chip-cl" id="chipCL">💎 <b id="clValue">0</b><span id="clFloatHost"></span></div>
+      <div class="chip chip-medal" id="chipMedal">🏅 <b id="medalValue">0</b>/3</div>
+      <button class="chip chip-sound" id="btnSound" aria-label="Bật/tắt âm thanh" type="button">🔇</button>
+    </div>
+  </div>
+
+  <!-- ============ HOME ============ -->
+  <section class="screen active" id="screen-home">
+    <div class="hero">
+      <img class="cover-img" alt="Nghề làm Bố mẹ 5.0 cho Bố Mẹ trẻ — Cẩm nang nuôi dạy con thời đại số" src="../../tep/63abab8c48cabbae.png">
+      <span class="eyebrow">📘 “Nhìn con — Sửa mình” · Cẩm nang nuôi dạy con thời đại số</span>
+      <div class="mini-tag">Mini Game</div>
+      <h1>Nghề làm <em>bố mẹ</em> 5.0</h1>
+      <div class="byline">68 Ngộ nhận &amp; Giác ngộ <span class="dot-sep">—</span> Vietwise <span class="dot-sep">—</span> Thạc sĩ Nhất Phương Hồng</div>
+      <p>Làm bố mẹ không phải bản năng, mà là một NGHỀ cần học trọn đời. Ba level, 68 thẻ: lật từng thẻ, thú nhận thật lòng mình từng tin điều gì, rồi đón nhận giác ngộ.</p>
+
+      <div class="sprite-bubble">
+        <img class="sprite-avatar lg" alt="Người bạn đồng hành">
+        <div class="sprite-say">
+          <span class="sprite-name">🍄 Người bạn đồng hành</span>
+          <p>Chào bạn! Mình từng nghĩ thương con là đủ, cho đến khi nhận ra thương mà truyền đạt sai thì có khi hại nhiều hơn lợi. Đi cùng mình qua 3 level nhé — có thẻ mình cũng từng tin, thú thật luôn!</p>
+        </div>
+      </div>
+
+      <div class="form-row home-name-row">
+        <label for="homePlayerName">Tên của bạn, để mình gọi cho thân nhé</label>
+        <input id="homePlayerName" type="text" placeholder="Ví dụ: Bố Tít" autocomplete="name">
+      </div>
+      <p class="cl-explainer">💎 Mỗi thẻ lật được <b>1 Châu Lộc</b>, là điểm trong game (như tiền Monopoly). Xong hành trình, bạn có thể gửi Châu Lộc vào <b>Lọ Tình thương</b> cho một quỹ trẻ em.</p>
+
+      <div class="cta-row">
+        <button class="btn btn-primary btn-block" id="btnStart">Bắt đầu hành trình →</button>
+      </div>
+    </div>
+
+    <div class="fact-strip">
+      <div class="fact-chip"><b>68</b>ngộ nhận phổ biến</div>
+      <div class="fact-chip"><b>3</b>level mở dần</div>
+      <div class="fact-chip"><b>3</b>huy chương</div>
+      <div class="fact-chip"><b>5 phút</b>mỗi level</div>
+    </div>
+  </section>
+
+  <!-- ============ MAP ============ -->
+  <section class="screen" id="screen-map">
+    <div class="map-head">
+      <h2>Hành trình 3 level</h2>
+      <span id="mapProgressLabel">0/68 đã khám phá</span>
+    </div>
+    <div class="path" id="chapterList"></div>
+
+    <div class="medals-btn-row">
+      <button class="btn btn-ghost btn-block" id="btnOpenMedals">🏅 Xem bộ huy chương 3 level</button>
+    </div>
+
+    <div class="results-cta">
+      <div style="font-size:26px;">🎁</div>
+      <p>Xong mỗi level là hiện một nét “chân dung Bố Mẹ 5.0” của bạn. Đủ 3 level là thành bức chân dung trọn vẹn.</p>
+      <button class="btn btn-gold btn-sm" id="btnSeeResults">Xem kết quả của tôi</button>
+    </div>
+
+    <footer class="credit book-credit"><img alt="Bìa sách Nhìn con – Sửa mình" src="../../tep/a938543a90176063.png"><span>Nội dung đúc kết từ sách <i>“Nhìn con – Sửa mình”</i> (ebook <i>68 Ngộ nhận và Giác ngộ về Nghề Làm Bố Mẹ</i>, 2025) và workshop <i>Hiểu về “sửa mình”</i> của Thạc sĩ Nhất Phương Hồng, Vietwise · Easy Tỉnh Thức.</span></footer>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section class="screen" id="screen-play">
+    <div class="play-head">
+      <button class="back-btn" id="btnBackToMap">←</button>
+      <div class="play-title">
+        <h2 id="playChapterTitle">Level 1</h2>
+        <div class="dots" id="playDots"></div>
+      </div>
+    </div>
+
+    <div class="sprite-bubble" id="playSpriteBubble">
+      <img class="sprite-avatar" alt="Người bạn đồng hành">
+      <div class="sprite-say">
+        <span class="sprite-name">🍄 Người bạn đồng hành</span>
+        <p id="playSpriteLine">…</p>
+      </div>
+    </div>
+
+    <div class="card-stage">
+      <div class="card" id="theCard">
+        <div class="card-sprite-badge"><img alt=""></div>
+        <div class="swipe-flag left" id="flagLeft">TỪNG TIN</div>
+        <div class="swipe-flag right" id="flagRight">KHÔNG TIN</div>
+
+        <span class="card-tag tag-myth" id="cardTag">Ngộ nhận</span>
+        <span class="card-num" id="cardNum">#1 / 68</span>
+        <div class="card-text" id="cardText">…</div>
+
+        <div id="frontControls">
+          <div class="card-hint">Bạn từng tin điều này là thật không?</div>
+          <div class="swipe-actions">
+            <button class="btn btn-ghost" id="btnBelieved"><span class="big">😳</span>Mình từng tin</button>
+            <button class="btn btn-teal" id="btnNotBelieved"><span class="big">💪</span>Chưa tin bao giờ</button>
+          </div>
+        </div>
+
+        <div id="backControls" class="hidden">
+          <div class="choice-echo" id="choiceEcho"></div>
+          <div class="continue-row">
+            <button class="btn btn-primary" id="btnContinue">Tiếp theo →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHAPTER DONE ============ -->
+  <section class="screen" id="screen-recap">
+    <div class="recap">
+      <div class="big-emoji">🌟</div>
+      <h2 id="recapTitle">Xong Level 1!</h2>
+      <p id="recapDesc">Bạn vừa đi xong một level trong hành trình Nghề Làm Bố Mẹ.</p>
+
+      <div class="portrait" id="recapPortrait">
+        <div class="p-head">
+          <div class="p-emoji" id="portraitEmoji">🌱</div>
+          <div>
+            <div class="p-kicker" id="portraitKicker">Chân dung của bạn · Level 1</div>
+            <div class="p-name" id="portraitName">Người Mới Vào Nghề</div>
+          </div>
+        </div>
+        <p class="p-desc" id="portraitDesc"></p>
+        <p class="p-tip"><b>Thử ngay:</b> <span id="portraitTip"></span></p>
+      </div>
+
+      <div class="medal-reveal" id="medalReveal">
+        <div class="m-icon-big">🏅</div>
+        <div class="m-title">Huy chương mở khóa</div>
+        <div class="m-label" id="medalRevealName">Người Nhận Nghề Bố Mẹ</div>
+        <div class="cl-earned">+<b id="clEarnedThisChapter">0</b> 💎 châu lộc level này</div>
+      </div>
+
+      <div class="recap-stats">
+        <div class="recap-stat"><b id="recapBelieved">0</b><span>từng tin</span></div>
+        <div class="recap-stat"><b id="recapClear">0</b><span>đã rõ từ đầu</span></div>
+      </div>
+      <div class="cta-row">
+        <button class="btn btn-primary btn-block" id="btnNextChapter">Level tiếp theo →</button>
+        <button class="btn btn-ghost btn-block" id="btnRecapToMap">Về bản đồ</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ RESULTS MODAL ============ -->
+<div class="overlay hidden" id="resultsOverlay">
+  <div class="modal">
+    <div class="modal-badge">
+      <div style="font-size:38px;">🏆</div>
+      <div class="lvl" id="modalLevel">Bố Mẹ Tân Binh</div>
+    </div>
+    <h2 id="modalHeadline">Bạn từng tin 0/0 ngộ nhận</h2>
+    <p class="sub" id="modalSub">Chơi thêm để lộ diện “chân dung Bố Mẹ 5.0” đầy đủ của bạn nhé.</p>
+    <div class="portrait-list" id="modalPortraits"></div>
+
+    <div class="sprite-bubble">
+      <img class="sprite-avatar" alt="Người bạn đồng hành">
+      <div class="sprite-say">
+        <span class="sprite-name">🍄 Người bạn đồng hành</span>
+        <p>Biết rồi chưa phải là làm được, vì năng lực cần rèn luyện. Những chặng nâng cao về truyền đạt theo độ tuổi, 4 phẩm chất và 4 trí tuệ còn đang chờ bạn. Trước khi đi tiếp, mình cùng gửi Châu Lộc vào Lọ Tình thương và viết đôi dòng cảm nghĩ nhé.</p>
+      </div>
+    </div>
+
+    <div class="modal-stats">
+      <div class="recap-stat"><b id="modalCL">0</b><span>💎 châu lộc</span></div>
+      <div class="recap-stat"><b id="modalMedals">0</b><span>/3 huy chương</span></div>
+      <div class="recap-stat"><b id="modalBelieved">0</b><span>từng tin</span></div>
+    </div>
+
+    <div id="leadForm" class="love-jar">
+      <div class="jar-head">
+        <svg class="jar-svg" viewBox="0 0 80 96" aria-hidden="true">
+          <rect x="24" y="4" width="32" height="10" rx="3" fill="#F96726"/>
+          <path d="M22 16h36c0 6 8 8 8 20v42c0 8-6 14-14 14H28c-8 0-14-6-14-14V36c0-12 8-14 8-20z" fill="rgba(255,255,255,.18)" stroke="#FFFEF3" stroke-width="3"/>
+          <clipPath id="jarClip"><path d="M22 16h36c0 6 8 8 8 20v42c0 8-6 14-14 14H28c-8 0-14-6-14-14V36c0-12 8-14 8-20z"/></clipPath>
+          <rect id="jarFill" x="0" y="96" width="80" height="96" fill="#F9C12D" clip-path="url(#jarClip)"/>
+          <path d="M40 46c-4-6-14-4-12 4 1 5 12 12 12 12s11-7 12-12c2-8-8-10-12-4z" fill="#F96726"/>
+        </svg>
+        <div>
+          <div class="jar-kicker">Lọ Tình thương</div>
+          <h3 class="jar-title">Gửi Châu Lộc cho trẻ em</h3>
+          <p class="jar-sub">Bạn đang có <b id="jarBalance">0</b> 💎 Châu Lộc. Chọn một quỹ và số Châu Lộc muốn gửi.</p>
+        </div>
+      </div>
+      <div class="jar-label">Gửi cho</div>
+      <div class="jar-options" id="jarCharities" role="radiogroup" aria-label="Chọn quỹ"></div>
+      <input id="jarOwnCharity" class="jar-own hidden" type="text" placeholder="Tên tổ chức nhà mình chọn">
+      <div class="jar-label">Số Châu Lộc</div>
+      <div class="jar-options amounts" id="jarAmounts" role="radiogroup" aria-label="Chọn số Châu Lộc"></div>
+      <div class="form-row">
+        <label for="jarFeeling">Cảm nghĩ của bạn sau hành trình</label>
+        <textarea id="jarFeeling" rows="4" placeholder="Điều mình nhận ra về con, về chính mình…"></textarea>
+      </div>
+      <div class="form-row">
+        <label for="leadName">Tên của bạn</label>
+        <input id="leadName" type="text" placeholder="Ví dụ: Bố Tít" autocomplete="name">
+      </div>
+      <p class="jar-msg" id="jarMsg" role="status"></p>
+      <button class="btn btn-gold btn-block" id="btnSendLead">💗 Thả vào Lọ Tình thương</button>
+      <p class="lead-note">Châu Lộc trong game là điểm chơi (như tiền Monopoly), không phải tiền hay Châu Lộc thật. Vietwise tự trích một khoản tượng trưng từ doanh số Vườn Game-học để gửi các quỹ.</p>
+    </div>
+
+    <div id="thanksBox" class="thanks-box hidden">
+      <div class="certificate">
+        <div class="cert-ribbon">💗</div>
+        <div class="cert-kicker">Lọ Tình thương · Đã nhận</div>
+        <div class="cert-name" id="certName">Bố Tít</div>
+        <div class="cert-cl"><b id="certCL">0</b><span>💎 châu lộc gửi tới <span id="certCharity">—</span></span></div>
+        <blockquote class="cert-feeling hidden" id="certFeeling"></blockquote>
+        <div class="cert-meta">
+          <div><span>Lọ đã nhận</span><b id="certCode">—</b></div>
+          <div><span>Gửi lúc</span><b id="certTime">—</b></div>
+        </div>
+        <div class="sprite-bubble cert-sprite">
+          <img class="sprite-avatar" alt="Người bạn đồng hành">
+          <div class="sprite-say">
+            <span class="sprite-name">🍄 Người bạn đồng hành</span>
+            <p>Cảm ơn bạn đã gửi yêu thương. Nhìn con, sửa mình nhé, hẹn gặp lại ở chặng nâng cao!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-close-row">
+      <button class="close-modal" id="btnCloseModal">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MEDALS MODAL ============ -->
+<div class="overlay hidden" id="medalsOverlay">
+  <div class="modal">
+    <div class="modal-badge">
+      <div style="font-size:38px;">🏅</div>
+      <div class="lvl">Bộ huy chương 3 level</div>
+    </div>
+    <p class="sub">Đi hết mỗi level là mở một huy chương riêng, đặt tên theo đúng bài học của level đó.</p>
+    <div class="medal-grid" id="medalGrid"></div>
+    <button class="close-modal" id="btnCloseMedals">Đóng</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var CHAPTERS = [
+ {
+  "roman": "1",
+  "title": "Hiểu đúng Nghề làm Bố mẹ",
+  "medal": "Người Nhận Nghề Bố Mẹ",
+  "items": [
+   {
+    "n": 1,
+    "myth": "Làm bố mẹ là bản năng, là thiên chức, hay một nghệ thuật trừu tượng khó truyền đạt.",
+    "truth": "Làm bố mẹ là tập hợp những năng lực cụ thể — một NGHỀ cao cấp và quan trọng nhất, cần học hỏi, rèn luyện trọn đời."
+   },
+   {
+    "n": 2,
+    "myth": "Bố mẹ tạo ra con cái, và con là “tài sản quý giá nhất” của bố mẹ.",
+    "truth": "Bố mẹ là “shipper”, giúp vận chuyển con đến với kiếp nhân sinh này. Con là cá thể độc lập, có hành trình và sứ mệnh riêng."
+   },
+   {
+    "n": 3,
+    "myth": "Nhiệm vụ của bố mẹ là giáo huấn con từng li từng tí.",
+    "truth": "Làm bố mẹ là làm gương và truyền đạt. Con học từ tấm gương của bố mẹ hơn là từ lời giáo huấn suông."
+   },
+   {
+    "n": 4,
+    "myth": "Làm bố mẹ là dạy con ngoan, nghe lời răm rắp, không bao giờ phản biện người lớn.",
+    "truth": "Bố mẹ thông thái dạy con suy nghĩ và phản biện trong khiêm nhường. Trẻ cần tư duy độc lập, dám đặt câu hỏi."
+   },
+   {
+    "n": 5,
+    "myth": "Làm bố mẹ là dạy con theo quy chuẩn phổ biến của xã hội.",
+    "truth": "Luật và Lý của Vũ trụ mới là quy chuẩn bền vững nhất. “Nhìn cây sửa đất. Nhìn con sửa mình.”"
+   },
+   {
+    "n": 6,
+    "myth": "Bố mẹ cần dùng bạo lực, hình phạt để con kỷ luật hơn.",
+    "truth": "Kỷ luật đến từ nỗi sợ là kỷ luật không bền. Kỷ luật thật đến từ hiểu các LÝ trong LƯƠNG TÂM, diễn đạt hợp từng độ tuổi."
+   },
+   {
+    "n": 7,
+    "myth": "Bố mẹ giỏi là giúp con thành công. Thành công của con là niềm tự hào của bố mẹ.",
+    "truth": "Thành công theo mong đợi của người khác chưa hẳn là hạnh phúc. Quan trọng là con tìm thấy hạnh phúc và giá trị cuộc đời theo cách riêng."
+   },
+   {
+    "n": 8,
+    "myth": "Con cái là trung tâm gia đình, luôn được bố mẹ ưu tiên số 1.",
+    "truth": "Một gia đình hạnh phúc là khi bố mẹ hạnh phúc với nhau. Hãy dạy con ưu tiên ông bà, và cho con thấy bố mẹ ưu tiên cho nhau."
+   },
+   {
+    "n": 9,
+    "myth": "Bố mẹ phải kiểm soát, bảo bọc con tối đa để con không mắc sai lầm.",
+    "truth": "Hành trình trưởng thành cần đi qua những sai lầm, như té ngã khi tập đi. Sai lầm nhỏ lúc nhỏ giúp con tránh sai lầm lớn khi lớn."
+   },
+   {
+    "n": 10,
+    "myth": "Tình yêu của bố mẹ là đủ để con phát triển tốt.",
+    "truth": "Yêu thương truyền đạt sai có khi hại nhiều hơn lợi. Ngoài yêu thương, bố mẹ còn cần nhiều năng lực khác để làm gương."
+   },
+   {
+    "n": 11,
+    "myth": "Làm cha mẹ là sự hy sinh vĩ đại.",
+    "truth": "Làm bố mẹ là hành trình học hỏi và trưởng thành của cả bố mẹ lẫn con cái, không phải hy sinh một chiều."
+   },
+   {
+    "n": 12,
+    "myth": "Giáo dục đứa trẻ là trách nhiệm của nhà trường, của thầy cô.",
+    "truth": "Bố mẹ và gia đình là trường học đầu tiên của con về đạo đức và nhân cách."
+   },
+   {
+    "n": 13,
+    "myth": "Bố mẹ làm sai cũng không cần xin lỗi con, kẻo mất uy.",
+    "truth": "Bố mẹ biết nhận lỗi thì con học được khiêm nhường và dũng cảm. Yêu thương và thấu hiểu bền hơn “thị uy”."
+   },
+   {
+    "n": 14,
+    "myth": "Bố mẹ không được bộc lộ cảm xúc trước con, phải tỏ ra hoàn hảo.",
+    "truth": "Bố mẹ không cần tỏ ra hoàn hảo. Khi bố mẹ thể hiện cảm xúc lành mạnh, con học được cách quản lý cảm xúc."
+   },
+   {
+    "n": 15,
+    "myth": "Bố mẹ làm bạn với con là mất uy!",
+    "truth": "Bố mẹ không chỉ là bạn mà còn là người đồng hành, hướng dẫn con. Kết nối là chìa khóa của mọi mối quan hệ."
+   },
+   {
+    "n": 16,
+    "myth": "Bố mẹ càng đầu tư nhiều tiền vào con, con càng giỏi.",
+    "truth": "Bố mẹ cần là tấm gương lớn về học tập. Thành công của con đến từ nội lực, động lực tự học và lựa chọn của chính con."
+   },
+   {
+    "n": 17,
+    "myth": "Bố mẹ dạy con theo kinh nghiệm từng trải là đủ, không cần học thêm.",
+    "truth": "Xã hội thay đổi, khoảng cách thế hệ rất lớn — bố mẹ cần học liên tục để hiểu và đồng hành cùng con thích nghi thời đại mới."
+   },
+   {
+    "n": 18,
+    "myth": "Con không học giỏi, không thành công thì bố mẹ là người thất bại.",
+    "truth": "Hành trình của con là của con, không phải để bố mẹ chứng tỏ điều gì. Bố mẹ làm tốt những gì mình cần làm."
+   },
+   {
+    "n": 19,
+    "myth": "Bố mẹ đặt kỳ vọng cao sẽ giúp con phát triển tốt hơn.",
+    "truth": "Kỳ vọng quá mức có thể tạo áp lực và khiến con mất động lực."
+   },
+   {
+    "n": 20,
+    "myth": "Cho con đủ vật chất thì con phải tự học giỏi, không cần bố mẹ quan tâm thêm.",
+    "truth": "Với con, không gì thay thế được thời gian và sự đồng hành của bố mẹ."
+   },
+   {
+    "n": 21,
+    "myth": "Trẻ con biết gì mà lắng nghe, “trứng không thể khôn hơn vịt”.",
+    "truth": "Lắng nghe con, bố mẹ sẽ thấy nhiều điều thú vị. Trẻ có góc nhìn đặc biệt, đôi khi ta cần học từ con."
+   },
+   {
+    "n": 22,
+    "myth": "Cứ để con lo học, sau này tự biết làm biết ăn.",
+    "truth": "Cho con trải nghiệm tạo giá trị hữu ích từ nhỏ, biết giá trị của lao động và của tiền từ sớm, bên cạnh học văn hóa."
+   }
+  ]
+ },
+ {
+  "roman": "2",
+  "title": "Nhìn con — Sửa mình",
+  "medal": "Người Nhìn Con Sửa Mình",
+  "items": [
+   {
+    "n": 23,
+    "myth": "Muốn tốt cho con mà con không nghe thì được áp đặt, đánh một chút cũng không sao — ngày xưa bố mẹ mình cũng thế.",
+    "truth": "Bạo lực là thừa quyền lực và thiếu năng lực (hay bất lực) của bố mẹ. Không thể nhân danh “muốn tốt cho con” để vi phạm ý chí tự do của con."
+   },
+   {
+    "n": 24,
+    "myth": "La mắng con là chuyện đương nhiên. Trẻ con làm gì có áp lực.",
+    "truth": "Con cũng có nhiều áp lực riêng, vì mọi thứ trên đời đều lạ lẫm mà con chưa biết cách diễn đạt và xử lý."
+   },
+   {
+    "n": 25,
+    "myth": "Trẻ con phải lớn thật nhanh, đừng “trẻ con” nữa.",
+    "truth": "Đôi khi bố mẹ phạt con chỉ vì con đang trẻ con. Trẻ cần được sống đúng tuổi thơ để phát triển tâm lý lành mạnh."
+   },
+   {
+    "n": 26,
+    "myth": "Phải thưởng lớn bằng vật chất (đồ chơi, điện thoại…) khi con làm tốt thì con mới có động lực.",
+    "truth": "Trẻ cần học làm tốt vì chính giá trị của việc đó, không vì phần thưởng như sự mua chuộc. Lương tâm là sự thưởng phạt công bằng tuyệt đối."
+   },
+   {
+    "n": 27,
+    "myth": "Bố mẹ tốt phải ép con học, chỉ học học học thôi.",
+    "truth": "Chơi, giải trí là cách trẻ khám phá những quặng mỏ châu ngọc bên trong và phát triển nhiều kỹ năng quan trọng."
+   },
+   {
+    "n": 28,
+    "myth": "Chỉ số IQ quyết định tương lai của con.",
+    "truth": "EQ (trí tuệ cảm xúc), SQ (trí tuệ tâm linh), khả năng thích nghi và bền chí quan trọng hơn cả."
+   },
+   {
+    "n": 29,
+    "myth": "Con hư là tại gặp phải bạn bè xấu.",
+    "truth": "Làm gương, truyền đạt và giáo dục trong gia đình mới định hình nhân cách con. Việc con chọn bạn cũng từ tính cách đó."
+   },
+   {
+    "n": 30,
+    "myth": "Đến tuổi trưởng thành, con sẽ tự biết quản lý tài chính.",
+    "truth": "Bố mẹ cần làm gương, truyền đạt và hướng dẫn con quản lý tiền từ nhỏ — năng lực này không tự nhiên mà có."
+   },
+   {
+    "n": 31,
+    "myth": "Đứa trẻ ngoan là không khóc, kể cả khi buồn. Giả vờ không buồn là cách vượt qua cảm xúc tiêu cực.",
+    "truth": "Khóc khi buồn hay thất vọng là cách giải tỏa lành mạnh. Bố mẹ chân thật với cảm xúc, con học theo và được tôn trọng cảm xúc."
+   },
+   {
+    "n": 32,
+    "myth": "Con buồn thì bố mẹ phải làm con vui ngay.",
+    "truth": "Hãy cho con được buồn, được khóc để tự chuyển hóa và xoa dịu chính mình."
+   },
+   {
+    "n": 33,
+    "myth": "Làm bố mẹ chỉ cần chu cấp cho gia đình, không cần đam mê, hoài bão, sống có ý nghĩa.",
+    "truth": "Con không chỉ cần tiền bạc mà còn cần một hình mẫu về đam mê, hoài bão và cuộc sống có ý nghĩa."
+   },
+   {
+    "n": 34,
+    "myth": "Lớn lên con sẽ tự biết cách ứng xử.",
+    "truth": "Bố mẹ cần làm gương, truyền đạt và hướng dẫn con ứng xử bằng các giá trị sống từ nhỏ."
+   },
+   {
+    "n": 35,
+    "myth": "Mọi đứa trẻ theo cùng một quy tắc; dạy tất cả các con một cách là được.",
+    "truth": "Mỗi đứa trẻ là một cá thể độc đáo, cần cách tiếp cận phù hợp riêng."
+   },
+   {
+    "n": 36,
+    "myth": "Phim ảnh, game, mạng xã hội ảnh hưởng con nhiều hơn bố mẹ.",
+    "truth": "Bố mẹ gieo giá trị sống cốt lõi qua chính cách mình sàng lọc và tiếp cận văn hóa xã hội để con noi theo."
+   },
+   {
+    "n": 37,
+    "myth": "Cái gì biết thì sẽ làm được — bố mẹ hay con cái cũng vậy.",
+    "truth": "Biết chưa phải là có năng lực. Người lớn hay trẻ em đều phải học tập và rèn luyện mới có kỹ năng."
+   },
+   {
+    "n": 38,
+    "myth": "Đủ yêu thương thì bố mẹ sẽ luôn truyền đạt đúng cách, rõ ý.",
+    "truth": "Bố mẹ cần rèn những mẫu câu sáng rõ và hiểu tâm lý theo độ tuổi để truyền đạt phù hợp."
+   },
+   {
+    "n": 39,
+    "myth": "Chỉ cần dạy con vâng lời, không cần dạy dũng cảm — vâng lời an toàn hơn.",
+    "truth": "Ngoan ngoãn là chưa đủ, trẻ cần dũng cảm để bảo vệ mình và người khác. Đạo đức là biết suy nghĩ đúng/sai độc lập."
+   },
+   {
+    "n": 40,
+    "myth": "Bố mẹ không cãi nhau trước mặt con thì con không cảm nhận được bất hòa ngấm ngầm.",
+    "truth": "Trẻ rất nhạy cảm. Khi bố mẹ bất hòa hay giận dữ, con đều bị ảnh hưởng."
+   },
+   {
+    "n": 41,
+    "myth": "Tương lai nghề nghiệp của con hoàn toàn bấp bênh, bố mẹ không làm được gì.",
+    "truth": "Bố mẹ có thể chuẩn bị cho con 4 phẩm chất (hiếu kỳ, thích nghi, bền chí, hạnh phúc) và 4 trí tuệ (thể chất, logic, cảm xúc, tâm linh)."
+   },
+   {
+    "n": 42,
+    "myth": "Lớn lên con sẽ tự tin và biết làm việc nhóm.",
+    "truth": "Bố mẹ tạo bối cảnh làm việc nhóm ngay trong việc nhà, trong cộng đồng từ nhỏ để con được rèn sớm."
+   },
+   {
+    "n": 43,
+    "myth": "Khen con càng nhiều, con càng tự tin.",
+    "truth": "Ghi nhận cụ thể, đúng mức, đúng lúc. Khen sai cách khiến con phụ thuộc lời khen thay vì cảm nhận giá trị nội tại."
+   },
+   {
+    "n": 44,
+    "myth": "Phạt càng nặng con càng nhớ. Nói dối đáng bị phạt rất nặng.",
+    "truth": "Phạt nặng thay vì giải thích lý lẽ khiến con sợ hãi, lâu dài càng giấu diếm, chối dối."
+   },
+   {
+    "n": 45,
+    "myth": "Con trai phải mạnh mẽ, không được khóc.",
+    "truth": "Con trai cũng có cảm xúc và cần học quản lý cảm xúc lành mạnh. Khóc là cơ chế tự an ủi lành mạnh."
+   }
+  ]
+ },
+ {
+  "roman": "3",
+  "title": "Bố mẹ thời 5.0",
+  "medal": "Bố Mẹ 5.0 Tỉnh Thức",
+  "items": [
+   {
+    "n": 46,
+    "myth": "Bố mẹ nên lảng tránh những câu hỏi “nhạy cảm” của con.",
+    "truth": "Hãy tận dụng để kết nối sâu với con. Không được giải đáp đúng, con sẽ tìm câu trả lời từ nguồn không đáng tin."
+   },
+   {
+    "n": 47,
+    "myth": "Lớn lên con sẽ tự biết quản lý thời gian.",
+    "truth": "Bố mẹ làm gương về dùng thời gian như tài nguyên quý. Kỷ luật thời gian cần rèn từ nhỏ."
+   },
+   {
+    "n": 48,
+    "myth": "Hạnh phúc là hoàn toàn buông bỏ bản thân để hòa vào Vũ trụ.",
+    "truth": "Hạnh phúc là nhận ra mình là một phần không thể thiếu của Vũ trụ, sống với trách nhiệm yêu thương chính mình và mọi sinh linh."
+   },
+   {
+    "n": 49,
+    "myth": "Trẻ càng bận càng ít hư — phải cho con học lịch dày khít.",
+    "truth": "Con cần thời gian khám phá văn hóa nghệ thuật, thiên nhiên, được tự suy nghĩ, nghỉ ngơi và phát triển độc đáo riêng."
+   },
+   {
+    "n": 50,
+    "myth": "Mắng con trước mặt người khác cho con nhớ lâu, chứng tỏ không nuông chiều.",
+    "truth": "Đó là thiếu tôn trọng — trẻ cũng cần được tôn trọng. Bị mắng trước người khác làm con xấu hổ, mất tự tin lâu dài."
+   },
+   {
+    "n": 51,
+    "myth": "Không phạt mà dùng phần thưởng để “mua chuộc” là cách đúng đắn.",
+    "truth": "“Học xong mới được chơi” là đánh tráo giá trị: nâng giá trị việc chơi, hạ giá trị việc học."
+   },
+   {
+    "n": 52,
+    "myth": "“Ăn giỏi đi bố mẹ thương” là lời tích cực, nên dùng thường xuyên.",
+    "truth": "Đó là lấy tình thương để trao đổi, vô tình biến yêu thương vô điều kiện thành có điều kiện. Con ăn giỏi vì biết ơn cơ thể và giá trị sức khỏe."
+   },
+   {
+    "n": 53,
+    "myth": "Trưng bày giấy khen, huy chương của con là cách thể hiện sự trân trọng thành tích.",
+    "truth": "Hãy giúp con hiểu đó chỉ là biểu hiện tượng trưng của quá trình nỗ lực, khiêm nhường, bền chí để có năng lực bền trong."
+   },
+   {
+    "n": 54,
+    "myth": "Đặt điểm số làm mục tiêu học tập giúp con ngày càng giỏi.",
+    "truth": "Sự học thật là tự học — không có điểm số. Người đặt mục tiêu là điểm số sẽ mất động lực HIẾU KỲ để tự học lâu dài."
+   },
+   {
+    "n": 55,
+    "myth": "Trí tuệ tâm linh là điều trẻ con không thể hiểu, vì quá trừu tượng.",
+    "truth": "Hãy nhắc con biết ơn Nguồn gốc sáng tạo, nơi sinh mạng này được tạo nên. Đứa trẻ biết ơn là đứa trẻ hạnh phúc và may mắn."
+   },
+   {
+    "n": 56,
+    "myth": "Công dân toàn cầu là học tiếng Anh đủ để du học và cạnh tranh với thế giới.",
+    "truth": "Ngoại ngữ chỉ là phương tiện tư duy. Công dân toàn cầu cần tinh thần tương trợ thay vì cạnh tranh — “Trái đất là một quốc gia”."
+   },
+   {
+    "n": 57,
+    "myth": "Công nghệ và mạng xã hội hủy hoại con người — phải cấm trẻ tiếp cận.",
+    "truth": "Bố mẹ làm gương dùng công nghệ hữu ích, dùng mạng xã hội để phụng sự và trao đổi giá trị. Con sẽ biến chúng thành phương tiện phát triển."
+   },
+   {
+    "n": 58,
+    "myth": "Đến trường mới là đi học; không đến trường nữa thì việc học chấm dứt.",
+    "truth": "Giá trị và năng lực thật đều học qua tự học — việc thực học thú vị hầu hết diễn ra bên ngoài nhà trường."
+   },
+   {
+    "n": 59,
+    "myth": "Nên dạy con TỰ LỰC CÁNH SINH để không phụ thuộc vào ai.",
+    "truth": "Mọi thứ trong Vũ trụ đều KẾT RÀNG, không gì tách rời mà phát triển tốt được. Người biết tương hỗ vừa thành công vừa hạnh phúc."
+   },
+   {
+    "n": 60,
+    "myth": "Tự chê bai mình là KHIÊM NHƯỜNG, để người khác khỏi phải chê mình.",
+    "truth": "Cuộc trò chuyện “nặng ký” nhất đời là với chính mình. Bố mẹ làm gương đối thoại chân thành và tử tế với bản thân."
+   },
+   {
+    "n": 61,
+    "myth": "Muốn dạy con tốt, bố và mẹ phải luôn cùng quan điểm.",
+    "truth": "Bố và mẹ luôn khác biệt. Họ cần năng lực hội ý để THỤ HƯỞNG sự khác biệt, cho một gia đình thoải mái, hạnh phúc, có ý nghĩa."
+   },
+   {
+    "n": 62,
+    "myth": "Con không nghe lời thì bố mẹ dùng “vũ khí” bỏ mặc, không nói chuyện với con.",
+    "truth": "Ngừng giao tiếp cũng là một hình thức bạo lực. Nó không giải quyết vấn đề mà chỉ làm xa cách tình cảm gia đình."
+   },
+   {
+    "n": 63,
+    "myth": "Trẻ con không được từ chối yêu cầu của bố mẹ hay người lớn.",
+    "truth": "Hãy cho con được nói “không”. Biết nói “không” giúp con tránh bị lạm dụng và biết bảo vệ quyền lợi của mình."
+   },
+   {
+    "n": 64,
+    "myth": "Thời đa giới tính, phải canh chừng con thật kỹ để con không “lệch lạc”.",
+    "truth": "Bố mẹ tìm hiểu về bản dạng giới, cởi mở để chủ đề này được trao đổi và đón nhận trong gia đình một cách thẳng thắn."
+   },
+   {
+    "n": 65,
+    "myth": "Con có hiếu là phải biết hy sinh vì gia đình.",
+    "truth": "Tình cảm gia đình không nên dựa trên hy sinh mà trên sự tự nguyện hỗ trợ lẫn nhau."
+   },
+   {
+    "n": 66,
+    "myth": "Mình ít có quyền lựa chọn, nên cũng giới hạn lựa chọn của con cho dễ định hướng.",
+    "truth": "Hãy trân trọng Ý CHÍ TỰ DO của mình và của con. Quyền lựa chọn là món quà quý, nhất là khi đi kèm LƯƠNG TÂM."
+   },
+   {
+    "n": 67,
+    "myth": "Con chỉ có giá trị khi đạt thành tựu lớn lao.",
+    "truth": "Giá trị của con không nằm ở thành tích, mà ở phẩm chất và châu ngọc bên trong con được hữu ích như thế nào."
+   },
+   {
+    "n": 68,
+    "myth": "Dạy con biết ơn là bắt con phải trả ơn.",
+    "truth": "Bố mẹ là tấm gương tri ân báo hiếu trong tự nguyện và hạnh phúc. Biết ơn là trân trọng cuộc sống, không phải gánh nợ."
+   }
+  ]
+ }
+];
+
+  var TOTAL = CHAPTERS.reduce(function(s,c){return s+c.items.length;},0);
+  var CL_PER_CARD = 1;
+  var CL_PER_CHAPTER = 0;
+
+  var SPRITE_SRC = "../../tep/dbd7a4c8c1092e7c.png";
+
+  var SPRITE_LINES = [
+ "Bố mẹ chỉ là “shipper” đưa con đến kiếp nhân sinh này thôi, con có hành trình riêng của con. Level này mình cùng hiểu lại cái nghề mình đang làm nhé.",
+ "“Sửa mình” không phải là tìm lỗi để sửa, cũng không phải hạ thấp hay đòi mình hoàn hảo, mà là nhìn con để nhận ra cơ hội sáng tạo lại chính mình. Level này có đòn roi, la mắng, “ăn giỏi đi bố mẹ thương”… mình đi chậm thôi.",
+ "Điện thoại, mạng xã hội, điểm số, du học… Level cuối là chuyện làm bố mẹ trong thời đại số. Sắp về đích rồi!"
+];
+
+  var STORAGE_KEY = "nlbm50_progress_v1";
+  var progress = {};
+  try{
+    var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    if(saved && typeof saved === "object") progress = saved;
+  }catch(e){}
+
+  function saveProgress(){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); }catch(e){}
+  }
+
+  function chapterStats(ch){
+    var done=0, believed=0;
+    ch.items.forEach(function(it){
+      var v = progress[it.n];
+      if(v !== undefined){ done++; if(v===true) believed++; }
+    });
+    return {done:done, believed:believed, total:ch.items.length};
+  }
+  function globalStats(){
+    var done=0, believed=0;
+    CHAPTERS.forEach(function(ch){
+      var s = chapterStats(ch); done+=s.done; believed+=s.believed;
+    });
+    return {done:done, believed:believed, total:TOTAL};
+  }
+
+  function isComplete(ch){ var s = chapterStats(ch); return s.done === s.total; }
+  function completedChapters(){
+    return CHAPTERS.filter(function(ch){
+      var s = chapterStats(ch);
+      return s.done === s.total;
+    });
+  }
+  function clStats(){
+    var g = globalStats();
+    return g.done*CL_PER_CARD + completedChapters().length*CL_PER_CHAPTER;
+  }
+  var DONATE_KEY = "nlbm50_love_jar_v1";
+  function loadDonations(){ try{ return JSON.parse(localStorage.getItem(DONATE_KEY) || "[]"); }catch(e){ return []; } }
+  function donatedTotal(){ return loadDonations().reduce(function(t,d){ return t + (d.cl||0); }, 0); }
+  function clBalance(){ return Math.max(0, clStats() - donatedTotal()); }
+  function medalCount(){
+    return completedChapters().length;
+  }
+
+  function levelFor(done, believed){
+    if(done===0) return {name:"Bố Mẹ Tân Binh", note:"Chưa lật thẻ nào, cứ chơi thử Level 1 xem sao!"};
+    var ratio = believed/Math.max(done,1);
+    if(done < 15) return {name:"Bố Mẹ Đang Dò Đường", note:"Mới bắt đầu hành trình, còn nhiều điều thú vị phía trước."};
+    if(ratio >= 0.45) return {name:"Bố Mẹ Vừa Tỉnh Ngộ", note:"Bạn từng tin khá nhiều điều “ngày xưa ai cũng thế”, giờ thì đã rõ hơn rồi!"};
+    if(done >= TOTAL) return {name:"Bố Mẹ 5.0 Giác Ngộ", note:"Bạn đã đi hết cả 68 ngộ nhận, một hành trình đáng tự hào!"};
+    return {name:"Bố Mẹ Tỉnh Thức", note:"Bạn đã khá vững, tiếp tục khám phá để chắc chắn hơn nữa."};
+  }
+
+  // ---------- chân dung sau mỗi level: 3 kiểu theo tỉ lệ "từng tin" trong level ----------
+  var PORTRAITS = [
+    [ // Level 1 · Hiểu đúng Nghề làm Bố mẹ
+      {emoji:"🌱", name:"Người Mới Vào Nghề",
+       desc:"Bạn lớn lên cùng nhiều niềm tin “ngày xưa ai cũng thế”: con là tài sản của mình, bố mẹ phải kiểm soát, hy sinh là đủ. Không sao cả, ai cũng bắt đầu từ đó. Điều đáng quý là hôm nay bạn đã dừng lại để nhìn.",
+       tip:"mỗi tối hỏi con một câu, rồi nghe con nói hết mà chưa vội góp ý."},
+      {emoji:"🌿", name:"Người Đang Học Nghề",
+       desc:"Bạn đã thấy làm bố mẹ là một nghề cần học, không chỉ là bản năng. Vài niềm tin cũ vẫn còn bám rễ, nhất là ở chỗ kỳ vọng và kiểm soát. Bạn đang đi đúng đường.",
+       tip:"chọn một thẻ bạn từng tin và làm ngược lại trong 7 ngày, xem con thay đổi thế nào."},
+      {emoji:"🌳", name:"Người Nhận Nghề Vững Vàng",
+       desc:"Bạn hiểu con không phải tài sản, bố mẹ không cần hoàn hảo, và nghề này cần học suốt đời. Nền móng của bạn đã vững, đủ để cả nhà dựa vào.",
+       tip:"kể cho người bạn đời nghe một thẻ bạn tâm đắc nhất, để cả nhà cùng nhìn một hướng."}
+    ],
+    [ // Level 2 · Nhìn con — Sửa mình
+      {emoji:"🛡️", name:"Người Đang Tháo Áo Giáp",
+       desc:"Bạn từng tin vào la mắng, phạt nặng và việc con phải nén cảm xúc. Thường đó chính là cách mình đã được nuôi lớn. Nhìn ra được điều này là bước sửa mình đầu tiên, và khó nhất.",
+       tip:"lần tới con khóc, hãy ngồi xuống ngang tầm mắt con và gọi tên cảm xúc của con."},
+      {emoji:"👀", name:"Người Đang Tập Nhìn Con",
+       desc:"Bạn đã bớt áp đặt, nhưng đôi lúc vẫn muốn con vui ngay, nghe lời ngay. Bạn đang học cách nhìn con là một con người riêng, với nhịp lớn riêng.",
+       tip:"thay một lời khen chung chung bằng một lời khen cụ thể về nỗ lực của con."},
+      {emoji:"🪞", name:"Người Nhìn Con Thấu Đáo",
+       desc:"Bạn hiểu cảm xúc của con cần được đón nhận, kỷ luật không cần đòn roi, và mỗi đứa trẻ một khác. Bạn biết soi mình trước khi sửa con.",
+       tip:"kể cho con nghe một lần bố mẹ làm sai và đã sửa thế nào."}
+    ],
+    [ // Level 3 · Bố mẹ thời 5.0
+      {emoji:"🚪", name:"Người Đang Bước Sang Thời Mới",
+       desc:"Thế giới của con khác hẳn thế giới bạn lớn lên: công nghệ, giới tính, nghề nghiệp, việc học suốt đời. Bạn còn giữ nhiều nỗi lo cũ, và nỗi lo ấy đến từ thương con.",
+       tip:"cùng con khám phá một ứng dụng hay trò chơi con thích, thay vì cấm ngay."},
+      {emoji:"🧭", name:"Người Bạn Đồng Hành Thời Số",
+       desc:"Bạn đã mở lòng với nhiều điều mới, chỉ còn vài chỗ muốn giữ con trong khuôn an toàn. Bạn đang học cách trao cho con quyền lựa chọn.",
+       tip:"để con tự quyết một việc nhỏ trong tuần, và tôn trọng kết quả con chọn."},
+      {emoji:"✨", name:"Bố Mẹ 5.0 Tỉnh Thức",
+       desc:"Bạn tin con có giá trị không vì thành tích, biết ơn không phải là trả ơn, và việc học không dừng ở cổng trường. Bạn sẵn sàng đồng hành cùng con trong một thế giới đổi thay.",
+       tip:"tối nay cả nhà cùng kể ba điều mình biết ơn trong ngày."}
+    ]
+  ];
+  function portraitFor(idx){
+    var s = chapterStats(CHAPTERS[idx]);
+    var ratio = s.believed / Math.max(s.done, 1);
+    var tier = ratio >= 0.5 ? 0 : (ratio >= 0.2 ? 1 : 2);
+    return PORTRAITS[idx] && PORTRAITS[idx][tier];
+  }
+  function renderPortraitList(){
+    var host = document.getElementById("modalPortraits");
+    if(!host) return;
+    host.innerHTML = "";
+    CHAPTERS.forEach(function(ch, idx){
+      var done = isComplete(ch), p = done ? portraitFor(idx) : null;
+      var row = document.createElement("div");
+      row.className = "p-row" + (done ? "" : " locked");
+      row.innerHTML = '<div class="p-emoji">'+(p ? p.emoji : "🔒")+'</div><div>'+
+        '<div class="p-lv">Level '+ch.roman+' · '+ch.title+'</div>'+
+        '<div class="p-name">'+(p ? p.name : "Chưa hiện")+'</div>'+
+        '<div class="p-desc">'+(p ? p.desc : "Lật hết thẻ level này để hiện nét chân dung.")+'</div></div>';
+      host.appendChild(row);
+    });
+  }
+
+  // ---------- state ----------
+  var state = {
+    screen: "home",
+    chapterIdx: 0,
+    cardIdx: 0,
+    revealed: false,
+    lastChoice: null
+  };
+
+  var els = {};
+  ["screen-home","screen-map","screen-play","screen-recap"].forEach(function(id){
+    els[id] = document.getElementById(id);
+  });
+
+  function showScreen(name){
+    state.screen = name;
+    ["screen-home","screen-map","screen-play","screen-recap"].forEach(function(id){
+      els[id].classList.toggle("active", id === "screen-"+name);
+    });
+    window.scrollTo({top:0, behavior:"instant" in window ? "instant" : "auto"});
+  }
+
+  function renderGlobalProgress(){
+    var g = globalStats();
+    document.getElementById("mapProgressLabel").textContent = g.done+"/"+g.total+" đã khám phá";
+    document.getElementById("clValue").textContent = clBalance();
+    document.getElementById("medalValue").textContent = medalCount();
+    try{ if(typeof SCORM !== "undefined") var _lv = window.NLBM_LEVEL ? chapterStats(CHAPTERS[window.NLBM_LEVEL-1]) : null; SCORM.reportProgress(_lv ? _lv.done : clStats(), _lv ? _lv.total : TOTAL, _lv ? _lv.done >= _lv.total : g.done >= g.total); }catch(e){}
+  }
+
+  function floatCL(amount){
+    var host = document.getElementById("clFloatHost");
+    if(!host) return;
+    var span = document.createElement("span");
+    span.className = "cl-float";
+    span.textContent = "+"+amount;
+    host.appendChild(span);
+    setTimeout(function(){ span.remove(); }, 1200);
+  }
+
+  function renderMap(){
+    var list = document.getElementById("chapterList");
+    list.innerHTML = "";
+    CHAPTERS.forEach(function(ch, idx){
+      var s = chapterStats(ch);
+      var card = document.createElement("div");
+      var locked = window.NLBM_LEVEL ? idx !== window.NLBM_LEVEL-1 : (idx > 0 && !isComplete(CHAPTERS[idx-1]));
+      card.className = "chapter-card" + (s.done===s.total ? " done":"") + (locked ? " locked":"");
+      var range = ch.items[0].n === ch.items[ch.items.length-1].n
+        ? ("#"+ch.items[0].n)
+        : ("#"+ch.items[0].n+"–"+ch.items[ch.items.length-1].n);
+      card.innerHTML =
+        '<div class="roman lv">Level<b>'+ch.roman+'</b></div>'+
+        '<div class="chapter-body">'+
+          '<h3>'+ch.title+'</h3>'+
+          '<div class="chapter-meta">'+(locked ? (window.NLBM_LEVEL ? 'Mở ở bài Level '+ch.roman+' trong khóa học' : 'Xong Level '+CHAPTERS[idx-1].roman+' để mở') : range+' · '+s.done+'/'+s.total+' thẻ')+'</div>'+
+          '<div class="bar"><i style="width:'+Math.round(s.done/s.total*100)+'%"></i></div>'+
+          (s.done===s.total ? '<div class="medal-name">🏅 '+ch.medal+'</div>' : '')+
+        '</div>'+
+        '<button class="chapter-go" aria-label="Chơi Level '+ch.roman+'">'+(locked ? "🔒" : (s.done===s.total ? "✓" : "▶"))+'</button>';
+      card.addEventListener("click", function(){ if(!locked) openChapter(idx); });
+      list.appendChild(card);
+    });
+    renderGlobalProgress();
+  }
+
+  function renderMedalsGrid(){
+    var grid = document.getElementById("medalGrid");
+    grid.innerHTML = "";
+    CHAPTERS.forEach(function(ch){
+      var s = chapterStats(ch);
+      var unlocked = s.done === s.total;
+      var slot = document.createElement("div");
+      slot.className = "medal-slot" + (unlocked ? "" : " locked");
+      slot.innerHTML =
+        '<div class="m-icon">'+(unlocked ? "🏅" : "🔒")+'</div>'+
+        '<div class="m-roman">Level '+ch.roman+'</div>'+
+        '<div class="m-name">'+(unlocked ? ch.medal : "Chưa mở")+'</div>';
+      grid.appendChild(slot);
+    });
+  }
+
+  function openChapter(idx){
+    state.chapterIdx = idx;
+    var ch = CHAPTERS[idx];
+    state.chapterWasComplete = chapterStats(ch).done === ch.items.length;
+    var firstUnanswered = 0;
+    for(var i=0;i<ch.items.length;i++){
+      if(progress[ch.items[i].n] === undefined){ firstUnanswered = i; break; }
+      firstUnanswered = 0;
+    }
+    var allDone = ch.items.every(function(it){ return progress[it.n] !== undefined; });
+    state.cardIdx = allDone ? 0 : firstUnanswered;
+    showScreen("play");
+    renderPlay();
+  }
+
+  function renderPlay(){
+    var ch = CHAPTERS[state.chapterIdx];
+    var item = ch.items[state.cardIdx];
+    document.getElementById("playChapterTitle").textContent = "Level "+ch.roman+" · "+ch.title;
+    document.getElementById("playSpriteLine").textContent = SPRITE_LINES[state.chapterIdx] || "";
+
+    var dotsWrap = document.getElementById("playDots");
+    dotsWrap.innerHTML = "";
+    ch.items.forEach(function(it, i){
+      var d = document.createElement("div");
+      d.className = "dot" + (i===state.cardIdx ? " current" : (progress[it.n]!==undefined ? " done":""));
+      dotsWrap.appendChild(d);
+    });
+
+    state.revealed = false;
+    document.getElementById("theCard").classList.remove("revealed");
+    document.getElementById("theCard").style.transform = "";
+    document.getElementById("theCard").style.opacity = "1";
+    document.getElementById("flagLeft").style.opacity = "0";
+    document.getElementById("flagRight").style.opacity = "0";
+    document.getElementById("cardTag").textContent = "Ngộ nhận";
+    document.getElementById("cardTag").className = "card-tag tag-myth";
+    document.getElementById("cardNum").textContent = "#"+item.n+" / "+TOTAL;
+    var textEl = document.getElementById("cardText");
+    textEl.textContent = item.myth;
+    textEl.className = "card-text";
+    document.getElementById("frontControls").classList.remove("hidden");
+    document.getElementById("backControls").classList.add("hidden");
+  }
+
+  function chooseAnswer(believed){
+    if(state.revealed) return;
+    var ch = CHAPTERS[state.chapterIdx];
+    var item = ch.items[state.cardIdx];
+    var isNew = progress[item.n] === undefined;
+    progress[item.n] = believed;
+    saveProgress();
+    if(isNew){ floatCL(CL_PER_CARD); sfx("cl"); } else { sfx("tap"); }
+    state.revealed = true;
+    state.lastChoice = believed;
+    document.getElementById("theCard").classList.add("revealed");
+
+    document.getElementById("cardTag").textContent = "Giác ngộ";
+    document.getElementById("cardTag").className = "card-tag tag-truth";
+    var textEl = document.getElementById("cardText");
+    textEl.textContent = item.truth;
+    textEl.className = "card-text truth-text";
+    document.getElementById("frontControls").classList.add("hidden");
+    document.getElementById("backControls").classList.remove("hidden");
+    document.getElementById("choiceEcho").innerHTML = believed
+      ? "Bạn: <b>từng tin điều này 😳</b>"
+      : "Bạn: <b>chưa từng tin đâu 💪</b>";
+
+    renderGlobalProgress();
+  }
+
+  function nextCard(){
+    var ch = CHAPTERS[state.chapterIdx];
+    if(state.cardIdx < ch.items.length - 1){
+      state.cardIdx++;
+      renderPlay();
+    } else {
+      showRecap();
+    }
+  }
+
+  function showRecap(){
+    var ch = CHAPTERS[state.chapterIdx];
+    var s = chapterStats(ch);
+    document.getElementById("recapTitle").textContent = "Xong Level "+ch.roman+"!";
+    document.getElementById("recapDesc").textContent = "“"+ch.title+"”: bạn vừa lật hết "+s.total+" thẻ trong level này.";
+    document.getElementById("recapBelieved").textContent = s.believed;
+    document.getElementById("recapClear").textContent = (s.total - s.believed);
+    var pt = portraitFor(state.chapterIdx);
+    if(pt){
+      document.getElementById("portraitEmoji").textContent = pt.emoji;
+      document.getElementById("portraitKicker").textContent = "Chân dung của bạn · Level "+ch.roman;
+      document.getElementById("portraitName").textContent = pt.name;
+      document.getElementById("portraitDesc").textContent = pt.desc;
+      document.getElementById("portraitTip").textContent = pt.tip;
+    }
+
+    var justUnlocked = !state.chapterWasComplete;
+    document.getElementById("medalReveal").classList.toggle("hidden", !justUnlocked);
+    if(justUnlocked){
+      document.getElementById("medalRevealName").textContent = ch.medal;
+      document.getElementById("clEarnedThisChapter").textContent = s.total*CL_PER_CARD + CL_PER_CHAPTER;
+      sfx("medal");
+    }
+
+    var isLast = state.chapterIdx === CHAPTERS.length - 1;
+    document.getElementById("btnNextChapter").textContent = isLast ? "Xem kết quả tổng →" : (window.NLBM_LEVEL ? "Xong bài này ✓ Về bản đồ" : "Level tiếp theo →");
+    if(window.NLBM_LEVEL && !isLast) document.getElementById("recapDesc").textContent += " Mở bài Level "+CHAPTERS[state.chapterIdx+1].roman+" trong khóa học để chơi tiếp nhé.";
+    showScreen("recap");
+    renderGlobalProgress();
+  }
+
+  // ---------- drag / swipe ----------
+  (function initDrag(){
+    var card = document.getElementById("theCard");
+    var startX=0, startY=0, dx=0, dragging=false;
+
+    function onDown(x,y){
+      if(state.revealed) return;
+      dragging = true; startX=x; startY=y; dx=0;
+      card.style.transition = "none";
+    }
+    function onMove(x,y){
+      if(!dragging) return;
+      dx = x - startX;
+      var dy = y - startY;
+      if(Math.abs(dy) > Math.abs(dx)*1.4) return;
+      var rot = dx/18;
+      card.style.transform = "translateX("+dx+"px) rotate("+rot+"deg)";
+      var leftFlag = document.getElementById("flagLeft");
+      var rightFlag = document.getElementById("flagRight");
+      var t = Math.min(Math.abs(dx)/80, 1);
+      if(dx < 0){ leftFlag.style.opacity = t; rightFlag.style.opacity = 0; }
+      else { rightFlag.style.opacity = t; leftFlag.style.opacity = 0; }
+    }
+    function onUp(){
+      if(!dragging) return;
+      dragging = false;
+      card.style.transition = "transform .25s ease, opacity .25s ease";
+      if(Math.abs(dx) > 90){
+        var goLeft = dx < 0;
+        card.style.transform = "translateX("+(goLeft?-500:500)+"px) rotate("+(goLeft?-20:20)+"deg)";
+        card.style.opacity = "0";
+        setTimeout(function(){ chooseAnswer(goLeft); }, 180);
+      } else {
+        card.style.transform = "";
+        document.getElementById("flagLeft").style.opacity = "0";
+        document.getElementById("flagRight").style.opacity = "0";
+      }
+      dx = 0;
+    }
+
+    card.addEventListener("mousedown", function(e){ onDown(e.clientX, e.clientY); });
+    window.addEventListener("mousemove", function(e){ onMove(e.clientX, e.clientY); });
+    window.addEventListener("mouseup", onUp);
+
+    card.addEventListener("touchstart", function(e){
+      var t = e.touches[0]; onDown(t.clientX, t.clientY);
+    }, {passive:true});
+    card.addEventListener("touchmove", function(e){
+      var t = e.touches[0]; onMove(t.clientX, t.clientY);
+    }, {passive:true});
+    card.addEventListener("touchend", onUp);
+  })();
+
+  // ---------- results modal ----------
+  function openResults(){
+    var g = globalStats();
+    var lvl = levelFor(g.done, g.believed);
+    document.getElementById("modalLevel").textContent = lvl.name;
+    document.getElementById("modalHeadline").innerHTML = "Bạn đã chạm "+g.done+" giác ngộ!<br>Bạn từng ngộ nhận "+g.believed+" điều!";
+    document.getElementById("modalSub").textContent = lvl.note;
+    document.getElementById("modalBelieved").textContent = g.believed;
+    document.getElementById("modalCL").textContent = clBalance();
+    renderJar();
+    renderPortraitList();
+    document.getElementById("modalMedals").textContent = medalCount();
+    document.getElementById("leadForm").classList.remove("hidden");
+    document.getElementById("thanksBox").classList.add("hidden");
+    document.getElementById("resultsOverlay").classList.remove("hidden");
+  }
+  function closeResults(){
+    document.getElementById("resultsOverlay").classList.add("hidden");
+  }
+
+  function certCode(){
+    try{
+      var existing = localStorage.getItem("nlbm50_cert_code");
+      if(existing) return existing;
+      var code = "CL-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,5).toUpperCase();
+      localStorage.setItem("nlbm50_cert_code", code);
+      return code;
+    }catch(e){
+      return "CL-"+Date.now().toString(36).toUpperCase();
+    }
+  }
+
+  var PLAYER_NAME_KEY = "nlbm50_player_name";
+  var state_playerName = "";
+  try{ state_playerName = localStorage.getItem(PLAYER_NAME_KEY) || ""; }catch(e){}
+
+  // ---------- wiring ----------
+  document.getElementById("homePlayerName").value = state_playerName;
+  document.getElementById("btnStart").addEventListener("click", function(){
+    state_playerName = document.getElementById("homePlayerName").value.trim();
+    try{ localStorage.setItem(PLAYER_NAME_KEY, state_playerName); }catch(e){}
+    var leadNameEl = document.getElementById("leadName");
+    if(leadNameEl && !leadNameEl.value) leadNameEl.value = state_playerName;
+    showScreen("map"); renderMap();
+  });
+  document.getElementById("btnBackToMap").addEventListener("click", function(){
+    showScreen("map"); renderMap();
+  });
+  document.getElementById("btnRecapToMap").addEventListener("click", function(){
+    showScreen("map"); renderMap();
+  });
+  document.getElementById("btnSeeResults").addEventListener("click", openResults);
+  document.getElementById("btnCloseModal").addEventListener("click", closeResults);
+  document.getElementById("resultsOverlay").addEventListener("click", function(e){
+    if(e.target === this) closeResults();
+  });
+
+  document.getElementById("btnOpenMedals").addEventListener("click", function(){
+    renderMedalsGrid();
+    document.getElementById("medalsOverlay").classList.remove("hidden");
+  });
+  document.getElementById("btnCloseMedals").addEventListener("click", function(){
+    document.getElementById("medalsOverlay").classList.add("hidden");
+  });
+  document.getElementById("medalsOverlay").addEventListener("click", function(e){
+    if(e.target === this) this.classList.add("hidden");
+  });
+
+  document.getElementById("btnBelieved").addEventListener("click", function(){ chooseAnswer(true); });
+  document.getElementById("btnNotBelieved").addEventListener("click", function(){ chooseAnswer(false); });
+  document.getElementById("btnContinue").addEventListener("click", nextCard);
+
+  document.getElementById("btnNextChapter").addEventListener("click", function(){
+    var isLast = state.chapterIdx === CHAPTERS.length - 1;
+    if(isLast){ showScreen("map"); renderMap(); openResults(); }
+    else if(window.NLBM_LEVEL){ showScreen("map"); renderMap(); }
+    else { openChapter(state.chapterIdx + 1); }
+  });
+
+  // ---------- Lọ Tình thương: gửi Châu Lộc (tiền chơi) cho một quỹ + cảm nghĩ ----------
+  var CHARITIES = [
+    {k:"ttt", icon:"💛", name:"Quỹ Thương trẻ thơ Việt Nam"},
+    {k:"robi", icon:"🌍", name:"Fundación ROBI (Robi Smiles)"},
+    {k:"own", icon:"🏡", name:"Tổ chức nhà mình chọn"}
+  ];
+  var jarPick = {charity:null, amount:0};
+  function jarButton(label, on, onClick){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "jar-opt"+(on?" on":"");
+    b.setAttribute("role","radio"); b.setAttribute("aria-checked", on?"true":"false");
+    b.textContent = label; b.addEventListener("click", onClick);
+    return b;
+  }
+  function renderJar(){
+    var bal = clBalance();
+    document.getElementById("jarBalance").textContent = bal;
+    var fill = document.getElementById("jarFill");
+    var given = donatedTotal(), earned = Math.max(1, clStats());
+    if(fill) fill.setAttribute("y", String(96 - Math.round(80*Math.min(1, given/earned))));
+    var cWrap = document.getElementById("jarCharities"); cWrap.innerHTML = "";
+    CHARITIES.forEach(function(c){
+      cWrap.appendChild(jarButton(c.icon+" "+c.name, jarPick.charity===c.k, function(){
+        jarPick.charity = c.k; sfx("tap");
+        document.getElementById("jarOwnCharity").classList.toggle("hidden", c.k!=="own");
+        renderJar();
+      }));
+    });
+    var aWrap = document.getElementById("jarAmounts"); aWrap.innerHTML = "";
+    [10, 30, bal].forEach(function(n, idx){
+      if(idx<2 && n>bal) return;
+      if(idx===2 && (n<=0 || n===10 || n===30) && aWrap.children.length) return;
+      var label = idx===2 ? "Tất cả ("+n+")" : String(n);
+      aWrap.appendChild(jarButton(label+" 💎", jarPick.amount===n && n>0, function(){ jarPick.amount = n; sfx("tap"); renderJar(); }));
+    });
+    var btn = document.getElementById("btnSendLead");
+    btn.disabled = bal <= 0;
+    document.getElementById("jarMsg").textContent = "";
+    if(bal <= 0) document.getElementById("jarMsg").textContent = given>0 ? "Bạn đã gửi hết Châu Lộc vào Lọ. Cảm ơn bạn!" : "Lật thêm thẻ để có Châu Lộc gửi vào Lọ nhé.";
+  }
+  document.getElementById("btnSendLead").addEventListener("click", function(){
+    var msg = document.getElementById("jarMsg");
+    var feeling = document.getElementById("jarFeeling").value.trim();
+    var name = document.getElementById("leadName").value.trim() || state_playerName || "Một người bố mẹ";
+    if(!jarPick.charity){ msg.textContent = "Bạn chọn một quỹ để gửi nhé."; return; }
+    var charityName = CHARITIES.filter(function(c){ return c.k===jarPick.charity; })[0].name;
+    if(jarPick.charity === "own"){
+      var own = document.getElementById("jarOwnCharity").value.trim();
+      if(!own){ msg.textContent = "Bạn ghi tên tổ chức nhà mình chọn nhé."; document.getElementById("jarOwnCharity").focus(); return; }
+      charityName = own;
+    }
+    var amount = Math.min(jarPick.amount, clBalance());
+    if(amount <= 0){ msg.textContent = "Bạn chọn số Châu Lộc muốn gửi nhé."; return; }
+    if(!feeling){ msg.textContent = "Bạn viết đôi dòng cảm nghĩ trước khi thả vào Lọ nhé."; document.getElementById("jarFeeling").focus(); return; }
+    msg.textContent = "";
+    var now = new Date();
+    try{
+      var list = loadDonations();
+      list.push({name:name, charity:charityName, cl:amount, feeling:feeling, believed:globalStats().believed, ts:now.getTime()});
+      localStorage.setItem(DONATE_KEY, JSON.stringify(list));
+    }catch(e){}
+    sfx("medal");
+    document.getElementById("certName").textContent = name;
+    document.getElementById("certCL").textContent = amount;
+    document.getElementById("certCharity").textContent = charityName;
+    var fq = document.getElementById("certFeeling");
+    fq.textContent = "“"+feeling+"”"; fq.classList.remove("hidden");
+    document.getElementById("certCode").textContent = donatedTotal()+" 💎";
+    document.getElementById("certTime").textContent = now.toLocaleString("vi-VN", {dateStyle:"long", timeStyle:"short"});
+    document.getElementById("clValue").textContent = clBalance();
+    document.getElementById("modalCL").textContent = clBalance();
+    document.getElementById("leadForm").classList.add("hidden");
+    document.getElementById("thanksBox").classList.remove("hidden");
+  });
+
+  // ---------- ÂM THANH — sinh trực tiếp bằng Web Audio, mặc định tắt ----------
+  var SOUND_KEY = "nlbm50_am";
+  var soundOn = false;
+  try{ soundOn = localStorage.getItem(SOUND_KEY) === "1"; }catch(e){}
+  var actx = null;
+  function ensureAudio(){
+    if(!soundOn) return null;
+    try{
+      if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if(actx.state === "suspended") actx.resume();
+      return actx;
+    }catch(e){ return null; }
+  }
+  function tone(ctx, freq, startAt, dur, gainVal){
+    try{
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + startAt);
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime + startAt);
+      gain.gain.exponentialRampToValueAtTime(gainVal, ctx.currentTime + startAt + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + startAt + dur);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + startAt);
+      osc.stop(ctx.currentTime + startAt + dur + 0.03);
+    }catch(e){}
+  }
+  function sfx(type){
+    var ctx = ensureAudio();
+    if(!ctx) return;
+    if(type === "tap"){
+      tone(ctx, 440, 0, 0.09, 0.05);
+    } else if(type === "cl"){
+      tone(ctx, 1320, 0, 0.07, 0.05);
+      tone(ctx, 1760, 0.06, 0.09, 0.06);
+    } else if(type === "medal"){
+      tone(ctx, 523, 0, 0.16, 0.05);
+      tone(ctx, 659, 0.09, 0.16, 0.05);
+      tone(ctx, 784, 0.18, 0.16, 0.05);
+      tone(ctx, 1047, 0.27, 0.26, 0.06);
+    }
+  }
+  var btnSoundEl = document.getElementById("btnSound");
+  function refreshSoundBtn(){
+    if(!btnSoundEl) return;
+    btnSoundEl.textContent = soundOn ? "🔊" : "🔇";
+    btnSoundEl.classList.toggle("on", soundOn);
+  }
+  refreshSoundBtn();
+  if(btnSoundEl){
+    btnSoundEl.addEventListener("click", function(){
+      soundOn = !soundOn;
+      try{ localStorage.setItem(SOUND_KEY, soundOn ? "1" : "0"); }catch(e){}
+      refreshSoundBtn();
+      if(soundOn) ensureAudio();
+    });
+  }
+  document.addEventListener("click", function(e){
+    var btn = e.target.closest && e.target.closest("button");
+    if(!btn) return;
+    if(btn.id === "btnBelieved" || btn.id === "btnNotBelieved" || btn.id === "btnSound") return;
+    sfx("tap");
+  });
+
+  // ---------- SCORM 1.2 / 2004 adapter ----------
+  var SCORM = (function(){
+    var api = null, version = null, initialized = false;
+    function findAPI(win){
+      var tries = 0;
+      while(win && tries < 500){
+        try{
+          if(win.API) return {api: win.API, version: "1.2"};
+          if(win.API_1484_11) return {api: win.API_1484_11, version: "2004"};
+        }catch(e){ return null; }
+        var next;
+        try{ next = (win.parent && win.parent !== win) ? win.parent : null; }catch(e){ next = null; }
+        if(!next) break;
+        win = next;
+        tries++;
+      }
+      return null;
+    }
+    function locate(){
+      var found = null;
+      try{ found = findAPI(window); }catch(e){ found = null; }
+      if(!found){
+        try{ if(window.opener) found = findAPI(window.opener); }catch(e){ found = null; }
+      }
+      if(found){ api = found.api; version = found.version; return true; }
+      return false;
+    }
+    function init(){
+      if(!locate()) return false;
+      try{
+        initialized = version === "1.2"
+          ? (api.LMSInitialize("") === "true" || api.LMSInitialize("") === true)
+          : (api.Initialize("") === "true" || api.Initialize("") === true);
+      }catch(e){ initialized = false; }
+      return initialized;
+    }
+    function setValue(key, val){
+      if(!initialized) return;
+      try{ version === "1.2" ? api.LMSSetValue(key, String(val)) : api.SetValue(key, String(val)); }catch(e){}
+    }
+    function commit(){
+      if(!initialized) return;
+      try{ version === "1.2" ? api.LMSCommit("") : api.Commit(""); }catch(e){}
+    }
+    function finish(){
+      if(!initialized) return;
+      try{ version === "1.2" ? api.LMSFinish("") : api.Terminate(""); }catch(e){}
+    }
+    function reportProgress(raw, max, completed){
+      if(!initialized) return;
+      if(version === "1.2"){
+        setValue("cmi.core.score.min", 0);
+        setValue("cmi.core.score.max", max);
+        setValue("cmi.core.score.raw", raw);
+        setValue("cmi.core.lesson_status", completed ? "completed" : "incomplete");
+      } else {
+        setValue("cmi.score.min", 0);
+        setValue("cmi.score.max", max);
+        setValue("cmi.score.raw", raw);
+        setValue("cmi.completion_status", completed ? "completed" : "incomplete");
+        if(completed) setValue("cmi.success_status", "passed");
+      }
+      commit();
+    }
+    return {init:init, reportProgress:reportProgress, finish:finish, isActive:function(){return initialized;}};
+  })();
+  try{ SCORM.init(); }catch(e){}
+  window.addEventListener("beforeunload", function(){ try{ SCORM.finish(); }catch(e){} });
+
+  // ---------- sprite images ----------
+  document.querySelectorAll(".sprite-avatar, .card-sprite-badge img").forEach(function(img){
+    img.src = SPRITE_SRC;
+  });
+
+  if(window.NLBM_LEVEL){
+    var _lc = CHAPTERS[window.NLBM_LEVEL-1];
+    var _mh = document.querySelector("#screen-map .map-head h2");
+    if(_mh) _mh.textContent = "Level "+_lc.roman+" · "+_lc.title;
+    if(window.NLBM_LEVEL > 1){ showScreen("map"); renderMap(); }
+  }
+
+  // ---------- hot reload support ----------
+  function snapshotState(){ return {progress: progress}; }
+  function bootFrom(data){
+    if(data && data.progress) progress = data.progress;
+    renderGlobalProgress();
+  }
+  if(window.claude && window.claude.hot){
+    window.claude.hot.snapshot(snapshotState);
+    window.claude.hot.ready ? window.claude.hot.ready(bootFrom) : bootFrom(window.claude.hot.data || {});
+  } else {
+    renderGlobalProgress();
+  }
+})();
+</script>

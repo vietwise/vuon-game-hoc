@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phổ Cập AI — Chặng 9: Người Cầm Đuốc | Vườn Game-học Vietwise</title>
+<!--
+  PHỔ CẬP AI — LEVEL 3 — CHẶNG 9 · "Người Cầm Đuốc" — chặng cuối của cả khóa (9 chặng, 3 level)
+  File NGUỒN của một chặng: chỉ chứa phần RIÊNG (markup 9 màn + JS nội dung). Phần dùng chung do build.py chèn vào
+  chỗ giữ STYLE và ENGINE. Đừng mở thẳng file này; mở file đã dựng.
+  Bằng chứng màn 6: phong trào "Bình dân học vụ số" — TP.HCM 546 lớp, gần 78.000 lượt người (2025–2026, báo Dân trí),
+  nguồn trong DE-XUAT-LEVEL-2-3.md.
+-->
+<style>
+@font-face{font-family:'BVP';font-style:normal;font-weight:400;font-display:swap;src:url(../../tep/f1ab404ea60c33fa.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'BVP';font-style:normal;font-weight:400;font-display:swap;src:url(../../tep/312fd8b5df050590.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'BVP';font-style:normal;font-weight:700;font-display:swap;src:url(../../tep/d2679bb511c420a3.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'BVP';font-style:normal;font-weight:700;font-display:swap;src:url(../../tep/a60e689cb4455252.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'PFD';font-style:normal;font-weight:700 900;font-display:swap;src:url(../../tep/e510419bc627aadc.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'PFD';font-style:normal;font-weight:700 900;font-display:swap;src:url(../../tep/daeff530b773fd9e.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --blue:#0018F9; --vang:#F9C12D; --cam:#F96726; --kem:#FFFEF3; --do:#DF0000; --xanh:#4E9F2E;
+  --font:'BVP','Be Vietnam Pro','Segoe UI',-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;
+  --tieu:'PFD','Playfair Display','Cambria','Times New Roman',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{background:var(--blue)}
+body{margin:0;background:var(--blue);font-family:var(--font);color:var(--kem);min-height:100vh;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 60px}
+
+/* ── THANH TRẠNG THÁI ── */
+.hud{position:sticky;top:0;z-index:50;background:rgba(0,24,249,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(249,193,45,.35);padding:9px 16px;margin:0 0 18px}
+.hud-logo-wrap{display:flex;justify-content:center;margin-bottom:6px}
+.hud-logo{height:22px;width:auto;display:block;background:var(--kem);border-radius:5px;padding:2px 6px}
+.hud-row{display:flex;gap:10px;align-items:center;justify-content:space-between;max-width:648px;margin:0 auto}
+.hud-item{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;letter-spacing:.3px;white-space:nowrap}
+.hud-item .num{font-family:var(--tieu);font-size:17px;color:var(--vang);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.hud-item .num.pop{transform:scale(1.55)}
+.nut-am{background:none;border:none;color:var(--vang);font-size:15px;cursor:pointer;padding:2px 4px;line-height:1;opacity:.85}
+.nut-am:hover{opacity:1}
+.lai-bar{flex:1;max-width:110px;height:7px;border-radius:99px;background:rgba(255,254,243,.18);overflow:hidden}
+.lai-fill{height:100%;width:20%;border-radius:99px;background:var(--vang);transition:width .8s ease}
+
+/* ── THANH 5 CHẶNG ── */
+.pway{display:flex;gap:5px;margin:0 0 22px}
+.pway div{flex:1;text-align:center;font-size:10px;letter-spacing:.4px;color:rgba(255,254,243,.45);
+  padding:7px 2px 6px;border-top:2px solid rgba(255,254,243,.2);font-weight:700}
+.pway div.on{color:var(--vang);border-top-color:var(--vang)}
+.pway div.done{color:rgba(249,193,45,.65);border-top-color:rgba(249,193,45,.5)}
+
+/* ── MÀN ── */
+.man{animation:vao .5s ease}
+@keyframes vao{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;background:rgba(249,193,45,.14);border:1px solid rgba(249,193,45,.45);
+  color:var(--vang);font-size:11px;font-weight:700;letter-spacing:.8px;padding:5px 12px;border-radius:99px;margin-bottom:14px}
+h1{font-family:var(--tieu);font-size:clamp(27px,6.4vw,40px);line-height:1.16;margin:0 0 14px;font-weight:900}
+h2{font-family:var(--tieu);font-size:clamp(22px,4.8vw,29px);line-height:1.24;margin:0 0 13px;font-weight:700}
+p{font-size:16px;line-height:1.72;margin:0 0 15px;color:rgba(255,254,243,.94)}
+.nho{font-size:14px;color:rgba(255,254,243,.7);line-height:1.62}
+em.hl{font-style:normal;color:var(--vang);font-weight:700}
+ul.ds{margin:0 0 15px;padding-left:22px}
+ul.ds li{font-size:15.5px;line-height:1.65;margin-bottom:7px}
+
+/* ── NÚT ── */
+.btn{display:inline-block;background:var(--cam);color:var(--kem);border:none;font-family:var(--font);
+  font-size:16px;font-weight:700;letter-spacing:.2px;padding:15px 30px;border-radius:11px;cursor:pointer;margin-top:8px;
+  box-shadow:0 5px 0 rgba(0,0,0,.28);transition:transform .12s,box-shadow .12s,background .15s,color .15s}
+.btn:hover{background:var(--vang);color:var(--blue)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.btn.phu{font-size:14px;padding:11px 20px;box-shadow:0 3px 0 rgba(0,0,0,.28)}
+.btn.phu:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.hang{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+
+/* ── LỰA CHỌN ── */
+.chon{display:block;width:100%;text-align:left;background:var(--cam);border:1.5px solid rgba(255,254,243,.35);
+  color:var(--kem);font-family:var(--font);font-size:15.5px;line-height:1.55;padding:15px 17px;border-radius:11px;
+  margin-bottom:10px;cursor:pointer;transition:.18s}
+.chon:hover:not(:disabled){background:var(--vang);color:var(--blue);border-color:var(--vang);transform:translateX(3px)}
+.chon:disabled{cursor:default}
+.chon.dung{background:var(--xanh);border-color:var(--kem)}
+.chon.sai{background:var(--do);color:rgba(255,254,243,.85);border-color:rgba(255,254,243,.3)}
+.chon.picked{background:var(--vang);color:var(--blue);border-color:var(--kem)}
+
+/* ── PHẢN HỒI (học ngay trong game) ── */
+.phanhoi{background:var(--kem);color:var(--blue);border-radius:13px;padding:19px 20px 19px 66px;margin-top:14px;
+  animation:vao .4s ease;border-left:5px solid var(--cam);position:relative}
+.phanhoi::before{content:'';position:absolute;left:8px;top:14px;width:48px;height:48px;
+  background:url(../../tep/198dcf6a734fc51e.png) center/contain no-repeat}
+.phanhoi .dau{font-family:var(--tieu);font-size:17px;font-weight:700;color:var(--cam);margin-bottom:9px;display:flex;align-items:center;gap:8px}
+.phanhoi p{color:var(--blue);font-size:15px;line-height:1.68;margin:0 0 11px}
+.phanhoi p:last-of-type{margin-bottom:0}
+.phanhoi ul{margin:0 0 11px;padding-left:20px;color:var(--blue);font-size:15px;line-height:1.6}
+.phanhoi .thuong{display:inline-block;background:var(--blue);color:var(--vang);font-size:12px;font-weight:700;
+  letter-spacing:.4px;padding:5px 12px;border-radius:99px;margin-top:9px}
+.phanhoi .loi-loi{font-family:var(--tieu);font-size:17.5px;line-height:1.5;color:var(--cam);font-weight:700}
+.phanhoi .mau{background:rgba(0,24,249,.07);border:1px dashed rgba(0,24,249,.35);border-radius:9px;padding:12px 14px;
+  font-size:14.5px;line-height:1.6;color:var(--blue);margin:8px 0 11px;white-space:pre-wrap}
+@media (max-width:420px){.phanhoi{padding-left:20px;padding-top:62px}.phanhoi::before{left:14px;top:10px}}
+
+/* ── 4 LÁ BÀI ÚP ── */
+.bai-luoi{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
+.bai{position:relative;aspect-ratio:1/1.62;min-height:300px;perspective:900px;cursor:pointer;background:none;border:none;padding:0}
+.bai-trong{position:relative;width:100%;height:100%;transition:transform .65s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.bai.lat .bai-trong{transform:rotateY(180deg)}
+.mat{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;padding:13px;text-align:center}
+.mat-truoc{background:var(--cam);border:2px solid rgba(249,193,45,.6);gap:9px}
+.mat-truoc .vien{position:absolute;inset:7px;border:1px solid rgba(255,254,243,.4);border-radius:10px;pointer-events:none}
+.mat-truoc .nv-bia{height:56%;aspect-ratio:1;min-height:120px;background:url(../../tep/d8a244fe9b11e540.png) center/contain no-repeat;filter:drop-shadow(0 4px 11px rgba(0,0,0,.35))}
+.mat-truoc .nhan{font-size:13px;letter-spacing:.4px;color:var(--kem);font-weight:700}
+.mat-sau{background:var(--kem);color:var(--blue);transform:rotateY(180deg);border:2px solid var(--vang);justify-content:center;gap:10px;overflow:auto;padding:18px 15px}
+.mat-sau .bieu{font-size:34px;flex:none;line-height:1}
+.mat-sau .ten{font-family:var(--tieu);font-size:18px;font-weight:700;color:var(--cam);line-height:1.2;flex:none}
+.mat-sau .mo{font-size:14px;line-height:1.58;color:var(--blue)}
+.bai.lat{cursor:default}
+
+/* ── TÚI CHÂU NGỌC ── */
+.tui{display:flex;gap:7px;justify-content:center;margin:16px 0 4px;min-height:34px;flex-wrap:wrap}
+.ngoc{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;
+  background:var(--vang);box-shadow:0 0 14px rgba(249,193,45,.6),inset 0 0 0 2px rgba(255,255,255,.5);animation:roi .55s cubic-bezier(.3,1.5,.5,1)}
+.ngoc.trong{background:rgba(255,254,243,.08);box-shadow:none;border:1.5px dashed rgba(249,193,45,.4)}
+@keyframes roi{from{opacity:0;transform:translateY(-22px) scale(.3)}to{opacity:1;transform:none}}
+
+/* ── HỘP / TRÍCH ── */
+.hop{background:rgba(78,159,46,.3);border:1px solid rgba(249,193,45,.4);border-radius:13px;padding:18px 19px;margin:16px 0}
+.hop .nhan-hop{font-size:11px;letter-spacing:1.2px;color:var(--vang);font-weight:700;margin-bottom:9px}
+.hop p{font-size:15px}
+.hop.khoa{background:rgba(255,254,243,.06);border-style:dashed;opacity:.85}
+.trich{font-family:var(--tieu);font-size:19px;line-height:1.5;color:var(--vang);font-style:italic;border-left:3px solid var(--vang);padding-left:16px;margin:16px 0}
+.so-lon{font-family:var(--tieu);font-size:clamp(40px,10vw,62px);font-weight:900;color:var(--vang);line-height:1;text-align:center;margin:6px 0 4px}
+.cot4{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:14px 0}
+.cot4 div{background:rgba(255,254,243,.08);border:1px solid rgba(249,193,45,.35);border-radius:11px;padding:12px 13px;font-size:14px;line-height:1.5}
+.cot4 b{display:block;color:var(--vang);font-size:15px;margin-bottom:3px}
+
+/* ── Ô VIẾT / FORM ── */
+textarea{width:100%;background:var(--kem);border:2px solid rgba(249,193,45,.6);border-radius:11px;padding:14px;
+  font-family:var(--font);font-size:15.5px;color:var(--blue);line-height:1.6}
+textarea{resize:vertical;min-height:88px}
+textarea:focus{outline:none;border-color:var(--vang)}
+
+/* ── HUY HIỆU ── */
+.huy{text-align:center;padding:26px 20px;background:rgba(249,193,45,.1);border-radius:18px;margin:8px 0 4px}
+.huy .vong{width:118px;height:118px;margin:0 auto 15px;border-radius:50%;background:var(--vang);display:flex;align-items:center;
+  justify-content:center;font-size:54px;box-shadow:0 0 42px rgba(249,193,45,.6),inset 0 0 0 5px rgba(255,255,255,.45);animation:hien 1s cubic-bezier(.3,1.4,.5,1)}
+@keyframes hien{from{transform:scale(.2) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+.huy .ten-huy{font-family:var(--tieu);font-size:25px;font-weight:900;color:var(--vang);margin-bottom:7px}
+
+/* ── LỌ YÊU THƯƠNG (cuối mỗi chặng) ── */
+.lo-khung{background:rgba(255,254,243,.08);border:1.5px solid rgba(249,193,45,.45);border-radius:16px;padding:18px 18px 16px;margin:8px 0 4px}
+.lo-hang{display:flex;gap:18px;align-items:center}
+.lo{position:relative;width:96px;height:124px;flex:none}
+.lo .nap{position:absolute;top:0;left:18px;right:18px;height:14px;background:var(--cam);border-radius:5px 5px 2px 2px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.lo .than{position:absolute;top:12px;left:0;right:0;bottom:0;border:3px solid var(--kem);border-radius:14px 14px 28px 28px;overflow:hidden;background:rgba(255,254,243,.06)}
+.lo .nuoc{position:absolute;left:0;right:0;bottom:0;height:0%;background:var(--vang);transition:height 1s cubic-bezier(.3,1.2,.5,1)}
+.lo .nuoc::before{content:'';position:absolute;top:-6px;left:0;right:0;height:12px;background:rgba(255,255,255,.35);border-radius:50%}
+.lo .tim{position:absolute;left:0;right:0;top:44%;text-align:center;font-size:30px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+.lo-chu{flex:1}
+.lo-chu .so{font-family:var(--tieu);font-size:26px;font-weight:900;color:var(--vang);line-height:1.1}
+.lo-chu .so small{font-family:var(--font);font-size:13px;font-weight:700;color:rgba(255,254,243,.8)}
+.lo-nut{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.lo-nut .btn{margin-top:0;font-size:14px;padding:11px 16px}
+.lo-roi{position:absolute;left:50%;top:-10px;font-size:18px;animation:loroi .9s ease-in forwards;pointer-events:none}
+@keyframes loroi{from{opacity:1;transform:translate(-50%,0) scale(.6)}to{opacity:0;transform:translate(-50%,90px) scale(1)}}
+
+/* ── PHÁO HOA ── */
+.phao{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
+.hat{position:absolute;width:9px;height:9px;border-radius:2px;animation:bay 1.5s ease-out forwards}
+@keyframes bay{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(115vh) rotate(650deg)}}
+
+hr.ngan{border:none;border-top:1px solid rgba(249,193,45,.3);margin:22px 0}
+.giua{text-align:center}
+
+/* ── NHÂN VẬT DẪN ĐƯỜNG ── */
+.nv-thoai{display:flex;gap:13px;align-items:flex-start;margin:18px 0;background:rgba(255,254,243,.08);
+  border:1.5px solid rgba(249,193,45,.4);border-radius:16px;padding:15px 16px 15px 13px}
+.nv-thoai .nv{width:78px;height:78px;flex:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35));background-size:contain;background-position:center;background-repeat:no-repeat}
+.nv-thoai .loi{flex:1;font-size:15px;line-height:1.68;color:rgba(255,254,243,.95);padding-top:4px}
+.nv-thoai .loi strong{color:var(--vang)}
+.nv-duoc{background-image:url(../../tep/6288a39b3b758785.png)}
+.nv-guong{background-image:url(../../tep/fe19cd5494278f38.png)}
+.nv-ngoc{background-image:url(../../tep/f2364c445c5520ef.png)}
+.nv-cup{background-image:url(../../tep/ec6b2a6c3f7d67e9.png)}
+.nv-hoi{background-image:url(../../tep/d8a244fe9b11e540.png)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="phao" id="phao"></div>
+
+<div class="hud">
+  <div class="hud-logo-wrap"><img class="hud-logo" src="../../tep/c8d8b290218803f7.png" alt="VietWise – Vườn Game-học"></div>
+  <div class="hud-row">
+    <div class="hud-item">💎 <span class="num" id="cl">0</span> châu lộc</div>
+    <div class="hud-item" title="Mức cầm lái của bạn">🧭 <div class="lai-bar"><div class="lai-fill" id="lai"></div></div></div>
+    <button class="nut-am" id="nut-am" onclick="doiAm()" title="Bật âm thanh">🔇</button>
+    <div class="hud-item" id="hud-ngoc" hidden title="Châu ngọc đã lật">💠 <span class="num" id="ngocso">0</span>/4</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="pway" id="pway">
+  <div data-p="1">Mục đích</div>
+  <div data-p="2">Nguồn lực</div>
+  <div data-p="3">Quy luật</div>
+  <div data-p="4">Tạo kết quả</div>
+  <div data-p="5">Thịnh vượng</div>
+</div>
+
+<!-- ══ MÀN 0 · TRIỆU TẬP ══ -->
+<div class="man" id="m0">
+  <div class="tag">Phổ cập AI · Level 3 · Chặng 9 · Chặng cuối</div>
+  <h1>Người Cầm Đuốc</h1>
+  <div class="nv-thoai"><div class="nv nv-duoc"></div><div class="loi">Chặng cuối cùng. Tám chặng qua mình cầm đuốc đi cạnh bạn. Chặng này <strong>mình đưa đuốc cho bạn</strong> — vì có một người ở gần bạn đang sợ AI y như bạn ba tháng trước, và người đó cần bạn, không cần một chuyên gia.</div></div>
+  <p>Chào bạn, <em class="hl">Game-thủ-minh-triết</em>.</p>
+  <p>Có một điều lạ lùng về sự học: <strong>người vừa học xong dạy người mới bắt đầu hợp hơn cả thầy</strong> — vì còn nhớ rõ mình đã sợ ở đâu, vướng ở đâu. Bạn đang ở đúng chỗ đó: vừa qua tám chặng, còn nhớ hết.</p>
+  <p>Nhiệm vụ chặng này không phải thành thầy. Là <em class="hl">chọn một người</em> — mẹ mình, hàng xóm, chị bán hàng cạnh sạp, người trong nhóm Zalo — và chỉ cho họ ba việc thật, như có người từng chỉ cho bạn.</p>
+  <div class="hop">
+    <div class="nhan-hop">Nhiệm vụ chặng 9</div>
+    <p style="margin:0">Tìm đủ <strong>4 viên châu ngọc</strong> — bốn cách truyền đuốc — soạn một buổi 15 phút cho một người thật, và nhận huy hiệu <strong>Người Cầm Đuốc</strong>, huy hiệu thứ chín, khép lại cả khóa.</p>
+  </div>
+  <p class="nho">Mình gọi bạn là gì cho thân mật?</p>
+  <textarea id="ten" placeholder="Tên bạn muốn được gọi trong game..." style="min-height:52px"></textarea>
+  <div class="hang"><button class="btn" onclick="datTen()">Nhận nhiệm vụ →</button></div>
+</div>
+
+<!-- ══ MÀN 1 · ĐÁNH THỨC ══ -->
+<div class="man" id="m1" hidden>
+  <div class="tag">Mục đích · Đánh thức</div>
+  <h2>Câu đố mở màn</h2>
+  <p id="chao1"></p>
+  <p>Nghĩ về những người quanh bạn: bố mẹ, anh chị em, hàng xóm, người trong nhóm bán hàng, đồng nghiệp, phụ huynh cùng lớp con.</p>
+  <p><strong>Ai trong số đó đang sợ AI nhất — hoặc đang tin AI mù quáng nhất?</strong> Nghĩ ra một cái tên trong đầu rồi chọn:</p>
+  <div id="dapan1">
+    <button class="chon" onclick="doan1(this,0)">Không nghĩ ra ai — quanh mình ai cũng ổn</button>
+    <button class="chon" onclick="doan1(this,1)">Nghĩ ra một hai người, nhưng họ không nghe mình đâu</button>
+    <button class="chon" onclick="doan1(this,2)">Nghĩ ra ngay một người — và người đó cần đúng thứ mình vừa học</button>
+  </div>
+  <div id="ph1"></div>
+</div>
+
+<!-- ══ MÀN 2 · SOI GƯƠNG ══ -->
+<div class="man" id="m2" hidden>
+  <div class="tag">Mục đích · Soi gương</div>
+  <div class="nv-thoai"><div class="nv nv-guong"></div><div class="loi">Không có đúng sai ở màn này. <strong>Cứ soi cho thật</strong>: từ khi bắt đầu khóa này, bạn đã kể cho ai nghe chưa?</div></div>
+  <h2>Bạn đã truyền đi được tới đâu?</h2>
+  <div id="dapan2">
+    <button class="chon" onclick="soi(this,1)">Chưa nói với ai — học cho mình thôi</button>
+    <button class="chon" onclick="soi(this,2)">Có kể, nhưng người ta nghe rồi để đó</button>
+    <button class="chon" onclick="soi(this,3)">Đã ngồi chỉ cho một người, làm được một việc</button>
+    <button class="chon" onclick="soi(this,4)">Đã chỉ cho một nhóm — và có người trong nhóm chỉ tiếp cho người khác</button>
+  </div>
+  <div id="ph2"></div>
+</div>
+
+<!-- ══ MÀN 3 · PHÁ VỠ NHẬN THỨC CŨ ══ -->
+<div class="man" id="m3" hidden>
+  <div class="tag">Mục đích · Phá vỡ nhận thức cũ</div>
+  <h2>Hai điều rất nhiều người vẫn đang tin</h2>
+  <p><strong>Điều thứ nhất: "Mình chưa giỏi, chưa dạy ai được. Đợi giỏi đã."</strong></p>
+  <p class="nho">Đúng hay sai? Chọn sai cũng có châu lộc — chỗ sai mới là chỗ học được nhiều nhất.</p>
+  <div id="dapan3">
+    <button class="chon" onclick="pha(this,false)">Đúng — dạy sai còn hại hơn không dạy</button>
+    <button class="chon" onclick="pha(this,true)">Sai — người vừa học xong dạy người mới bắt đầu hợp nhất, và dạy lại là cách học sâu nhất</button>
+  </div>
+  <div id="ph3"></div>
+
+  <div id="pha2" hidden>
+    <hr class="ngan">
+    <p><strong>Điều thứ hai: "Dạy AI là phải dạy kỹ thuật — giải thích AI là gì, hoạt động ra sao."</strong></p>
+    <div id="dapan3b">
+      <button class="chon" onclick="phaB(this,false)">Đúng — không hiểu bản chất thì dùng sao được</button>
+      <button class="chon" onclick="phaB(this,true)">Sai — dạy ba việc thật của người đó, khái niệm tự tới sau</button>
+    </div>
+    <div id="ph3b"></div>
+  </div>
+</div>
+
+<!-- ══ MÀN 4 · GIẢI MÃ · 4 LÁ BÀI ══ -->
+<div class="man" id="m4" hidden>
+  <div class="tag">Nguồn lực · Giải mã bản chất</div>
+  <div class="nv-thoai"><div class="nv nv-ngoc"></div><div class="loi">Nguồn lực chặng này là <strong>bốn cách truyền đuốc</strong>. Không cách nào cần bạn giỏi hơn người kia — chỉ cần bạn đi trước họ vài bước, và còn nhớ đường.</div></div>
+  <h2>Bốn lá bài úp</h2>
+  <p>Bốn cách truyền đuốc cho một người. <em class="hl">Lật từng lá bài lên</em> — mỗi lá lật ra là một viên châu ngọc rơi vào túi bạn.</p>
+  <div class="bai-luoi" id="luoi"></div>
+  <div class="tui" id="tui"></div>
+  <p class="giua nho" id="dem-bai">0 / 4 viên châu ngọc</p>
+  <div id="ph4"></div>
+</div>
+
+<!-- ══ MÀN 5 · NIỀM TIN GỐC RỄ ══ -->
+<div class="man" id="m5" hidden>
+  <div class="tag">Quy luật · Trở về gốc rễ</div>
+  <h2>"Tao già rồi"</h2>
+  <p>Bạn về quê, ngồi với mẹ, mở điện thoại: "Mẹ, con chỉ mẹ cái này hay lắm." Mẹ xua tay: <em>"Thôi, tao già rồi, học không vô. Mấy đứa trẻ làm đi."</em></p>
+  <p><strong>Bạn sẽ làm gì?</strong></p>
+  <div id="dapan5">
+    <button class="chon" onclick="goc(this,'a')">Thôi — mẹ không muốn thì ép làm gì</button>
+    <button class="chon" onclick="goc(this,'b')">Giải thích cho mẹ AI là gì, tiện lợi ra sao, để mẹ thấy đáng học</button>
+    <button class="chon" onclick="goc(this,'c')">Không nói về AI nữa. Hỏi mẹ đang cần việc gì — rồi bấm micro, bảo mẹ nói câu đó bằng giọng mẹ</button>
+  </div>
+  <div id="ph5"></div>
+</div>
+
+<!-- ══ MÀN 6 · CHỨNG MINH ══ -->
+<div class="man" id="m6" hidden>
+  <div class="tag">Quy luật · Chứng minh</div>
+  <h2>Hồ sơ vừa được mở khóa</h2>
+  <p class="nho">Không phải chuyện của riêng khóa này. Cả nước đang học theo đúng cách người trước chỉ người sau.</p>
+  <div class="hop">
+    <div class="nhan-hop">Hồ sơ · Phong trào "Bình dân học vụ số", 2025–2026</div>
+    <p style="margin:0 0 4px">Việt Nam đang có phong trào phổ cập kỹ năng số cho toàn dân, đặt tên theo phong trào xóa mù chữ năm xưa — nơi <strong>người biết chữ dạy người chưa biết</strong>, ngay trong xóm, trong nhà. Riêng TP.HCM trong 2025–2026 đã mở 546 lớp, gần 78.000 lượt người học (theo báo Dân trí).</p>
+    <div class="so-lon" id="so-nguoi">0</div>
+    <p class="giua" style="margin:0;font-size:13.5px;color:var(--vang)">lượt người ở TP.HCM đã ngồi học kỹ năng số cùng nhau — phần lớn do người đi trước chỉ người đi sau</p>
+  </div>
+  <div class="cot4">
+    <div><b>🕯️ Cách của phong trào</b>Mỗi người biết chỉ cho vài người chưa biết. Không đợi chuyên gia, không đợi giỏi.</div>
+    <div><b>🪜 Dạy việc, không dạy lý thuyết</b>Nộp giấy tờ trực tuyến, gọi video cho con, thanh toán không tiền mặt — việc thật trước, khái niệm sau.</div>
+    <div><b>🪞 Người dạy là người gần</b>Con chỉ bố mẹ, cháu chỉ ông bà, tổ trưởng chỉ xóm — người gần thì kiên nhẫn được, và biết người kia cần gì.</div>
+    <div><b>🤝 Khóa này cũng vậy</b>Bạn học từ một người mẹ đi trước; giờ bạn là người đi trước của một người khác.</div>
+  </div>
+  <p>Ngoài kia, <strong>ngọn đuốc truyền tay không bớt lửa</strong>. Thắp cho người khác, lửa của mình vẫn nguyên — mà chỗ tối bớt đi một. Sự học lan bằng mẫu: người này làm mẫu cho người kia, không ai phải là nguồn sáng duy nhất.</p>
+  <div class="trich">"Bạn không cần là chuyên gia. Bạn chỉ cần là người đi trước vài bước, và quay lại đưa tay."</div>
+  <div class="hang"><button class="btn" onclick="sang(7)">Vậy một buổi 15 phút soạn thế nào? →</button></div>
+</div>
+
+<!-- ══ MÀN 7 · GIẢI PHÁP ══ -->
+<div class="man" id="m7" hidden>
+  <div class="tag">Tạo kết quả · Cầm lái</div>
+  <h2>Ba nguyên tắc, một bài luyện, một buổi 15 phút</h2>
+  <p><strong>Ba nguyên tắc ai cũng nên biết:</strong></p>
+  <ul class="ds">
+    <li><strong>Một người, một việc thật của họ.</strong> Không dạy nhóm trước khi dạy được một người. Không dạy "AI" trước khi làm xong một việc họ đang cần.</li>
+    <li><strong>Ba bước, không hơn:</strong> mở ứng dụng và bấm micro → hỏi đủ bốn ô bằng giọng thường → hỏi lại "chắc chưa?" trước khi tin. Hết. Mọi thứ khác để lần sau.</li>
+    <li><strong>Ngồi cạnh, không cầm máy hộ.</strong> Tay của họ trên điện thoại, tay bạn chỉ. Giống chặng 3 với con — người lớn cũng vậy.</li>
+  </ul>
+  <p><strong>Bài luyện — xếp một buổi 15 phút.</strong> Bạn ngồi với chị bán rau cạnh sạp, chị hay bị khách nhắn hỏi giá mà trả lời không kịp. <strong>Buổi nào là đúng thứ tự?</strong></p>
+  <div id="dapan7">
+    <button class="chon" onclick="suaHoi(this,0)">Giải thích AI là gì (5 phút) → kể các ứng dụng hay (5 phút) → bảo chị về tự thử (5 phút)</button>
+    <button class="chon" onclick="suaHoi(this,1)">Hỏi chị đang bực nhất chuyện gì (2 phút) → cùng chị bấm micro nói câu "soạn giúp 3 câu trả lời khách hỏi giá rau" bằng giọng chị (8 phút) → chị đọc lại, sửa một chữ cho giống chị, hỏi "chắc chưa?" (5 phút)</button>
+    <button class="chon" onclick="suaHoi(this,2)">Cài ứng dụng cho chị, tạo tài khoản, chỉ hết các nút (15 phút) — lần sau mới dùng thử</button>
+  </div>
+  <div id="ph7"></div>
+
+  <div id="loi-rieng" hidden>
+    <hr class="ngan">
+    <h2>Bốn người, bốn ngọn đuốc — bạn thắp cho ai trước?</h2>
+    <p>Chọn người bạn nghĩ tới ở màn đầu. Hệ thống đưa bạn <em class="hl">kịch bản 15 phút</em> cho đúng người đó, và một câu mẫu để nhờ AI soạn tờ hướng dẫn cho họ — chỉ cần sửa lại chỗ trong ngoặc.</p>
+    <div id="dapan7b">
+      <button class="chon" onclick="loi(this,'me')">👵 Bố mẹ già — người hay nói "tao già rồi"</button>
+      <button class="chon" onclick="loi(this,'nhom')">🛒 Nhóm Zalo bán hàng — chị em cùng chợ, cùng nghề</button>
+      <button class="chon" onclick="loi(this,'dn')">💼 Đồng nghiệp, phụ huynh cùng lớp — người ngang mình</button>
+      <button class="chon" onclick="loi(this,'con')">🎒 Con lớn của mình — để con chỉ lại cho ông bà</button>
+    </div>
+    <div id="ph7b"></div>
+  </div>
+</div>
+
+<!-- ══ MÀN 8 · KẾT KHÓA ══ -->
+<div class="man" id="m8" hidden>
+  <div class="tag">Thịnh vượng · Kết khóa</div>
+  <div class="nv-thoai"><div class="nv nv-cup"></div><div class="loi">Chín chặng, chín huy hiệu. Mình đi cùng bạn từ "AI đã ở trong nhà bạn" tới đây. Giờ mình đưa đuốc: <strong>người cầm đuốc tiếp theo là bạn</strong>. Mình sẽ ở góc hộp phản hồi của người bạn chỉ — như đã ở góc của bạn.</div></div>
+  <div class="huy">
+    <div class="vong">🔥</div>
+    <div class="ten-huy">Người Cầm Đuốc</div>
+    <p class="nho" style="margin:0">Huy hiệu chặng 9, huy hiệu cuối của khóa Phổ Cập AI — dành cho người đã chọn một người thật và soạn cho họ một buổi 15 phút.</p>
+  </div>
+  <div class="tui" id="tui-ket"></div>
+
+  <hr class="ngan">
+
+  <h2>Một việc, làm trong tuần này</h2>
+  <p id="viec-rieng"></p>
+  <p><strong>Và hai thói quen để dừng lại:</strong> đợi "giỏi hơn" rồi mới dám chỉ cho ai; và mở đầu bằng "AI là..." thay vì "chị đang cần việc gì?".</p>
+
+  <hr class="ngan">
+
+  <p><strong>Câu hỏi mang về — câu cuối của cả khóa:</strong> sau chín chặng, một điều bạn đã mang mình trở về với quy luật của trời đất là gì?</p>
+  <textarea id="ghi" placeholder="Viết ra đây... chỉ mình bạn đọc được."></textarea>
+  <div class="hang">
+    <button class="btn phu" onclick="luuGhi()">Cất vào túi châu ngọc</button>
+    <span class="nho" id="bao-luu"></span>
+  </div>
+
+  <div class="trich">"Dù là Thân, Tâm, Trí — hay máy móc — cũng đều có cái LÝ để vận hành. Thấy LÝ thì thuận theo. Thuận rồi thì đưa tay cho người sau."</div>
+
+  <hr class="ngan">
+
+  <div class="hop">
+    <div class="nhan-hop">Khóa Phổ Cập AI · đủ ba level, chín huy hiệu</div>
+    <p style="margin:0 0 8px"><strong>Level 1 — Hiểu:</strong> 🧭 Người Cầm Lái · 🔍 Người Hỏi Cho Ra Việc · 🤝 Người Đồng Hành</p>
+    <p style="margin:0 0 8px"><strong>Level 2 — Dùng:</strong> 🧰 Người Làm Việc Cùng AI · 🛡️ Người Giữ Cửa · 🎨 Người Có Tay Nghề</p>
+    <p style="margin:0"><strong>Level 3 — Tạo:</strong> 🤖 Người Dựng Trợ Lý · 🎮 Người Tác Tạo · 🔥 Người Cầm Đuốc</p>
+  </div>
+  <p class="nho">Chín việc này bạn làm được ngay trong nhà mình, không cần trở thành dân công nghệ. Nếu muốn đi tiếp cùng Vườn Game-học — chỉ cho nhiều người hơn, hoặc dựng game cho các bé khác — hãy nói với người đã đưa bạn vào khóa này.</p>
+
+  <hr class="ngan">
+
+  <div id="lo-yt"></div>
+
+  <hr class="ngan">
+
+  <p class="nho">Châu lộc trong game là điểm để bạn thấy mình đã đi được tới đâu — không quy đổi thành gì cả. Chơi lại lúc nào cũng được.</p>
+  <div class="hang"><button class="btn phu" onclick="choiLai()">Chơi lại từ đầu</button></div>
+
+  <p class="giua nho" style="margin-top:22px">Tổng kết chặng 9: <strong id="tk"></strong></p>
+</div>
+
+</div>
+
+<script>
+var CHANG=9, MAX_CL=440;
+</script>
+<script>
+/* ═══ ENGINE DÙNG CHUNG CHO MỌI CHẶNG — build.py chèn vào từng file; sửa ở đây thì mọi chặng đổi theo ═══
+   Trước khi chèn, file chặng phải khai: var CHANG=<số>, MAX_CL=<châu lộc tối đa>. */
+/* ═══ ÂM THANH — sinh trực tiếp bằng Web Audio, không dùng file nhạc ═══
+   Mặc định TẮT; người chơi tự bật bằng nút loa; lựa chọn được nhớ lại.
+   Bảng tần số dùng chung cả họ game (xem skill giam-sat-game-hoa). */
+var amBat=false, ctxAm=null;
+try{amBat=localStorage.getItem('phocapai_am')==='1';}catch(e){}
+function ctx(){
+  if(!ctxAm){try{ctxAm=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}}
+  if(ctxAm.state==='suspended')ctxAm.resume();
+  return ctxAm;
+}
+function not(f,dai,tre,to){
+  var c=ctx(); if(!c)return;
+  var o=c.createOscillator(), g=c.createGain();
+  o.type='sine'; o.frequency.value=f;
+  var t0=c.currentTime+(tre||0);
+  g.gain.setValueAtTime(0,t0);
+  g.gain.linearRampToValueAtTime(to||0.12,t0+0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001,t0+dai);
+  o.connect(g); g.connect(c.destination);
+  o.start(t0); o.stop(t0+dai+0.05);
+}
+function keu(loai){
+  if(!amBat)return;
+  if(loai==='dung'){not(660,.16,0,.1); not(880,.28,.1,.1);}
+  else if(loai==='sai'){not(300,.2,0,.08); not(240,.26,.12,.07);}
+  else if(loai==='ngoc'){not(1320,.1,0,.07); not(1760,.18,.07,.06);}
+  else if(loai==='mo'){not(523,.14,0,.08); not(659,.14,.09,.08); not(784,.3,.18,.09);}
+  else if(loai==='huy'){var g=[523,659,784,1047];for(var i=0;i<4;i++)not(g[i],.55,i*.13,.1);}
+  else if(loai==='cham'){not(440,.09,0,.05);}
+}
+function doiAm(){
+  amBat=!amBat;
+  try{localStorage.setItem('phocapai_am',amBat?'1':'0');}catch(e){}
+  var n=document.getElementById('nut-am');
+  if(n){n.textContent=amBat?'🔊':'🔇'; n.title=amBat?'Tắt âm thanh':'Bật âm thanh';}
+  if(amBat)keu('mo');
+}
+(function(){var n=document.getElementById('nut-am');if(n&&amBat){n.textContent='🔊';n.title='Tắt âm thanh';}})();
+
+/* ═══ TRẠNG THÁI NGƯỜI CHƠI ═══ */
+var S={cl:0,lai:20,ngoc:0,ten:'',loi:'',man:0,sai:0};
+var KEY='phocapai_c'+CHANG;
+try{var cu=localStorage.getItem(KEY); if(cu){var d=JSON.parse(cu); if(d&&d.ten)S.ten=d.ten;}}catch(e){}
+function luu(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ─ điểm châu lộc, hiệu ứng nhảy — có chốt setTimeout vì rAF treo khi tab chạy nền ─ */
+var hienCL=0, rafCL=null, chotCL=null;
+function themCL(n){
+  S.cl+=n; if(n>0) S.clDat=(S.clDat||0)+n;
+  var el=document.getElementById('cl'), tu=hienCL, den=S.cl, b=null;
+  if(rafCL)cancelAnimationFrame(rafCL);
+  rafCL=requestAnimationFrame(function chay(t){
+    if(!b)b=t; var k=Math.min((t-b)/500,1);
+    hienCL=Math.round(tu+(den-tu)*k);
+    el.textContent=hienCL;
+    if(k<1)rafCL=requestAnimationFrame(chay);
+    else{rafCL=null;hienCL=den;el.textContent=den;}
+  });
+  if(chotCL)clearTimeout(chotCL);
+  chotCL=setTimeout(function(){
+    if(rafCL){cancelAnimationFrame(rafCL);rafCL=null;}
+    hienCL=S.cl; el.textContent=S.cl;
+  },620);
+  el.classList.add('pop'); setTimeout(function(){el.classList.remove('pop')},360);
+  luu(); baoTienDo();
+}
+document.addEventListener('visibilitychange',function(){
+  if(!document.hidden){hienCL=S.cl;document.getElementById('cl').textContent=S.cl;}
+});
+function datLai(v){S.lai=Math.max(8,Math.min(100,v));document.getElementById('lai').style.width=S.lai+'%';luu();}
+function themLai(n){datLai(S.lai+n);}
+
+/* ─ pháo hoa ─ */
+function phaohoa(){
+  keu('dung');
+  var m=['#F9C12D','#F96726','#4E9F2E','#FFFEF3','#F9C12D'],h=document.getElementById('phao');
+  for(var i=0;i<34;i++){
+    var d=document.createElement('div'); d.className='hat';
+    d.style.left=Math.random()*100+'%'; d.style.top='-14px';
+    d.style.background=m[i%m.length];
+    d.style.animationDelay=(Math.random()*.35)+'s';
+    d.style.animationDuration=(1.1+Math.random()*.9)+'s';
+    h.appendChild(d); (function(x){setTimeout(function(){x.remove()},2300)})(d);
+  }
+}
+
+/* ─ chuyển màn ─ */
+function sang(n){
+  for(var i=0;i<=8;i++){var e=document.getElementById('m'+i); if(e)e.hidden=true;}
+  document.getElementById('m'+n).hidden=false;
+  S.man=n; luu();
+  var p=n<=3?1:(n===4?2:(n<=6?3:(n===7?4:5)));
+  var o=document.querySelectorAll('#pway div');
+  for(var j=0;j<o.length;j++){
+    o[j].className=''; var pp=+o[j].dataset.p;
+    if(pp<p)o[j].className='done'; else if(pp===p)o[j].className='on';
+  }
+  var hn=document.getElementById('hud-ngoc'); if(hn) hn.hidden=(n<4);   /* ô đếm châu ngọc chỉ hiện từ màn lá bài */
+  keu('cham');
+  window.scrollTo({top:0,behavior:'smooth'});
+  baoTienDo();
+}
+function khoa(id){var b=document.querySelectorAll('#'+id+' .chon');for(var i=0;i<b.length;i++)b[i].disabled=true;}
+function chonSai(){S.sai++; keu('sai');}
+
+/* ═══ MÀN 0 · đặt tên — chung cho mọi chặng ═══ */
+function datTen(){
+  var v=document.getElementById('ten').value.trim();
+  S.ten=v||'bạn'; luu();
+  document.getElementById('chao1').innerHTML='<em class="hl">'+S.ten+'</em> ơi, mình bắt đầu bằng một câu đố nhỏ nhé.';
+  themCL(10); sang(1);
+}
+
+/* dựng 4 lá bài + túi ngọc từ mảng BAI của chặng — file chặng gọi dungBai() ngay sau khi khai BAI */
+function dungBai(){
+  var l=document.getElementById('luoi'), h='';
+  for(var i=0;i<4;i++){
+    var b=BAI[i];
+    h+='<button class="bai" id="bai'+i+'" onclick="lat('+i+')" aria-label="'+b.nhan+'"><div class="bai-trong">'+
+      '<div class="mat mat-truoc"><div class="vien"></div><div class="nv-bia"></div><div class="nhan">'+b.nhan+'</div></div>'+
+      '<div class="mat mat-sau"><div class="bieu">'+b.bieu+'</div><div class="ten">'+b.ten+'</div><div class="mo">'+b.mo+'</div></div>'+
+      '</div></button>';
+  }
+  l.innerHTML=h;
+  var t=document.getElementById('tui'), s='';
+  for(var j=0;j<4;j++)s+='<div class="ngoc trong" id="ng'+j+'"></div>';
+  t.innerHTML=s;
+}
+
+/* ─ lật một lá bài: chung cho mọi chặng; nội dung khi đủ 4 lá nằm ở xongBai() của từng chặng ─ */
+function lat(i){
+  var b=document.getElementById('bai'+i);
+  if(b.classList.contains('lat'))return;
+  b.classList.add('lat');
+  S.ngoc++; themCL(25); themLai(6);
+  var n=document.getElementById('ng'+(S.ngoc-1));
+  n.className='ngoc'; n.textContent='💎'; keu('ngoc');
+  document.getElementById('ngocso').textContent=S.ngoc;
+  document.getElementById('dem-bai').innerHTML='<strong>'+S.ngoc+'</strong> / 4 viên châu ngọc';
+  if(S.ngoc===4){ phaohoa(); themCL(40); xongBai(); }
+}
+
+function chepMau(b){
+  var t=document.getElementById('mau-hoi').textContent;
+  function xong(){b.textContent='✅ Đã chép — sáng mai dán vào AI';}
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(xong,function(){chepCu(t,b)});}
+    else chepCu(t,b);
+  }catch(e){chepCu(t,b);}
+}
+function chepCu(t,b){
+  try{
+    var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    b.textContent='✅ Đã chép — sáng mai dán vào AI';
+  }catch(e){b.textContent='Bôi đen câu mẫu ở trên rồi chép tay giúp mình nhé';}
+}
+
+
+function capNhatTK(){
+  document.getElementById('tk').textContent=(S.clDat||S.cl)+' châu lộc đã gom'+(S.tang?' · đã tặng '+S.tang+' vào Lọ Yêu Thương':'')+' · '+S.ngoc+'/4 châu ngọc · la bàn '+S.lai+'%';
+}
+function luuGhi(){
+  var v=document.getElementById('ghi').value.trim();
+  if(!v){document.getElementById('bao-luu').textContent='Viết một dòng thôi cũng được.';return;}
+  S.ghi=v; luu(); themCL(20); capNhatTK();
+  document.getElementById('bao-luu').innerHTML='✅ Đã cất. <strong>+20 châu lộc</strong>';
+}
+/* Chơi lại: xoá tiến độ chặng này (giữ lựa chọn âm thanh), nạp lại trang */
+function choiLai(){
+  try{localStorage.removeItem(KEY);}catch(e){}
+  location.reload();
+}
+
+/* ═══ LỌ YÊU THƯƠNG — cuối mỗi chặng, tặng một phần châu lộc vừa gom vào lọ chung của cả khóa ═══
+   Châu lộc trong game là tiền Monopoly (wiki "Châu Lộc Trong Game"): lọ KHÔNG đổi thẳng ra CL thật, tiền hay quà.
+   Chị Hồng chốt 30/09/2026 (giống ghi chú ở game trẻ em): Vườn Game-học sẽ trích một phần lãi của công ty, theo tỷ lệ
+   tương ứng, gửi tới các quỹ được chọn — châu lộc tặng vào lọ là cách người chơi góp tiếng nói vào phần trích đó. Tổng lọ lưu ở localStorage khóa 'phocapai_lo' — đầy dần qua các chặng,
+   trên cùng một trình duyệt. Điểm báo về LMS là châu lộc ĐÃ ĐẠT (S.clDat), không trừ phần đã tặng. */
+var LO_KEY='phocapai_lo', LO_DAY=3*440;   /* lọ "đầy" khi tổng tặng bằng ba chặng đi trọn */
+function loDoc(){ try{ var v=parseInt(localStorage.getItem(LO_KEY)||'0',10); return isNaN(v)?0:v; }catch(e){ return 0; } }
+function loGhi(v){ try{ localStorage.setItem(LO_KEY,String(v)); }catch(e){} }
+function dungLo(){
+  var h=document.getElementById('lo-yt'); if(!h) return;
+  h.innerHTML=
+    '<h2>Lọ Yêu Thương</h2>'+
+    '<p>Châu lộc trong game không đổi thành gì cả — nhưng <strong>tặng đi</strong> thì thành một thứ khác: một tấm lòng được ghi lại. '+
+    'Bạn muốn gửi bao nhiêu châu lộc vừa gom được vào Lọ Yêu Thương của khóa học?</p>'+
+    '<div class="lo-khung"><div class="lo-hang">'+
+      '<div class="lo" id="lo"><div class="nap"></div><div class="than"><div class="nuoc" id="lo-nuoc"></div></div><div class="tim">💛</div></div>'+
+      '<div class="lo-chu"><div class="so"><span id="lo-tong">0</span> <small>châu lộc trong lọ</small></div>'+
+      '<p class="nho" id="lo-loi" style="margin:6px 0 0">Lọ đầy dần qua các chặng. Yêu thương, khiêm nhường, phụng sự — ba giá trị của Vietwise, bắt đầu bằng một việc nhỏ.</p></div>'+
+    '</div>'+
+    '<div class="lo-nut" id="lo-nut">'+
+      '<button class="btn" onclick="tangLo(0.25)">Tặng một phần tư</button>'+
+      '<button class="btn" onclick="tangLo(0.5)">Tặng một nửa</button>'+
+      '<button class="btn" onclick="tangLo(1)">Tặng tất cả</button>'+
+    '</div>'+
+    '<p class="nho" style="margin:12px 0 0">Châu lộc trong lọ không đổi thẳng ra tiền. Nhưng Vườn Game-học Vietwise sẽ <strong>trích một phần lãi của công ty, theo tỷ lệ tương ứng, gửi tới các quỹ được chọn</strong> — phần bạn tặng là tiếng nói của bạn trong phần trích đó. Tặng xong, châu lộc trên thanh trạng thái sẽ bớt đi đúng phần bạn tặng.</p></div>';
+  veLo();
+}
+function veLo(){
+  var tong=loDoc(), n=document.getElementById('lo-nuoc'), t=document.getElementById('lo-tong');
+  if(t) t.textContent=tong;
+  if(n) n.style.height=Math.min(100,Math.round(tong/LO_DAY*100))+'%';
+}
+function tangLo(phan){
+  var co=S.cl; if(co<=0) return;
+  var n=Math.max(1,Math.round(co*phan));
+  var nut=document.querySelectorAll('#lo-nut .btn'); for(var i=0;i<nut.length;i++) nut[i].disabled=true;
+  S.tang=(S.tang||0)+n; loGhi(loDoc()+n);
+  themCL(-n);            /* thanh trạng thái bớt đi; điểm LMS giữ S.clDat */
+  var lo=document.getElementById('lo');
+  for(var k=0;k<Math.min(8,Math.ceil(n/40));k++){
+    (function(kk){ setTimeout(function(){
+      if(!lo) return; var d=document.createElement('div'); d.className='lo-roi'; d.textContent='💎'; lo.appendChild(d);
+      keu('ngoc'); setTimeout(function(){ d.remove(); },950);
+    }, kk*140); })(k);
+  }
+  setTimeout(function(){ veLo(); keu('huy'); phaohoa(); },700);
+  var loi=document.getElementById('lo-loi');
+  if(loi) loi.innerHTML='Bạn vừa gửi <strong>'+n+' châu lộc</strong> vào lọ'+(phan===1?' — tặng hết, không giữ lại gì':'')+'. '+
+    'Không ai thấy con số này ngoài bạn. Nhưng cái nếp <strong>gom được rồi thì chia đi một phần</strong> — con bạn sẽ thấy.';
+  var tk=document.getElementById('tk'); if(tk) capNhatTK();
+  luu();
+}
+
+/* ═══ SCORM — khối cross-origin-safe của skill dong-goi-scorm (16/09/2026), giữ nguyên, đừng viết lại ═══ */
+var SCORM = (function(){
+  var api = null, version = null, initialized = false;
+  function findAPI(win){
+    var tries = 0;
+    while(win && tries < 500){
+      try{
+        if(win.API) return {api: win.API, version: "1.2"};
+        if(win.API_1484_11) return {api: win.API_1484_11, version: "2004"};
+      }catch(e){ return null; }
+      var next;
+      try{ next = (win.parent && win.parent !== win) ? win.parent : null; }catch(e){ next = null; }
+      if(!next) break;
+      win = next; tries++;
+    }
+    return null;
+  }
+  function locate(){
+    var found = null;
+    try{ found = findAPI(window); }catch(e){ found = null; }
+    if(!found){ try{ if(window.opener) found = findAPI(window.opener); }catch(e){ found = null; } }
+    if(found){ api = found.api; version = found.version; return true; }
+    return false;
+  }
+  function init(){
+    if(!locate()) return false;
+    try{
+      initialized = version === "1.2"
+        ? (api.LMSInitialize("") === "true" || api.LMSInitialize("") === true)
+        : (api.Initialize("") === "true" || api.Initialize("") === true);
+    }catch(e){ initialized = false; }
+    return initialized;
+  }
+  function setValue(key, val){
+    if(!initialized) return;
+    try{ version === "1.2" ? api.LMSSetValue(key, String(val)) : api.SetValue(key, String(val)); }catch(e){}
+  }
+  function commit(){ if(!initialized) return; try{ version === "1.2" ? api.LMSCommit("") : api.Commit(""); }catch(e){} }
+  function finish(){ if(!initialized) return; try{ version === "1.2" ? api.LMSFinish("") : api.Terminate(""); }catch(e){} }
+  function reportProgress(raw, max, completed){
+    if(!initialized) return;
+    if(version === "1.2"){
+      setValue("cmi.core.score.min", 0); setValue("cmi.core.score.max", max); setValue("cmi.core.score.raw", raw);
+      setValue("cmi.core.lesson_status", completed ? "completed" : "incomplete");
+    } else {
+      setValue("cmi.score.min", 0); setValue("cmi.score.max", max); setValue("cmi.score.raw", raw);
+      setValue("cmi.completion_status", completed ? "completed" : "incomplete");
+      if(completed) setValue("cmi.success_status", "passed");
+    }
+    commit();
+  }
+  return {init:init, reportProgress:reportProgress, finish:finish, isActive:function(){return initialized;}};
+})();
+try{ SCORM.init(); }catch(e){}
+window.addEventListener("beforeunload", function(){ try{ SCORM.finish(); }catch(e){} });
+/* Báo điểm = châu lộc / MAX_CL; hoàn thành khi tới màn kết (m8). Chỉ báo khi có thay đổi. */
+var _tienDoCu='';
+function baoTienDo(){
+  try{
+    var xong = S.man>=8 || !!S.xong;
+    if(xong) S.xong=true;
+    var k = S.cl+'|'+(xong?1:0);
+    if(k===_tienDoCu) return; _tienDoCu=k;
+    SCORM.reportProgress(Math.min(S.clDat||S.cl,MAX_CL), MAX_CL, xong);
+  }catch(e){}
+}
+try{ baoTienDo(); }catch(e){}
+try{ dungLo(); }catch(e){}
+
+</script>
+<script>
+/* ═══ MÀN 1 · ĐÁNH THỨC ═══ */
+function doan1(b,i){
+  khoa('dapan1');
+  var dung=(i===2);
+  b.className='chon '+(dung?'dung':'sai');
+  document.querySelectorAll('#dapan1 .chon')[2].classList.add('dung');
+  if(dung)phaohoa(); else chonSai();
+  themCL(dung?30:15); themLai(dung?10:5);
+  document.getElementById('ph1').innerHTML=
+    '<div class="phanhoi"><div class="dau">'+(dung?'✅ Chuẩn rồi — giữ cái tên đó':'💡 Nhìn kỹ hơn, sẽ thấy một người')+'</div>'+
+    '<p>Người đó thường ở rất gần: mẹ hay nói "tao già rồi", chị bán hàng cạnh sạp bị khách nhắn không trả lời kịp, đồng nghiệp dán nguyên bài AI viết, cháu tin AI hơn tin sách. Họ không cần một chuyên gia. Họ cần <strong>một người đi trước vài bước, còn nhớ đường</strong>.</p>'+
+    '<p>Ba tháng trước bạn cũng cần đúng người như vậy — và có thể đã có một người mẹ khác chỉ cho bạn khóa này. <strong>Sự học lan bằng mẫu:</strong> không ai là nguồn sáng duy nhất, mỗi người thắp cho vài người.</p>'+
+    '<p>Còn "họ không nghe mình đâu" — chặng này sẽ chỉ ra vì sao người ta không nghe: vì mình mở đầu bằng "AI là..." thay vì bằng việc họ đang cần.</p>'+
+    '<span class="thuong">+'+(dung?30:15)+' châu lộc · 🧭 la bàn sáng thêm</span></div>'+
+    '<div class="hang"><button class="btn" onclick="sang(2)">Giờ soi lại mình →</button></div>';
+}
+
+/* ═══ MÀN 2 · SOI GƯƠNG ═══ */
+function soi(b,m){
+  khoa('dapan2'); b.classList.add('picked');
+  datLai([0,22,40,55,85][m]);
+  themCL(20);
+  var t=[
+    '',
+    '<p>Rất thật — học cho mình là lẽ tự nhiên, và tám chặng qua bạn đã nhận rất nhiều. Chặng này chỉ đề nghị một việc nhỏ: <strong>đưa lại một phần cho một người</strong>. Không phải vì nghĩa vụ — vì đó là cách học sâu nhất, và vì có người đang cần đúng thứ bạn có.</p>',
+    '<p>"Nghe rồi để đó" gần như luôn vì mình <em>kể về AI</em> thay vì <em>làm cùng một việc</em>. Người ta không đổi thói quen vì nghe hay — đổi vì làm được một việc trong tay mình. Chặng này đổi cách bạn mở đầu.</p>',
+    '<p>Bạn đã cầm đuốc rồi — một người, một việc, làm được. Chặng này giúp bạn <strong>làm lại được với người thứ hai, thứ ba</strong> bằng một kịch bản 15 phút dùng lại, thay vì mỗi lần tùy hứng.</p>',
+    '<p>Bạn đang làm điều phong trào "bình dân học vụ" gọi là lan tỏa: người bạn chỉ đã chỉ tiếp cho người khác. Chặng này sẽ không dạy bạn dạy — mà cho bạn khung 15 phút để <strong>người bạn chỉ cũng dạy lại được</strong>, không phụ thuộc vào bạn.</p>'
+  ][m];
+  document.getElementById('ph2').innerHTML=
+    '<div class="phanhoi"><div class="dau">🧭 Mức cầm lái của bạn: '+S.lai+'%</div>'+t+
+    '<span class="thuong">+20 châu lộc</span></div>'+
+    '<div class="hang"><button class="btn" onclick="sang(3)">Tiếp →</button></div>';
+}
+
+/* ═══ MÀN 3 · PHÁ VỠ ═══ */
+function pha(b,dung){
+  khoa('dapan3');
+  b.className='chon '+(dung?'dung':'sai');
+  document.querySelectorAll('#dapan3 .chon')[1].classList.add('dung');
+  if(dung)phaohoa(); else chonSai();
+  themCL(dung?30:18); themLai(dung?8:4);
+  document.getElementById('ph3').innerHTML=
+    '<div class="phanhoi"><div class="dau">'+(dung?'✅ Đúng vậy':'💡 Chỗ này nhiều người nhầm lẫn')+'</div>'+
+    '<p>Chuyên gia quên mất mình từng vướng ở đâu. Người vừa học xong thì <strong>còn nhớ rõ từng chỗ sợ</strong>: sợ bấm nhầm, sợ bị lừa, sợ hỏi ngu. Đó là thứ người mới cần nhất — một người hiểu nỗi sợ của họ, không phải một người giỏi hơn họ nhiều bậc.</p>'+
+    '<p>Và khi chỉ lại cho ai, bạn phải nói ra thành lời điều mình mới chỉ "cảm thấy" — lúc đó mình mới thật sự hiểu. <strong>Dạy lại là cách học sâu nhất.</strong> Chặng này vì thế cũng là bài ôn của cả tám chặng trước.</p>'+
+    '<p>Còn "dạy sai còn hại hơn": bạn chỉ dạy ba việc thật, kèm câu "chắc chưa?" — cái an toàn nhất bạn có thể truyền cho ai. Không có gì để sai.</p>'+
+    '<span class="thuong">+'+(dung?30:18)+' châu lộc</span></div>';
+  document.getElementById('pha2').hidden=false;
+}
+function phaB(b,dung){
+  khoa('dapan3b');
+  b.className='chon '+(dung?'dung':'sai');
+  document.querySelectorAll('#dapan3b .chon')[1].classList.add('dung');
+  if(dung)phaohoa(); else chonSai();
+  themCL(dung?30:18); themLai(dung?8:4);
+  document.getElementById('ph3b').innerHTML=
+    '<div class="phanhoi"><div class="dau">'+(dung?'✅ Chính xác':'💡 Ngược lại mới đúng')+'</div>'+
+    '<p>Nhớ lại chặng 1 của chính bạn: nó không mở đầu bằng định nghĩa AI. Nó mở đầu bằng <em>"sáng nay bạn đã dùng AI mấy lần?"</em> — một việc thật trong ngày của bạn. Khái niệm tới sau, khi bạn đã thấy.</p>'+
+    '<p>Người mới không cần biết AI hoạt động ra sao để bấm micro nói "soạn giúp 3 câu trả lời khách hỏi giá". Họ cần <strong>làm xong một việc</strong> — rồi tự họ sẽ hỏi "sao nó biết vậy?", và lúc đó bạn mới kể về cái LÝ.</p>'+
+    '<p>Đây là điểm xoay của cả chặng: <strong>truyền đuốc là truyền một việc làm được, không phải truyền một bài giảng.</strong> Đúng như cách bạn đã được nhận.</p>'+
+    '<span class="thuong">+'+(dung?30:18)+' châu lộc</span></div>'+
+    '<div class="hang"><button class="btn" onclick="sang(4)">Vậy truyền đuốc bằng cách nào? →</button></div>';
+}
+
+/* ═══ MÀN 4 · BỐN LÁ BÀI ═══ */
+var BAI=[
+  {nhan:'Lá thứ nhất',bieu:'🕯️',ten:'Một người trước',
+   mo:'Chọn đúng một người, và một việc thật họ đang cần. Không dạy nhóm trước khi dạy được một người. Không dạy "AI" trước khi xong một việc.'},
+  {nhan:'Lá thứ hai',bieu:'🪜',ten:'Ba bước, không hơn',
+   mo:'Mở ứng dụng, bấm micro → hỏi đủ bốn ô bằng giọng thường → hỏi lại "chắc chưa?" trước khi tin. Hết buổi. Mọi thứ khác để lần sau, khi họ tự hỏi.'},
+  {nhan:'Lá thứ ba',bieu:'🪞',ten:'Kể chuyện mình',
+   mo:'"Hồi đầu chị cũng sợ y vậy, việc đầu tiên chị làm được là..." — người ta nghe chuyện thật của người gần hơn nghe lời khuyên của chuyên gia.'},
+  {nhan:'Lá thứ tư',bieu:'🤝',ten:'Ngồi cạnh, không làm hộ',
+   mo:'Tay của họ trên điện thoại, tay bạn chỉ. Họ bấm nhầm thì để họ bấm lại. Giống chặng 3 với con: bài học nằm ở việc họ tự làm.'}
+];
+dungBai();
+function xongBai(){
+  document.getElementById('ph4').innerHTML=
+    '<div class="phanhoi"><div class="dau">💎 Đủ bốn viên!</div>'+
+    '<p>Bốn cách này có một điểm chung: <strong>đó chính là cách bạn đã được dạy suốt chín chặng.</strong> Một việc thật mỗi chặng. Ba bước, không hơn. Chuyện thật của người đi trước ở màn chứng minh. Và nhân vật cầm đuốc đi cạnh, không làm hộ.</p>'+
+    '<p>Cái LÝ ở đây là cái LÝ của cả khóa: <strong>sự học lan bằng mẫu.</strong> Bạn học được vì có mẫu để nhìn. Người sau bạn cũng vậy — và mẫu gần nhất của họ là bạn, không phải một khóa học.</p>'+
+    '<p>Nên truyền đuốc không phải kỹ năng thứ mười. Là làm lại cho người khác đúng thứ đã được làm cho mình.</p>'+
+    '<span class="thuong">+40 châu lộc thưởng trọn bộ</span></div>'+
+    '<div class="hang"><button class="btn" onclick="sang(5)">Vậy khi người ta nói "tao già rồi"? →</button></div>';
+}
+
+/* ═══ MÀN 5 · GỐC RỄ ═══ */
+function goc(b,k){
+  khoa('dapan5'); b.classList.add('picked');
+  themCL(25); themLai(k==='c'?7:(k==='b'?4:3));
+  var t={
+    a:'<p>Rất thật — không ép là tôn trọng mẹ. Chỉ có điều "tao già rồi" hiếm khi là câu từ chối. Thường là câu <strong>sợ làm sai trước mặt con</strong>. Bỏ đi là bỏ lỡ chỗ mẹ đang đợi được đỡ.</p>',
+    b:'<p>Giải thích là phản xạ của người vừa học xong — muốn kể hết. Nhưng với mẹ, mỗi câu "AI là..." là thêm một thứ mẹ thấy mình không hiểu. Càng giải thích, "tao già rồi" càng đúng.</p>',
+    c:'<p>Bạn làm đúng việc của người cầm đuốc: <strong>không nói về AI, hỏi về việc của mẹ.</strong> Mẹ đang muốn nhắn cho cháu, muốn biết thuốc uống sao, muốn xem lại bài hát cũ — bấm micro, mẹ nói bằng giọng mẹ, máy trả lời. Mẹ làm được một việc, và "tao già rồi" tự tan.</p>'
+  }[k];
+  document.getElementById('ph5').innerHTML=
+    '<div class="phanhoi"><div class="dau">🧭 Giờ nhìn lại một chút</div>'+t+
+    '<p>Ở chặng 1, bạn đã học rằng kỹ năng cần nhất để dùng AI là <em>nói rõ ràng mình cần gì</em> — và người mẹ nào cũng làm việc đó cả đời. Mẹ bạn không thiếu kỹ năng. Mẹ chỉ thiếu <strong>một người ngồi cạnh lúc bấm nút micro lần đầu</strong>.</p>'+
+    '<p>Đây là gốc rễ của cả chặng, và cũng là gốc rễ của cả khóa: <strong>trở về — ai cũng có sẵn.</strong> Việc của người cầm đuốc không phải đưa cho người ta thứ họ không có. Là soi cho họ thấy thứ họ vốn có, rồi ngồi cạnh lúc họ dùng nó lần đầu.</p>'+
+    '<p class="loi-loi">Dù là Thân, Tâm, Trí — hay máy móc — cũng đều có cái LÝ để vận hành.<br>Cái LÝ của truyền đuốc là: không đưa thêm, chỉ soi cho thấy.</p>'+
+    '<span class="thuong">+25 châu lộc</span></div>'+
+    '<div class="hang"><button class="btn" onclick="moHoSo()">Mở hồ sơ cả nước đang làm đúng như vậy →</button></div>';
+}
+
+/* ═══ MÀN 6 · SỐ NHẢY ═══ */
+var SO_NGUOI=78000;
+function moHoSo(){
+  sang(6);
+  var el=document.getElementById('so-nguoi'),b=null,xong=false;
+  requestAnimationFrame(function ch(t){
+    if(xong)return;
+    if(!b)b=t; var k=Math.min((t-b)/1700,1);
+    var e=1-Math.pow(1-k,3);
+    el.textContent='gần '+Math.round(SO_NGUOI*e).toLocaleString('vi-VN');
+    if(k<1)requestAnimationFrame(ch); else{xong=true;phaohoa();}
+  });
+  setTimeout(function(){if(!xong){xong=true;el.textContent='gần '+SO_NGUOI.toLocaleString('vi-VN');}},1900);
+  themCL(20);
+}
+
+/* ═══ MÀN 7 · XẾP BUỔI 15 PHÚT + NGỌN ĐUỐC ĐẦU TIÊN ═══ */
+function suaHoi(b,i){
+  khoa('dapan7');
+  var dung=(i===1);
+  b.className='chon '+(dung?'dung':'sai');
+  document.querySelectorAll('#dapan7 .chon')[1].classList.add('dung');
+  if(dung)phaohoa(); else chonSai();
+  themCL(dung?35:20); themLai(dung?10:5);
+  document.getElementById('ph7').innerHTML=
+    '<div class="phanhoi"><div class="dau">'+(dung?'✅ Đúng thứ tự':'💡 Buổi bắt đầu bằng "chị đang bực nhất chuyện gì" mới đúng')+'</div>'+
+    '<p>Soi ba buổi theo khung 8 bước bạn đã đi suốt khóa — rút gọn còn ba nhịp:</p>'+
+    '<ul><li><strong>Buổi 1</strong> — giải thích, kể ứng dụng, bảo về tự thử: toàn lời, không có việc nào làm trong tay chị. Chị về sẽ không thử.</li>'+
+    '<li><strong>Buổi 2</strong> — <em>đánh thức</em> bằng chính nỗi bực của chị (2 phút) → <em>làm một việc thật</em> bằng giọng chị, tay chị (8 phút) → <em>tay nghề riêng + chắc chưa?</em> (5 phút). Chị ra về với 3 câu trả lời khách dùng được ngay tối nay.</li>'+
+    '<li><strong>Buổi 3</strong> — cài đặt và chỉ nút: 15 phút chị chưa làm được việc gì, chỉ nhớ có nhiều nút. Cài đặt nên làm trước buổi, hoặc nhờ con chị.</li></ul>'+
+    '<p>Buổi 2 chính là ba chặng đầu của khóa này nén lại: đánh thức, làm việc thật, giữ giọng và kiểm lại. <strong>Bạn đã có kịch bản rồi — bạn vừa đi qua nó.</strong></p>'+
+    '<span class="thuong">+'+(dung?35:20)+' châu lộc</span></div>';
+  document.getElementById('loi-rieng').hidden=false;
+}
+var LOI={
+  me:{ten:'Thắp cho bố mẹ già',
+    viec:'Tuần này, về thăm hoặc gọi video. <strong>Đừng nhắc chữ AI.</strong> Hỏi: "Mẹ đang muốn làm gì mà chưa làm được?" (nhắn cho cháu, xem lại bài hát cũ, đọc tờ thuốc). Mở ChatGPT hoặc Gemini trên điện thoại mẹ, chỉ đúng một nút: micro. Mẹ nói bằng giọng mẹ. Xong việc đó thì dừng — lần sau mới thêm. Câu mẫu dưới đây để bạn nhờ AI soạn tờ giấy dán cạnh điện thoại cho mẹ.',
+    mau:'Bạn là người soạn tờ hướng dẫn cho người lớn tuổi. Mẹ tôi [70 tuổi], mắt kém, chưa từng dùng AI, hay nói "tao già rồi". Soạn một tờ giấy dán cạnh điện thoại, chữ to, tối đa 4 dòng, lời rất đơn giản: (1) mở ứng dụng [tên ứng dụng] bằng cách nào; (2) bấm nút micro ở đâu; (3) nói gì — ví dụ "[đọc giúp tôi tờ thuốc này]"; (4) nếu là chuyện tiền hay thuốc thì gọi cho [tên con] số [số] trước khi làm theo. Không dùng từ "AI", "trí tuệ nhân tạo", "ứng dụng".'},
+  nhom:{ten:'Thắp cho nhóm Zalo bán hàng',
+    viec:'Tuần này, <strong>chỉ cho một chị trong nhóm trước</strong>, ngồi cạnh, làm xong một việc thật (soạn 3 câu trả lời khách, hoặc đọc hóa đơn thành bảng). Rồi mới đăng vào nhóm — không đăng lời khuyên, đăng <em>chuyện chị đó vừa làm được</em>, kèm câu mẫu. Người trong nhóm tin chuyện thật của người cùng chợ hơn mọi bài giảng. Câu mẫu dưới đây để nhờ AI soạn bài đăng nhóm đó.',
+    mau:'Bạn là người viết bài cho nhóm Zalo của những người bán hàng nhỏ, giọng thân tình như đang kể chuyện ở chợ. Hôm nay tôi vừa ngồi chỉ cho [chị Lan bán rau] dùng AI để [soạn 3 câu trả lời khi khách nhắn hỏi giá], chị làm được trong [10 phút], bằng cách bấm micro nói. Viết một bài đăng nhóm dưới 120 chữ: kể chuyện đó thật ngắn, dán đúng câu chị Lan đã nói vào micro để ai cũng làm theo được, kết bằng một câu mời: ai muốn thử thì nhắn tôi, tôi ngồi cùng 15 phút. Không dùng chữ "công nghệ", "trí tuệ nhân tạo".'},
+  dn:{ten:'Thắp cho đồng nghiệp, phụ huynh cùng lớp',
+    viec:'Tuần này, chọn một người ngang mình đang dán nguyên bài AI viết hoặc đang sợ không dám dùng. Rủ uống nước 15 phút. <strong>Mở đầu bằng chuyện mình</strong>: "hồi đầu chị cũng sợ, việc đầu tiên chị làm được là...". Rồi cùng làm một việc họ đang cần — tóm tắt một thông báo dài, soạn một email khó. Kết bằng "chắc chưa?". Câu mẫu dưới đây để nhờ AI soạn kịch bản 15 phút cho đúng người đó.',
+    mau:'Bạn là người soạn kịch bản cho một buổi chỉ dẫn 15 phút, một kèm một, không dùng thuật ngữ. Tôi sẽ ngồi với [chị Hoa, phụ huynh cùng lớp con tôi], chị đang [sợ AI, chưa dám thử] và đang bực nhất chuyện [đọc tin nhắn nhóm lớp cả tuần]. Soạn kịch bản 3 nhịp: (1) 2 phút — câu hỏi mở đầu về đúng nỗi bực đó; (2) 8 phút — cùng làm việc đó bằng [ChatGPT], tay chị Hoa cầm máy, ghi rõ câu chị sẽ nói vào micro; (3) 5 phút — chị đọc lại kết quả, sửa một chữ cho giống chị, và tôi hỏi "chắc chưa?" ở chỗ nào. Kết bằng một câu để chị Hoa tự làm lại vào tuần sau.'},
+  con:{ten:'Thắp cho con lớn — để con chỉ lại cho ông bà',
+    viec:'Tuần này, giao cho con (cấp 2, cấp 3) một nhiệm vụ thật: <strong>chỉ cho ông bà một việc bằng micro</strong>. Trước đó, bạn ngồi với con 15 phút, đi qua ba bước và ba luật chung nhà (chặng 3, chặng 5). Con làm thầy của ông bà, bạn làm người hỏi "chắc chưa?" của cả hai. Đuốc đi qua ba đời trong một tuần. Câu mẫu dưới đây để con nhờ AI soạn tờ hướng dẫn cho ông bà bằng lời của con.',
+    mau:'Tôi là học sinh [lớp 8], sắp chỉ cho [bà ngoại, 68 tuổi] dùng [Gemini] bằng giọng nói để [nghe lại bài hát bà thích và hỏi cách nấu món cũ]. Soạn giúp tôi: (1) tờ hướng dẫn 4 dòng chữ to cho bà, lời của một đứa cháu nói với bà, không từ chuyên môn; (2) ba luật tôi phải nhắc bà: chuyện tiền thì gọi cho mẹ, không tin ngay điều máy nói, không đọc số tài khoản cho máy; (3) một câu tôi nên nói với bà nếu bà bảo "bà già rồi".'}
+};
+function loi(b,k){
+  khoa('dapan7b'); b.classList.add('picked');
+  S.loi=k; luu(); themCL(30); themLai(10); phaohoa();
+  var L=LOI[k];
+  document.getElementById('ph7b').innerHTML=
+    '<div class="phanhoi"><div class="dau">🎁 '+L.ten+'</div>'+
+    '<p>'+L.viec+'</p>'+
+    '<p><strong>Câu mẫu của bạn:</strong></p><div class="mau" id="mau-hoi">'+L.mau+'</div>'+
+    '<button class="btn phu" onclick="chepMau(this)">Chép câu mẫu</button>'+
+    '<span class="thuong">+30 châu lộc · lối riêng đã mở</span></div>'+
+    '<div class="hang"><button class="btn" onclick="ketChang()">Kết khóa →</button></div>';
+}
+
+/* ═══ MÀN 8 · KẾT KHÓA ═══ */
+function ketChang(){
+  keu('huy');
+  sang(8); themCL(50); datLai(100); phaohoa();
+  var L=LOI[S.loi]||LOI.me;
+  document.getElementById('viec-rieng').innerHTML=L.viec+'<br><br><strong>Câu mẫu của bạn:</strong><br><span class="nho" style="white-space:pre-wrap">'+L.mau+'</span>';
+  var t=document.getElementById('tui-ket'), s='';
+  for(var j=0;j<4;j++)s+='<div class="ngoc">💎</div>';
+  t.innerHTML=s;
+  capNhatTK();
+  setTimeout(phaohoa,700); setTimeout(phaohoa,1500);
+}
+</script>
+</body>
+</html>

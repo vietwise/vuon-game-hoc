@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ngôi Nhà Của 7 Món Quà · Level 8 · Phòng Thí · Tặng một không gian</title>
+<!-- NGÔI NHÀ CỦA 7 MÓN QUÀ · 7 CÁCH TRAO ĐI · 9 LEVEL. Khung giao diện lấy nguyên từ mẫu Cổng Khởi Hành (We Are One, Octalysis, 14/09/2026). Sinh bởi build_9level.py, không sửa tay file này; sửa 9level.body.html. -->
+<!-- Be Vietnam Pro thay cho Lato: Lato KHÔNG có bộ dấu tiếng Việt trên Google Fonts,
+     gặp "ậ/ụ/ữ" trình duyệt phải mượn font hệ thống nên dấu lệch và chữ so le. -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Be+Vietnam+Pro:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* ── FONT NHÚNG THẲNG: Be Vietnam Pro, không phụ thuộc mạng hay máy ── */
+@font-face{font-family:'BVP';font-style:normal;font-weight:400;font-display:swap;
+src:url(../../tep/f1ab404ea60c33fa.woff2) format('woff2');
+unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'BVP';font-style:normal;font-weight:400;font-display:swap;
+src:url(../../tep/312fd8b5df050590.woff2) format('woff2');
+unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'BVP';font-style:normal;font-weight:700;font-display:swap;
+src:url(../../tep/d2679bb511c420a3.woff2) format('woff2');
+unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'BVP';font-style:normal;font-weight:700;font-display:swap;
+src:url(../../tep/a60e689cb4455252.woff2) format('woff2');
+unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --tim:#701f5a; --tim-sang:#aa369e; --xanh:#3f6f6a;
+  --vang:#eec459; --vang-ruc:#f5c70f; --nga:#f5f1e8;
+  --muc:#3a2c38;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#4d1340 0%,var(--tim) 45%,#5c1a52 100%);
+  font-family:'BVP','Segoe UI',-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--nga);min-height:100vh}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 60px}
+
+/* ── THANH TRẠNG THÁI: điểm châu lộc, túi ngọc, ngọn lửa ── */
+.hud{position:sticky;top:0;z-index:50;background:rgba(61,16,52,.93);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(238,196,89,.28);padding:9px 16px;margin:0 -16px 18px}
+.hud-row{display:flex;gap:10px;align-items:center;justify-content:space-between;max-width:648px;margin:0 auto}
+.hud-logo-wrap{display:flex;justify-content:center;margin-bottom:6px}
+.hud-logo{height:20px;width:auto;display:block}
+.hud-item{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;letter-spacing:.3px}
+.hud-item .num{font-family:'Playfair Display','BVP','Segoe UI',Cambria,Georgia,serif;font-size:17px;color:var(--vang-ruc);
+  transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.hud-item .num.pop{transform:scale(1.55)}
+.nut-am{background:none;border:none;color:var(--vang);font-size:15px;cursor:pointer;padding:2px 4px;line-height:1;opacity:.8}
+.nut-am:hover{opacity:1}
+.flame-bar{flex:1;max-width:110px;height:7px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+.flame-fill{height:100%;width:30%;border-radius:99px;
+  background:linear-gradient(90deg,var(--xanh),var(--vang),var(--vang-ruc));transition:width .8s ease}
+
+/* ── THANH 5 CHẶNG ── */
+.pway{display:flex;gap:5px;margin:0 0 22px}
+.pway div{flex:1;text-align:center;font-size:9.5px;letter-spacing:.6px;text-transform:uppercase;
+  color:rgba(245,241,232,.42);padding:7px 2px 6px;border-top:2px solid rgba(245,241,232,.18);font-weight:700}
+.pway div.on{color:var(--vang-ruc);border-top-color:var(--vang-ruc)}
+.pway div.done{color:rgba(238,196,89,.62);border-top-color:rgba(238,196,89,.45)}
+
+/* ── MÀN ── */
+.man{animation:vao .5s ease}
+@keyframes vao{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;background:rgba(238,196,89,.14);border:1px solid rgba(238,196,89,.4);
+  color:var(--vang);font-size:10.5px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;
+  padding:5px 12px;border-radius:99px;margin-bottom:14px}
+h1{font-family:'Playfair Display','BVP','Segoe UI',Cambria,Georgia,serif;font-size:clamp(27px,6.4vw,40px);line-height:1.16;margin:0 0 14px;font-weight:900}
+h2{font-family:'Playfair Display','BVP','Segoe UI',Cambria,Georgia,serif;font-size:clamp(22px,4.8vw,29px);line-height:1.24;margin:0 0 13px;font-weight:700}
+p{font-size:16px;line-height:1.72;margin:0 0 15px;color:rgba(245,241,232,.93)}
+.nho{font-size:14px;color:rgba(245,241,232,.66);line-height:1.62}
+em.hl{font-style:normal;color:var(--vang-ruc);font-weight:700}
+
+/* ── NÚT ── */
+.btn{display:inline-block;background:var(--vang-ruc);color:var(--tim);border:none;
+  font-family:'BVP','Segoe UI',-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;font-size:16px;font-weight:900;letter-spacing:.3px;
+  padding:15px 30px;border-radius:11px;cursor:pointer;margin-top:8px;
+  box-shadow:0 5px 0 #c9a20c;transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #c9a20c}
+.btn.phu{background:transparent;color:var(--vang);border:1.5px solid rgba(238,196,89,.5);
+  box-shadow:none;font-size:14px;padding:11px 20px;font-weight:700}
+.btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:0 5px 0 #c9a20c}
+.hang{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+
+/* ── LỰA CHỌN ── */
+.chon{display:block;width:100%;text-align:left;background:rgba(245,241,232,.07);
+  border:1.5px solid rgba(245,241,232,.2);color:var(--nga);font-family:'BVP','Segoe UI',-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;
+  font-size:15.5px;line-height:1.55;padding:15px 17px;border-radius:11px;margin-bottom:10px;
+  cursor:pointer;transition:.18s}
+.chon:hover:not(:disabled){background:rgba(245,241,232,.13);border-color:rgba(238,196,89,.55);transform:translateX(3px)}
+.chon:disabled{cursor:default}
+.chon.dung{background:rgba(63,111,106,.42);border-color:#6fd8a8}
+.chon.sai{background:rgba(120,30,60,.34);border-color:rgba(255,255,255,.24);opacity:.62}
+.chon.picked{background:rgba(238,196,89,.18);border-color:var(--vang)}
+
+/* ── PHẢN HỒI (học ngay trong game) ── */
+.phanhoi{background:rgba(245,241,232,.96);color:var(--muc);border-radius:13px;
+  padding:19px 20px;margin-top:14px;animation:vao .4s ease;border-left:5px solid var(--vang-ruc)}
+.phanhoi .dau{font-family:'Playfair Display','BVP','Segoe UI',Cambria,Georgia,serif;font-size:17px;font-weight:700;
+  color:var(--tim);margin-bottom:9px;display:flex;align-items:center;gap:8px}
+.phanhoi p{color:var(--muc);font-size:15px;line-height:1.68;margin:0 0 11px}
+.phanhoi p:last-child{margin-bottom:0}
+.phanhoi .thuong{display:inline-block;background:var(--tim);color:var(--vang-ruc);
+  font-size:12px;font-weight:900;letter-spacing:.6px;padding:5px 12px;border-radius:99px;margin-top:5px}
+
+/* ── 4 LÁ BÀI ÚP ── */
+.bai-luoi{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
+.bai{position:relative;aspect-ratio:1/1.5;min-height:236px;perspective:900px;cursor:pointer;background:none;border:none;padding:0}
+.bai-trong{position:relative;width:100%;height:100%;transition:transform .65s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.bai.lat .bai-trong{transform:rotateY(180deg)}
+.mat{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;padding:13px;text-align:center}
+.mat-truoc{background:linear-gradient(150deg,var(--tim-sang),var(--tim));
+  border:2px solid rgba(238,196,89,.45);gap:9px}
+.mat-truoc .hoa{font-size:34px;opacity:.92}
+.mat-truoc .nhan{font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--vang);font-weight:900}
+.mat-sau{background:var(--nga);color:var(--muc);transform:rotateY(180deg);
+  border:2px solid var(--vang-ruc);justify-content:flex-start;gap:7px;overflow:auto;padding:14px 12px}
+.mat-sau .bieu{font-size:26px;margin-top:2px;flex:none}
+.mat-sau .ten{font-family:'Playfair Display','BVP','Segoe UI',Cambria,Georgia,serif;font-size:15px;font-weight:700;color:var(--tim);line-height:1.2;flex:none}
+.mat-sau .mo{font-size:12px;line-height:1.5;color:#5a4a56}
+.bai.lat{cursor:default}
+
+/* ── TÚI CHÂU NGỌC ── */
+.tui{display:flex;gap:7px;justify-content:center;margin:16px 0 4px;min-height:34px;flex-wrap:wrap}
+.ngoc{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:15px;background:radial-gradient(circle at 32% 28%,#fff6cf,var(--vang-ruc) 58%,#c9920b);
+  box-shadow:0 0 14px rgba(245,199,15,.5);animation:roi .55s cubic-bezier(.3,1.5,.5,1)}
+.ngoc.trong{background:rgba(255,255,255,.07);box-shadow:none;border:1.5px dashed rgba(238,196,89,.3)}
+@keyframes roi{from{opacity:0;transform:translateY(-22px) scale(.3)}to{opacity:1;transform:none}}
+
+/* ── HỘP TRÍCH DẪN / HỒ SƠ ── */
+.hop{background:rgba(63,111,106,.24);border:1px solid rgba(238,196,89,.3);
+  border-radius:13px;padding:18px 19px;margin:16px 0}
+.hop .nhan-hop{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--vang);font-weight:900;margin-bottom:9px}
+.trich{font-family:'Playfair Display','BVP','Segoe UI',Cambria,Georgia,serif;font-size:19px;line-height:1.5;color:var(--vang);
+  font-style:italic;border-left:3px solid var(--vang-ruc);padding-left:16px;margin:16px 0}
+
+/* ── SỐ NHẢY ── */
+.so-lon{font-family:'Playfair Display','BVP','Segoe UI',Cambria,Georgia,serif;font-size:clamp(40px,10vw,62px);
+  font-weight:900;color:var(--vang-ruc);line-height:1;text-align:center;margin:6px 0 4px}
+
+/* ── Ô VIẾT ── */
+textarea{width:100%;background:rgba(245,241,232,.95);border:2px solid rgba(238,196,89,.5);
+  border-radius:11px;padding:14px;font-family:'BVP','Segoe UI',-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;font-size:15.5px;
+  color:var(--muc);line-height:1.6;resize:vertical;min-height:88px}
+textarea:focus{outline:none;border-color:var(--vang-ruc)}
+
+/* ── HUY HIỆU ── */
+.huy{text-align:center;padding:26px 20px;background:radial-gradient(circle at 50% 34%,rgba(238,196,89,.24),transparent 68%);
+  border-radius:18px;margin:8px 0 4px}
+.huy .vong{width:118px;height:118px;margin:0 auto 15px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#fff4c4,var(--vang-ruc) 55%,#b8860b);
+  display:flex;align-items:center;justify-content:center;font-size:54px;
+  box-shadow:0 0 42px rgba(245,199,15,.55);animation:hien 1s cubic-bezier(.3,1.4,.5,1)}
+@keyframes hien{from{transform:scale(.2) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+.huy .ten-huy{font-family:'Playfair Display','BVP','Segoe UI',Cambria,Georgia,serif;font-size:25px;font-weight:900;color:var(--vang-ruc);margin-bottom:7px}
+
+/* ── 7 MẢNH GHÉP ── */
+.manh{display:flex;gap:6px;justify-content:center;margin:18px 0 6px}
+.manh span{width:29px;height:29px;border-radius:6px;border:1.5px solid rgba(238,196,89,.35);
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;
+  color:rgba(238,196,89,.38)}
+.manh span.co{background:var(--vang-ruc);color:var(--tim);border-color:var(--vang-ruc);
+  box-shadow:0 0 15px rgba(245,199,15,.5)}
+
+/* ── PHÁO HOA CHÚC MỪNG ── */
+.phao{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
+.hat{position:absolute;width:9px;height:9px;border-radius:2px;animation:bay 1.5s ease-out forwards}
+@keyframes bay{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(115vh) rotate(650deg)}}
+
+hr.ngan{border:none;border-top:1px solid rgba(238,196,89,.22);margin:22px 0}
+.giua{text-align:center}
+
+/* ── KÍNH PHÓNG ĐẠI (chặng 2) ── */
+.kinh{background:radial-gradient(circle at 50% 45%,rgba(170,54,158,.34),rgba(61,16,52,.6) 70%);
+  border:2px solid rgba(238,196,89,.4);border-radius:16px;padding:26px 20px;text-align:center;margin:18px 0;
+  min-height:238px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px}
+.kinh .bieu{font-size:58px;line-height:1;transition:transform .6s cubic-bezier(.3,1.3,.4,1)}
+.kinh .bieu.to{transform:scale(1.3)}
+.kinh .muc{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--vang);font-weight:900}
+.kinh .noi{font-size:15.5px;line-height:1.62;color:rgba(245,241,232,.95);max-width:430px}
+.nac-hang{display:flex;gap:5px;justify-content:center;margin:12px 0 4px}
+.nac-hang span{width:34px;height:5px;border-radius:99px;background:rgba(255,255,255,.18);transition:.3s}
+.nac-hang span.co{background:var(--vang-ruc);box-shadow:0 0 9px rgba(245,199,15,.6)}
+
+/* ── GHÉP CẶP (chặng 2) ── */
+.ghep-nhan{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--vang);
+  font-weight:900;margin:15px 0 8px}
+.ghep-hang{display:flex;gap:9px;flex-wrap:wrap}
+.the{flex:1;min-width:calc(33.33% - 6px);background:rgba(245,241,232,.08);
+  border:1.5px solid rgba(245,241,232,.22);color:var(--nga);font-family:inherit;font-size:13.5px;
+  line-height:1.4;padding:13px 11px;border-radius:11px;cursor:pointer;transition:.18s;
+  text-align:center;font-weight:700}
+.the:hover:not(:disabled){border-color:var(--vang);background:rgba(245,241,232,.14)}
+.the.chon-roi{background:rgba(238,196,89,.22);border-color:var(--vang-ruc)}
+.the.xong{background:rgba(63,111,106,.4);border-color:#6fd8a8;opacity:.72;cursor:default}
+.the.truot{animation:lac .4s}
+@keyframes lac{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.the:disabled{cursor:default}
+
+/* ── NĂM CHỮ P TRONG TỰ NHIÊN ── */
+.p-o{background:rgba(63,111,106,.2);border:1px solid rgba(238,196,89,.28);
+  border-radius:12px;margin-bottom:9px;overflow:hidden}
+.p-dau{width:100%;background:none;border:none;color:var(--vang);font-family:inherit;
+  font-size:15px;font-weight:900;text-align:left;padding:14px 16px;cursor:pointer;
+  display:flex;justify-content:space-between;gap:10px}
+.p-dau:hover{background:rgba(238,196,89,.09)}
+.p-than{padding:0 16px 15px;font-size:14.5px;line-height:1.66;color:rgba(245,241,232,.9)}
+
+/* ── NGÃ RẼ BỐN CON ĐƯỜNG (chặng 3) ── */
+.nga{display:block;width:100%;text-align:left;background:rgba(245,241,232,.07);
+  border:1.5px solid rgba(245,241,232,.2);color:var(--nga);font-family:inherit;
+  padding:15px 17px;border-radius:12px;margin-bottom:10px;cursor:pointer;transition:.18s}
+.nga:hover:not(:disabled){background:rgba(245,241,232,.13);border-color:rgba(238,196,89,.55);transform:translateX(3px)}
+.nga .nga-ten{font-size:15.5px;font-weight:900;color:var(--vang);margin-bottom:4px}
+.nga .nga-mo{font-size:13.5px;line-height:1.5;color:rgba(245,241,232,.8)}
+.nga:disabled{cursor:default;opacity:.55}
+.nga.tot{background:rgba(63,111,106,.42);border-color:#6fd8a8;opacity:1}
+.nga.kem{background:rgba(120,30,60,.3);border-color:rgba(255,255,255,.22)}
+
+/* ── BẢNG SỐ NHẢY (chặng 3) ── */
+.bang-so{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:16px 0}
+.o-so{background:rgba(63,111,106,.24);border:1px solid rgba(238,196,89,.3);
+  border-radius:12px;padding:15px 12px;text-align:center}
+.o-so .con{font-family:'Playfair Display','BVP','Segoe UI',Cambria,Georgia,serif;
+  font-size:30px;font-weight:900;color:var(--vang-ruc);line-height:1.1}
+.o-so .nhan-so{font-size:12px;line-height:1.4;color:rgba(245,241,232,.8);margin-top:5px}
+
+/* ── S.M.I.L.E. ── */
+.smile-o{display:flex;gap:12px;align-items:flex-start;background:rgba(245,241,232,.06);
+  border:1px solid rgba(238,196,89,.24);border-radius:12px;padding:14px 15px;margin-bottom:9px;
+  cursor:pointer;transition:.18s}
+.smile-o:hover{background:rgba(245,241,232,.11);border-color:rgba(238,196,89,.5)}
+.smile-o .chu{font-family:'Playfair Display','Cambria',serif;font-size:30px;font-weight:900;
+  color:var(--vang-ruc);line-height:1;width:30px;flex:none;text-align:center}
+.smile-o .noi-dung{flex:1}
+.smile-o .tieu{font-size:14.5px;font-weight:900;color:var(--vang);margin-bottom:3px}
+.smile-o .phut{font-size:11px;color:rgba(245,241,232,.55);margin-bottom:5px}
+.smile-o .than-s{font-size:14px;line-height:1.6;color:rgba(245,241,232,.9)}
+.smile-o.mo{background:rgba(63,111,106,.3);border-color:rgba(111,216,168,.5)}
+
+/* ── GƯƠNG THẦN 6 LỚP (chặng 4) ── */
+.guong-vien{background:radial-gradient(circle at 50% 38%,rgba(238,196,89,.2),rgba(61,16,52,.55) 72%);
+  border:2px solid rgba(238,196,89,.45);border-radius:18px;padding:24px 20px;text-align:center;
+  margin:18px 0;min-height:250px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:11px}
+.guong-vien .lop-so{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;
+  color:var(--vang);font-weight:900}
+.guong-vien .lop-ten{font-family:'Playfair Display','Cambria',serif;font-size:22px;
+  font-weight:900;color:var(--vang-ruc);line-height:1.25}
+.guong-vien .lop-noi{font-size:15px;line-height:1.66;color:rgba(245,241,232,.94);max-width:440px}
+.guong-cham{display:flex;gap:6px;justify-content:center;margin:12px 0 2px}
+.guong-cham span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.2);transition:.3s}
+.guong-cham span.co{background:var(--vang-ruc);box-shadow:0 0 9px rgba(245,199,15,.6)}
+
+/* ── HỢP NHẤT HAI THÀNH MỘT (chặng 4) ── */
+.hn-khung{display:flex;align-items:center;justify-content:center;gap:16px;
+  margin:22px 0;min-height:130px;flex-wrap:wrap}
+.hn-vong{width:88px;height:88px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:30px;transition:all .9s cubic-bezier(.4,.1,.3,1);flex:none}
+.hn-a{background:radial-gradient(circle at 34% 30%,#ffd9f2,var(--tim-sang));box-shadow:0 0 22px rgba(170,54,158,.5)}
+.hn-b{background:radial-gradient(circle at 34% 30%,#cfeee8,var(--xanh));box-shadow:0 0 22px rgba(63,111,106,.5)}
+.hn-khung.gop .hn-a{transform:translateX(52px) scale(.82)}
+.hn-khung.gop .hn-b{transform:translateX(-52px) scale(.82)}
+.hn-moi{width:0;height:0;opacity:0;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#fff6cf,var(--vang-ruc) 58%,#c9920b);
+  display:flex;align-items:center;justify-content:center;font-size:0;
+  box-shadow:0 0 42px rgba(245,199,15,.6);transition:all .8s cubic-bezier(.3,1.4,.5,1)}
+.hn-moi.hien{width:112px;height:112px;opacity:1;font-size:44px}
+
+/* ── NGƯỜI CỦA BẠN (chặng 4) ── */
+.nguoi-o{background:rgba(238,196,89,.12);border:1.5px solid rgba(238,196,89,.45);
+  border-radius:12px;padding:14px 16px;margin:14px 0;font-size:15.5px;line-height:1.6}
+.nguoi-o strong{color:var(--vang-ruc)}
+
+/* ── MÁY ĐỔI NGÔN NGỮ (chặng 5) ── */
+.may{background:rgba(245,241,232,.06);border:2px solid rgba(238,196,89,.35);
+  border-radius:16px;padding:20px 18px;margin:18px 0}
+.cau-cu{background:rgba(120,30,60,.28);border-left:4px solid rgba(255,120,140,.6);
+  border-radius:0 10px 10px 0;padding:13px 15px;font-size:15.5px;line-height:1.55;
+  color:rgba(245,241,232,.92);font-style:italic}
+.mui-ten{text-align:center;font-size:22px;color:var(--vang);margin:11px 0;
+  transition:transform .4s}
+.mui-ten.quay{transform:rotate(180deg) scale(1.2)}
+.cau-moi{background:rgba(63,111,106,.4);border-left:4px solid #6fd8a8;
+  border-radius:0 10px 10px 0;padding:13px 15px;font-size:15.5px;line-height:1.55;
+  color:var(--nga);font-weight:700;animation:vao .45s ease}
+.may-dem{text-align:center;font-size:12px;color:rgba(245,241,232,.6);margin-top:12px}
+
+/* ── BA LĂNG KÍNH (chặng 5) ── */
+.lk-o{background:rgba(63,111,106,.2);border:1px solid rgba(238,196,89,.28);
+  border-radius:12px;margin-bottom:9px;overflow:hidden}
+.lk-dau{width:100%;background:none;border:none;color:var(--vang);font-family:inherit;
+  font-size:15px;font-weight:900;text-align:left;padding:14px 16px;cursor:pointer;
+  display:flex;justify-content:space-between;gap:10px}
+.lk-dau:hover{background:rgba(238,196,89,.09)}
+.lk-than{padding:0 16px 15px;font-size:14.5px;line-height:1.66;color:rgba(245,241,232,.9)}
+
+/* ── ĐỒNG HỒ THỜI GIAN (chặng 5) ── */
+.dh{text-align:center;margin:20px 0}
+.dh-vong{width:120px;height:120px;margin:0 auto 14px;border-radius:50%;
+  border:3px solid rgba(238,196,89,.45);display:flex;align-items:center;
+  justify-content:center;font-size:50px;
+  background:radial-gradient(circle at 50% 40%,rgba(238,196,89,.2),transparent 70%)}
+
+/* ── MÁY KỂ CHUYỆN BẰNG SỐ (chặng 6) ── */
+.xay{background:rgba(245,241,232,.96);color:var(--muc);border-radius:13px;
+  padding:19px 20px;margin:16px 0;min-height:96px;font-size:15.5px;line-height:1.75}
+.xay .khoi{display:inline;transition:.3s}
+.xay .khoi.moi{background:rgba(245,199,15,.42);border-radius:4px;padding:1px 3px}
+.xay .nhan-khoi{font-size:10.5px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;
+  color:var(--tim-sang);vertical-align:super;margin-left:2px}
+.manh-nut{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.manh-nut button{flex:1;min-width:calc(50% - 4px);background:rgba(245,241,232,.08);
+  border:1.5px solid rgba(245,241,232,.24);color:var(--nga);font-family:inherit;
+  font-size:13.5px;font-weight:700;padding:13px 10px;border-radius:11px;cursor:pointer;transition:.18s}
+.manh-nut button:hover:not(:disabled){border-color:var(--vang);background:rgba(245,241,232,.15)}
+.manh-nut button:disabled{opacity:.45;cursor:default;background:rgba(63,111,106,.36);border-color:#6fd8a8}
+
+/* ── HAI CHIẾC LÁ (chặng 6) ── */
+.cay{position:relative;height:210px;margin:18px 0;
+  background:radial-gradient(ellipse at 50% 34%,rgba(63,111,106,.3),transparent 68%)}
+.la{position:absolute;font-size:38px;transition:all 1.5s cubic-bezier(.4,.1,.3,1)}
+.la-t{left:12%;top:16%}
+.la-p{right:12%;top:16%}
+.cay.rung .la-t{left:41%;top:70%;transform:rotate(-380deg)}
+.cay.rung .la-p{right:41%;top:70%;transform:rotate(380deg)}
+.than-cay{position:absolute;left:50%;top:28%;transform:translateX(-50%);
+  font-size:52px;opacity:.55}
+.coi{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);
+  font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--vang);
+  font-weight:900;opacity:0;transition:opacity .8s .9s}
+.cay.rung .coi{opacity:1}
+
+/* ── DÒNG MÁU / DÒNG TIỀN (chặng 7) ── */
+.mach{background:rgba(61,16,52,.5);border:2px solid rgba(238,196,89,.35);
+  border-radius:16px;padding:20px 18px;margin:18px 0}
+.te-bao{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.tb{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:19px;transition:all .7s;
+  background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2)}
+.tb.day{background:radial-gradient(circle at 34% 30%,#ff9fb8,#c2185b);border-color:#ff6f91;
+  box-shadow:0 0 14px rgba(194,24,91,.55)}
+.tb.doi{background:rgba(80,80,90,.35);border-color:rgba(255,255,255,.14);opacity:.5}
+.mach-chu{text-align:center;font-size:14.5px;line-height:1.65;color:rgba(245,241,232,.9);margin-top:12px;min-height:46px}
+
+/* ── BỨC TRANH 7 MẢNH (chặng 7) ── */
+.tranh{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:20px 0}
+.tranh .o{aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:3px;font-size:22px;
+  background:rgba(255,255,255,.06);border:1.5px dashed rgba(238,196,89,.3);
+  color:rgba(238,196,89,.35);transition:all .5s}
+.tranh .o .nh{font-size:9px;letter-spacing:.4px;text-transform:uppercase;font-weight:900;line-height:1.1;text-align:center}
+.tranh .o.co{background:linear-gradient(145deg,var(--tim-sang),var(--tim));
+  border:1.5px solid var(--vang-ruc);color:var(--vang-ruc);
+  box-shadow:0 0 16px rgba(245,199,15,.35);animation:hien .6s cubic-bezier(.3,1.4,.5,1)}
+.tranh-cuoi{grid-column:1/-1;aspect-ratio:auto !important;padding:20px 14px;
+  background:radial-gradient(circle at 50% 40%,rgba(238,196,89,.28),rgba(112,31,90,.6) 70%) !important;
+  border:2px solid var(--vang-ruc) !important;border-radius:14px;text-align:center}
+.tranh-cuoi .lon{font-family:'Playfair Display','Cambria',serif;font-size:clamp(22px,5.5vw,30px);
+  font-weight:900;color:var(--vang-ruc);line-height:1.3}
+
+/* ── CỔNG: thanh 7 câu ── */
+.cau-thanh{display:flex;gap:5px;margin:0 0 22px}
+.cau-thanh span{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.16);transition:.35s}
+.cau-thanh span.co{background:var(--vang-ruc);box-shadow:0 0 8px rgba(245,199,15,.5)}
+.cau-so{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--vang);
+  font-weight:900;margin-bottom:12px}
+.diem-lon{font-family:'Playfair Display','BVP','Segoe UI',Cambria,Georgia,serif;
+  font-size:clamp(52px,13vw,84px);font-weight:900;color:var(--vang-ruc);line-height:1;text-align:center}
+.so-sanh{display:flex;gap:14px;align-items:center;justify-content:center;margin:20px 0}
+.ss-o{flex:1;text-align:center;background:rgba(245,241,232,.07);border:1px solid rgba(238,196,89,.3);
+  border-radius:13px;padding:16px 10px}
+.ss-o .ss-n{font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--vang);font-weight:900;margin-bottom:7px}
+.ss-o .ss-s{font-family:'Playfair Display','BVP','Segoe UI',Cambria,Georgia,serif;font-size:36px;font-weight:900;color:var(--nga);line-height:1}
+.ss-o.sau .ss-s{color:var(--vang-ruc)}
+.ss-mui{font-size:26px;color:var(--vang);flex:none}
+
+/* ── NHÂN VẬT DẪN ĐƯỜNG ── */
+.nv-thoai{display:flex;gap:13px;align-items:flex-start;margin:18px 0;
+  background:rgba(245,241,232,.07);border:1.5px solid rgba(238,196,89,.32);
+  border-radius:16px;padding:15px 16px 15px 13px}
+.nv-thoai .nv{width:78px;height:78px;flex:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+.nv-thoai .loi{flex:1;font-size:15px;line-height:1.68;color:rgba(245,241,232,.95);padding-top:4px}
+.nv-thoai .loi strong{color:var(--vang-ruc)}
+.nv-to{width:150px;height:150px;margin:0 auto 6px;display:block;
+  filter:drop-shadow(0 5px 14px rgba(0,0,0,.4));animation:nvvao .7s cubic-bezier(.3,1.4,.5,1)}
+@keyframes nvvao{from{opacity:0;transform:translateY(18px) scale(.85)}to{opacity:1;transform:none}}
+/* nhân vật ló ra ở mọi hộp phản hồi — dẫn dắt xuyên suốt */
+  background-image:url(../../tep/35e2860dfad84184.png);background-size:contain;
+
+
+
+/* bìa lá bài: một hình duy nhất, cô bé cầm dấu hỏi */
+.mat-truoc .nv-bia{width:96px;height:96px;filter:drop-shadow(0 3px 9px rgba(0,0,0,.4))}
+
+/* ── NĂM TƯ THẾ NHÂN VẬT DẪN ĐƯỜNG ── */
+.nv-ngoc,.nv-hoi,.nv-guong,.nv-cup,.nv-duoc{background-size:contain;background-repeat:no-repeat;background-position:center}
+.nv-ngoc{background-image:url(../../tep/f2364c445c5520ef.png)}
+.nv-hoi{background-image:url(../../tep/d8a244fe9b11e540.png)}
+.nv-guong{background-image:url(../../tep/fe19cd5494278f38.png)}
+.nv-cup{background-image:url(../../tep/ec6b2a6c3f7d67e9.png)}
+.nv-duoc{background-image:url(../../tep/6288a39b3b758785.png)}
+/* nhân vật ló ra ở mọi hộp phản hồi */
+.phanhoi{position:relative;padding-left:64px}
+.phanhoi::before{content:'';position:absolute;left:8px;top:14px;width:46px;height:46px;background-size:contain;background-repeat:no-repeat;background-position:center;background-image:url(../../tep/198dcf6a734fc51e.png)}
+/* bìa lá bài: chỉ một hình, cô bé cầm dấu hỏi */
+.mat-truoc .nv-bia{width:64%;aspect-ratio:1;min-width:104px;filter:drop-shadow(0 4px 11px rgba(0,0,0,.4))}
+.mat-truoc .nhan{display:none}
+
+/* ── BỐN PHẨM CHẤT (huy hiệu tầng hai) ── */
+.pc-nhan{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--vang);
+  font-weight:900;margin:20px 0 10px;text-align:center}
+.pc-luoi{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:6px}
+.pc-o{background:rgba(255,255,255,.05);border:1.5px dashed rgba(238,196,89,.28);
+  border-radius:13px;padding:13px 11px;text-align:center;transition:.4s}
+.pc-o .pc-bt{font-size:26px;line-height:1;filter:grayscale(1);opacity:.34;transition:.4s}
+.pc-o .pc-ten{font-family:'Playfair Display','BVP','Segoe UI',Cambria,Georgia,serif;
+  font-size:15.5px;font-weight:700;color:rgba(245,241,232,.42);margin:5px 0 4px;transition:.4s}
+.pc-o .pc-mo{font-size:11.8px;line-height:1.5;color:rgba(245,241,232,.4)}
+.pc-o.co{background:radial-gradient(circle at 50% 24%,rgba(238,196,89,.22),rgba(112,31,90,.42) 72%);
+  border:1.5px solid var(--vang-ruc);box-shadow:0 0 16px rgba(245,199,15,.22)}
+.pc-o.co .pc-bt{filter:none;opacity:1}
+.pc-o .pc-bt .gem{width:46px;height:auto;display:block;margin:0 auto}
+.pc-o.co .pc-ten{color:var(--vang-ruc)}
+.pc-o.co .pc-mo{color:rgba(245,241,232,.9)}
+</style>
+</style>
+<!-- ══ NGÔI NHÀ CỦA 7 MÓN QUÀ · 7 CÁCH TRAO ĐI · 9 LEVEL ══
+  Phần thân trang (HTML + JS). Phần <head> (font BVP base64, sprite nhân vật, CSS) lấy nguyên từ mẫu
+  "Game Hoa V2 - Cong Khoi Hanh (Pre-Test).html" của khóa We Are One bằng build_9level.py.
+  Cấu trúc: Cổng Khởi Hành (9 câu đoán, không lộ đáp án) → Bản đồ ngôi nhà → 9 Level
+  (Triệu tập · Hai câu chuyện (lá bài úp) · Câu đố · Đoán Thí · Soi gương + ô viết · Kết Level)
+  → Cổng Về (9 câu, có giải thích, so sánh trước/sau, câu đố cuối). Nội dung do chị Hồng đưa 01/10/2026. -->
+<style>
+/* ── NGÔI NHÀ 9 PHẦN (mảnh ghép) ── */
+.nha{display:grid;grid-template-columns:34px 1fr 1fr 1fr 34px;grid-template-rows:auto;gap:6px;margin:18px 0 8px}
+.nha .o{border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:20px;background:rgba(255,255,255,.06);border:1.5px dashed rgba(238,196,89,.3);color:rgba(238,196,89,.35);
+  transition:all .5s;min-height:62px;padding:6px 2px;text-align:center}
+.nha .o .nh{font-size:9px;letter-spacing:.3px;text-transform:uppercase;font-weight:900;line-height:1.1}
+.nha .o.co{background:linear-gradient(145deg,var(--tim-sang),var(--tim));border:1.5px solid var(--vang-ruc);
+  color:var(--vang-ruc);box-shadow:0 0 16px rgba(245,199,15,.35)}
+.nha .o.moi{animation:hien .6s cubic-bezier(.3,1.4,.5,1)}
+.nha .mai{grid-column:1/-1;min-height:48px;border-radius:14px 14px 6px 6px}
+.nha .cot{grid-row:span 3;writing-mode:vertical-rl;transform:rotate(180deg);font-size:14px}
+.nha .cot .nh{font-size:8.5px;letter-spacing:.6px}
+.nha .nen{grid-column:1/-1;min-height:44px}
+.nha .tam.co{background:radial-gradient(circle at 50% 40%,rgba(238,196,89,.45),var(--tim) 75%)}
+/* ── BẢN ĐỒ LEVEL ── */
+.lv{display:flex;gap:12px;align-items:center;background:rgba(245,241,232,.06);border:1.5px solid rgba(238,196,89,.22);
+  border-radius:13px;padding:12px 14px;margin-bottom:9px;cursor:pointer;transition:.18s;text-align:left;width:100%;color:var(--nga);font-family:inherit}
+.lv:hover:not(:disabled){background:rgba(245,241,232,.12);border-color:rgba(238,196,89,.55);transform:translateX(3px)}
+.lv:disabled{cursor:default;opacity:.5}
+.lv .so{font-family:'Playfair Display','BVP',Cambria,Georgia,serif;font-size:22px;font-weight:900;color:var(--vang-ruc);width:34px;flex:none;text-align:center}
+.lv .lv-t{flex:1}
+.lv .lv-ten{font-size:15.5px;font-weight:900;color:var(--vang)}
+.lv .lv-mo{font-size:13px;color:rgba(245,241,232,.72);line-height:1.45}
+.lv .lv-tt{font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:900;color:rgba(238,196,89,.6);flex:none}
+.lv.xong{border-color:rgba(111,216,168,.5);background:rgba(63,111,106,.22)}
+.lv.xong .lv-tt{color:#6fd8a8}
+.lv.sap .lv-tt{color:var(--vang-ruc)}
+/* ── CÂU CHUYỆN MỞ RA DƯỚI LÁ BÀI ── */
+.chuyen{background:rgba(245,241,232,.96);color:var(--muc);border-radius:13px;padding:18px 20px;margin:12px 0;animation:vao .4s ease;border-left:5px solid var(--tim-sang)}
+.chuyen .ten{font-family:'Playfair Display','BVP',Cambria,Georgia,serif;font-size:17px;font-weight:700;color:var(--tim);margin-bottom:8px}
+.chuyen p{color:var(--muc);font-size:15px;line-height:1.7;margin:0 0 9px}
+.chuyen p:last-child{margin-bottom:0}
+.chuyen .ket{font-family:'Playfair Display','BVP',Cambria,Georgia,serif;font-style:italic;color:var(--tim-sang);font-size:15.5px}
+.bang7{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+.bang7 td{padding:8px 10px;border-bottom:1px solid rgba(238,196,89,.2);vertical-align:top;line-height:1.5}
+.bang7 td:first-child{font-weight:900;color:var(--vang);white-space:nowrap;width:70px}
+/* ── LỌ TÌNH THƯƠNG (màn kết) ── */
+.lo-khung{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.lo{position:relative;width:112px;height:150px;border:3px solid rgba(238,196,89,.6);border-top-width:8px;border-radius:14px 14px 30px 30px;background:rgba(245,241,232,.06);overflow:hidden;flex:none}
+.lo::before{content:'';position:absolute;left:18px;right:18px;top:-18px;height:14px;border:3px solid rgba(238,196,89,.6);border-bottom:none;border-radius:8px 8px 0 0}
+.lo-day{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,rgba(245,199,15,.55),#c2185b);transition:height .9s cubic-bezier(.3,1.2,.5,1)}
+.lo-tim{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+.lo-so{text-align:center;font-family:'Playfair Display','BVP',Cambria,Georgia,serif;font-size:22px;font-weight:900;color:var(--vang-ruc);margin-top:6px}
+.lo-nut{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.lo-nut .btn{margin-top:0}
+.lo-roi{position:absolute;left:50%;top:-10px;font-size:22px;animation:loroi .9s ease-in forwards}
+@keyframes loroi{from{transform:translate(-50%,0);opacity:1}to{transform:translate(-50%,120px);opacity:0}}
+/* Huy hiệu = bốn viên ngọc (04/10/2026): đã mở nền giấy, viền theo màu ngọc; chưa mở giữ kiểu cũ */
+.pc-o .gem{width:64px;height:auto;display:block;margin:0 auto}
+.pc-o.co{background:#FBF8F1 !important;box-shadow:none !important;border-width:2.5px !important}
+.pc-o.co .pc-ten{color:#2b2b3a !important}
+.pc-o.co .pc-mo{color:#4a4a5a !important}
+.pc-o.co .pc-bt{filter:none;opacity:1}
+.b-hieuky.on,.pc-o.b-hieuky.co{border-color:#F9C12D !important}
+.b-thichnghi.on,.pc-o.b-thichnghi.co{border-color:#F96726 !important}
+.b-benchi.on,.pc-o.b-benchi.co{border-color:#0018F9 !important}
+.b-anlac.on,.pc-o.b-anlac.co{border-color:#C9CCD6 !important}
+</style>
+</head>
+<body>
+
+<div class="phao" id="phao"></div>
+
+<div class="hud">
+  <div class="hud-logo-wrap"><img class="hud-logo" src="../../tep/c8d8b290218803f7.png" alt="VietWise – Vườn Game-học"></div>
+  <div class="hud-row">
+    <div class="hud-item">💎 <span class="num" id="cl">0</span> châu lộc</div>
+    <div class="hud-item">🔥<div class="flame-bar"><div class="flame-fill" id="lua"></div></div></div>
+    <button class="nut-am" id="nut-am" onclick="doiAm()" title="Bật âm thanh">🔇</button>
+    <button class="nut-am" id="nut-nha" onclick="moWho()" title="Cả nhà · đổi bé hoặc thêm bé">👨‍👩‍👧</button>
+    <div class="hud-item">🏅 <span class="num" id="huyso">0</span>/9</div>
+  </div>
+</div>
+
+<div class="wrap">
+<div class="pway" id="pway"></div>
+<div id="app"></div>
+</div>
+
+<script>
+/* GOI = 0: bản đầy đủ (artifact). GOI = N (1..9): gói SCORM chỉ mở Level N; gói 1 kèm Cổng Khởi Hành, gói 9 kèm Cổng Về. */
+var GOI=8;
+/* ═══ SCORM — bộ chuyển đổi, bọc try/catch từng bước (cross-origin trong iframe Edubit) ═══ */
+var SCORM=(function(){var api=null,version=null,initialized=false;
+  function findAPI(win){var tries=0;while(win&&tries<500){try{if(win.API)return {api:win.API,version:"1.2"};if(win.API_1484_11)return {api:win.API_1484_11,version:"2004"};}catch(e){return null;}
+    var next;try{next=(win.parent&&win.parent!==win)?win.parent:null;}catch(e){next=null;}if(!next)break;win=next;tries++;}return null;}
+  function locate(){var found=null;try{found=findAPI(window);}catch(e){found=null;}if(!found){try{if(window.opener)found=findAPI(window.opener);}catch(e){found=null;}}if(found){api=found.api;version=found.version;return true;}return false;}
+  function init(){if(!locate())return false;try{initialized=version==="1.2"?(api.LMSInitialize("")==="true"||api.LMSInitialize("")===true):(api.Initialize("")==="true"||api.Initialize("")===true);}catch(e){initialized=false;}return initialized;}
+  function setValue(key,val){if(!initialized)return;try{version==="1.2"?api.LMSSetValue(key,String(val)):api.SetValue(key,String(val));}catch(e){}}
+  function commit(){if(!initialized)return;try{version==="1.2"?api.LMSCommit(""):api.Commit("");}catch(e){}}
+  function finish(){if(!initialized)return;try{version==="1.2"?api.LMSFinish(""):api.Terminate("");}catch(e){}}
+  function reportProgress(raw,max,completed){if(!initialized)return;
+    if(version==="1.2"){setValue("cmi.core.score.min",0);setValue("cmi.core.score.max",max);setValue("cmi.core.score.raw",raw);setValue("cmi.core.lesson_status",completed?"completed":"incomplete");}
+    else{setValue("cmi.score.min",0);setValue("cmi.score.max",max);setValue("cmi.score.raw",raw);setValue("cmi.completion_status",completed?"completed":"incomplete");if(completed)setValue("cmi.success_status","passed");}
+    commit();}
+  function comment(text){if(!initialized)return;try{if(version==="1.2")setValue("cmi.comments",text);else setValue("cmi.comments_from_learner.0.comment",text);commit();}catch(e){}}
+  return {init:init,reportProgress:reportProgress,finish:finish,comment:comment,isActive:function(){return initialized;}};})();
+try{SCORM.init();}catch(e){}
+window.addEventListener("beforeunload",function(){try{SCORM.finish();}catch(e){}});
+/* tiến độ của GÓI hiện tại (0..100): kết Level của gói = 100 */
+function baoScorm(){if(!GOI)return;try{var xong=daXongCaNha(GOI);var raw=xong?100:(V==='level'&&L===GOI?Math.min(90,15+ST*15):(V==='cong'&&ST===2?15:5));SCORM.reportProgress(raw,100,xong);}catch(e){}}
+
+/* ═══ BỐN PHẨM CHẤT — huy hiệu tầng hai, nhận ra qua CÁCH chơi ═══ */
+var PC_KEY='7monqua_phamchat';
+var GEM_ICON={"hieuky": "<svg class=\"gem\" style=\"filter:drop-shadow(0 0 5px #F9C12D)\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 222 182\" role=\"img\"><title>hieu-ky</title><polygon points=\"4,64 46,6 80,64\" fill=\"#FCD262\" stroke=\"#FCD262\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"46,6 91,6 80,64\" fill=\"#FDE39D\" stroke=\"#FDE39D\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"91,6 133,6 143,64 80,64\" fill=\"#FCCB48\" stroke=\"#FCCB48\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"133,6 176,6 143,64\" fill=\"#FDD773\" stroke=\"#FDD773\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"176,6 218,64 143,64\" fill=\"#E1AD21\" stroke=\"#E1AD21\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"4,64 80,64 111,178\" fill=\"#D7A520\" stroke=\"#D7A520\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"80,64 143,64 111,178\" fill=\"#FBC73B\" stroke=\"#FBC73B\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"143,64 218,64 111,178\" fill=\"#B58B1B\" stroke=\"#B58B1B\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/></svg>", "thichnghi": "<svg class=\"gem\" style=\"filter:drop-shadow(0 0 5px #F96726)\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 222 182\" role=\"img\"><title>thich-nghi</title><polygon points=\"4,64 46,6 80,64\" fill=\"#FE905F\" stroke=\"#FE905F\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"46,6 91,6 80,64\" fill=\"#FFB99B\" stroke=\"#FFB99B\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"91,6 133,6 143,64 80,64\" fill=\"#FF7E44\" stroke=\"#FF7E44\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"133,6 176,6 143,64\" fill=\"#FF9C71\" stroke=\"#FF9C71\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"176,6 218,64 143,64\" fill=\"#E45B1E\" stroke=\"#E45B1E\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"4,64 80,64 111,178\" fill=\"#DA571C\" stroke=\"#DA571C\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"80,64 143,64 111,178\" fill=\"#FE7538\" stroke=\"#FE7538\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"143,64 218,64 111,178\" fill=\"#B74918\" stroke=\"#B74918\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/></svg>", "benchi": "<svg class=\"gem\" style=\"filter:drop-shadow(0 0 5px #0018F9)\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 222 182\" role=\"img\"><title>ben-chi</title><polygon points=\"4,64 46,6 80,64\" fill=\"#4658FF\" stroke=\"#4658FF\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"46,6 91,6 80,64\" fill=\"#8B96FF\" stroke=\"#8B96FF\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"91,6 133,6 143,64 80,64\" fill=\"#283DFF\" stroke=\"#283DFF\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"133,6 176,6 143,64\" fill=\"#5B6BFF\" stroke=\"#5B6BFF\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"176,6 218,64 143,64\" fill=\"#0014E9\" stroke=\"#0014E9\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"4,64 80,64 111,178\" fill=\"#0014DE\" stroke=\"#0014DE\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"80,64 143,64 111,178\" fill=\"#182EFF\" stroke=\"#182EFF\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"143,64 218,64 111,178\" fill=\"#0011BB\" stroke=\"#0011BB\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/></svg>", "anlac": "<svg class=\"gem\" style=\"filter:drop-shadow(0 0 5px #FFFFFF)\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 222 182\" role=\"img\"><title>an-lac</title><polygon points=\"4,64 46,6 80,64\" fill=\"#FFFEF6\" stroke=\"#FFFEF6\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"46,6 91,6 80,64\" fill=\"#FFFFFA\" stroke=\"#FFFFFA\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"91,6 133,6 143,64 80,64\" fill=\"#FFFEF5\" stroke=\"#FFFEF5\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"133,6 176,6 143,64\" fill=\"#FFFEF7\" stroke=\"#FFFEF7\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"176,6 218,64 143,64\" fill=\"#E5E4DA\" stroke=\"#E5E4DA\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"4,64 80,64 111,178\" fill=\"#DBDAD0\" stroke=\"#DBDAD0\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"80,64 143,64 111,178\" fill=\"#FFFEF4\" stroke=\"#FFFEF4\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/><polygon points=\"143,64 218,64 111,178\" fill=\"#B8B7AF\" stroke=\"#B8B7AF\" stroke-width=\"0.6\" stroke-linejoin=\"round\"/></svg>"};
+var PHAM_CHAT=[
+  {ma:'hieuky', bt:'🔍', ten:'Hiếu Kỳ', mo:'Bạn ghé Cổng Khởi Hành trước khi vào Level 1: muốn biết mình đang đứng ở đâu đã rồi mới đi.', chua:'Mở khi bạn trả lời chín câu ở Cổng Khởi Hành.'},
+  {ma:'thichnghi', bt:'🌿', ten:'Thích Nghi', mo:'Bạn từng chọn sai, vẫn đi tiếp, rồi làm đúng. Phẩm chất này chỉ lộ ra sau một lần sai.', chua:'Chỉ mở sau một lần chọn sai mà vẫn đi hết Level.'},
+  {ma:'benchi', bt:'🔥', ten:'Bền Chí', mo:'Bạn đi trọn chín Level, từ móng lên tới nóc.', chua:'Mở khi bạn đi hết Level 9.'},
+  {ma:'anlac', bt:'🪷', ten:'An Lạc', mo:'Bạn đi trọn hai Level nói về bên trong: Tâm Thí và Phòng Thí.', chua:'Mở khi bạn đi hết Level 5 (Tâm) và Level 8 (Phòng), hoặc viết ra điều mình sẽ làm ở bốn Level.'}
+];
+function pcDoc(){return lsDoc(PC_KEY)||{};}
+function pcGhi(d){try{localStorage.setItem(nsKey(PC_KEY),JSON.stringify(d));}catch(e){}}
+function pcGhiNhan(loai,so){var d=pcDoc();if(loai==='cong')d.cong=true;else if(loai==='sai')d.sai=true;else{d[loai]=d[loai]||[];if(d[loai].indexOf(so)<0)d[loai].push(so);}pcGhi(d);}
+function pcTinh(){var d=pcDoc(),c=d.chang||[];return {hieuky:!!d.cong,thichnghi:!!d.sai&&c.length>0,benchi:c.indexOf(9)>=0,anlac:(d.viet||[]).length>=4||(c.indexOf(5)>=0&&c.indexOf(8)>=0)};}
+function pcVe(dich){var el=typeof dich==='string'?document.getElementById(dich):dich;if(!el)return;var kq=pcTinh(),html='<div class="pc-nhan">Bốn phẩm chất trên đường đi</div><div class="pc-luoi">';
+  for(var i=0;i<PHAM_CHAT.length;i++){var p=PHAM_CHAT[i],co=kq[p.ma];html+='<div class="pc-o b-'+p.ma+(co?' co':'')+'"><div class="pc-bt">'+(co?GEM_ICON[p.ma]:p.bt)+'</div><div class="pc-ten">'+p.ten+'</div><div class="pc-mo">'+(co?p.mo:p.chua)+'</div></div>';}
+  el.innerHTML=html+'</div>';}
+
+/* ═══ ÂM THANH — Web Audio, mặc định TẮT ═══ */
+var amBat=false,ctxAm=null;
+try{amBat=localStorage.getItem('7monqua_am')==='1';}catch(e){}
+function ctx(){if(!ctxAm){try{ctxAm=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}}if(ctxAm.state==='suspended')ctxAm.resume();return ctxAm;}
+function not(f,dai,tre,to){var c=ctx();if(!c)return;var o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;var t0=c.currentTime+(tre||0);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(to||0.12,t0+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t0+dai);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+dai+0.05);}
+function keu(loai){if(!amBat)return;
+  if(loai==='dung'){not(660,.16,0,.1);not(880,.28,.1,.1);}else if(loai==='sai'){not(300,.2,0,.08);not(240,.26,.12,.07);}
+  else if(loai==='ngoc'){not(1320,.1,0,.07);not(1760,.18,.07,.06);}else if(loai==='mo'){not(523,.14,0,.08);not(659,.14,.09,.08);not(784,.3,.18,.09);}
+  else if(loai==='huy'){var g=[523,659,784,1047];for(var i=0;i<4;i++)not(g[i],.55,i*.13,.1);}else if(loai==='cham'){not(440,.09,0,.05);}}
+function doiAm(){amBat=!amBat;try{localStorage.setItem('7monqua_am',amBat?'1':'0');}catch(e){}var n=document.getElementById('nut-am');if(n){n.textContent=amBat?'🔊':'🔇';n.title=amBat?'Tắt âm thanh':'Bật âm thanh';}if(amBat)keu('mo');}
+
+/* ═══ NỘI DUNG 9 LEVEL ═══ */
+var LV=[
+ {id:1,ma:'nen',ten:'Nền Nhà',phu:'Đạo đức · Phẩm đức',bt:'🧱',huy:'Người Đổ Móng',
+  thoai:'Chào bạn! Mình cầm đuốc soi đường, đi cùng bạn suốt chín Level. Level đầu tiên chưa trao món quà nào đâu. <strong>Mình đổ móng trước đã.</strong>',
+  lagi:['Nhìn lại bức tranh ngôi nhà: dưới cùng là <strong>Đạo đức · Phẩm đức</strong>. Bảy cách trao đi đều đứng trên cái nền này.','Vì sao phải có nền? Vì nụ cười, ánh mắt, lời nói, việc làm, cái gì cũng <em>diễn được</em>. Cái làm cho chúng thật là phần nằm bên dưới: <strong>làm đúng cả lúc không ai nhìn</strong>.','Giá trị của một người không chỉ ở chỗ người đó biết gì, làm được gì, mà ở <strong>cách người đó có mặt bên cạnh người khác và trao tặng điều gì</strong>. Nền nhà là chỗ bắt đầu của cách có mặt ấy.'],
+  nhiemvu:'Hiểu vì sao bảy món quà cần một cái nền, và nhặt <strong>hai viên châu ngọc</strong> trong hai câu chuyện về cái nền đó.',
+  chuyen:[{ten:'Cô bán trái cây',p:['Cô bán trái cây đầu ngõ cười rất tươi, nói rất ngọt. Ai đi qua cô cũng mời.','Nhưng cân của cô thiếu. Khách về nhà cân lại, hụt hai lạng.','Hôm sau khách vẫn nhìn thấy nụ cười ấy. Chỉ là không còn thấy ấm áp nữa.'],ket:'Nụ cười mà không có đạo đức ở dưới thì chỉ là một chiêu bán hàng.'},
+          {ten:'Lời hứa nhỏ của bố',p:['Một người bố hứa với con: tối nay bố đọc truyện cho con.','Tối đó bố về rất mệt. Ngoài hai bố con, không ai biết lời hứa ấy. Bố vẫn đọc.','Nhiều năm sau, con tin mọi lời bố nói. Không phải vì bố nói hay. Vì bố giữ cả những lời hứa rất nhỏ.'],ket:'Phẩm đức là cái người khác nhìn thấy mỗi ngày, trước khi họ tin bất cứ món quà nào mình trao tặng.'}],
+  do:[{hoi:'Một nụ cười rất đẹp nhưng không có đạo đức ở dưới, gọi là gì?',a:['Một món quà nhỏ','Một chiêu ứng xử, một màn diễn','Một thói quen tốt'],dung:1,giai:'Cười rất tươi, nói rất hay, nhìn rất hiền hậu, mà bên trong không thật lòng, thì ba cái bên ngoài thành diễn hết. Nền nhà là cái biến chiêu trò thành món quà thật sự.'},
+      {hoi:'Đạo đức là làm đúng vào lúc nào?',a:['Lúc có người nhìn','Lúc được thưởng','Cả lúc không ai nhìn'],dung:2,giai:'Người khác có thể không biết, nhưng mình thì luôn biết. Nền nhà nằm đúng ở chỗ không ai nhìn thấy, như móng nằm dưới đất.'}],
+  doan:{tinh:'Một người ăn mặc rất sang, nói năng rất lễ phép với sếp, nhưng gắt gỏng với bác bảo vệ.',hoi:'Ngôi nhà của người này thiếu phần nào?',a:['Thiếu nóc: chưa đủ thành công','Thiếu nền: lễ phép chỉ bật lên khi có lợi','Không thiếu gì, ai chẳng vậy'],dung:1,giai:'Lễ phép với người có quyền, gắt với người không có quyền, là lễ phép có điều kiện. Nền đạo đức là đối xử y như nhau với người chẳng làm gì được cho mình.'},
+  soi:{hoi:'Hôm nay mình có làm đúng một việc nào lúc không ai nhìn không?',a:['Có, mình nhớ rõ việc đó','Chắc là có, nhưng mình không để ý','Hôm nay chưa có dịp, hoặc có mà mình bỏ qua'],lua:[88,58,34],
+       t:['Bạn có sẵn một viên gạch móng rất vững chắc. Chín Level này chỉ giúp bạn <strong>gọi tên</strong> được những gì mình vẫn đang làm.','Không để ý là chuyện của hầu hết chúng ta. Từ hôm nay, mỗi lần làm đúng lúc không ai nhìn, dừng nửa giây để <strong>biết</strong> mình vừa đặt một viên gạch.','Ngọn lửa mờ không phải là lỗi. Lửa vốn có sẵn, chỉ đang mờ đi thôi. Hôm nay bạn biết chỗ cần thắp, vậy là đủ cho Level 1.']},
+  viet:'Ngày mai, một việc nhỏ mình sẽ làm đúng dù không ai nhìn, là việc gì?',
+  trich:'Nhà đứng được là nhờ móng. Người đứng được là nhờ điều mình giữ lúc không ai nhìn.'},
+ {id:2,ma:'nhan',ten:'Nhan Thí',phu:'Tặng một nét mặt',bt:'😊',huy:'Người Trao Nụ Cười',
+  thoai:'Món quà đầu tiên là cái người ta nhận được <strong>trước khi bạn kịp nói một lời</strong>: gương mặt của bạn.',
+  lagi:['<strong>Nhan</strong> là nét mặt. Không phải cứ cười là Nhan Thí.','Nhan Thí là dùng nét mặt, nụ cười và cách mình có mặt để người đối diện <strong>thấy mình được đón</strong>.','Bạn bước vào một căn phòng. Bạn có thể mang theo một bộ mặt khó chịu, hoặc một gương mặt làm người ta cảm thấy được chào đón. Hai người giỏi như nhau, nhưng bước vào phòng là khác hẳn nhau.'],
+  nhiemvu:'Nhặt hai viên châu ngọc trong hai câu chuyện, rồi tự hỏi: lúc người khác nhìn mình, họ nhận được gì từ gương mặt mình?',
+  chuyen:[{ten:'Cô bán hàng',p:['Một cô nhân viên cửa hàng mệt rã rời sau một ngày dài. Một bà cụ bước vào, đi rất chậm.','Cô vẫn ngẩng lên, mỉm cười: "Bà cứ từ từ xem ạ."','Bà cụ chỉ mua một món rất nhỏ. Trước khi đi, bà nói: "Cả ngày hôm nay, đây là lần đầu có người nhìn bà mà cười."'],ket:'Cô không chỉ bán một món hàng. Cô cho bà cái cảm giác mình được đón.'},
+          {ten:'Người mẹ',p:['Một đứa trẻ chạy về nhà với bài kiểm tra điểm thấp. Nó đứng trước cửa, mặt cúi gằm.','Mẹ nhìn thấy con. Mẹ không cau mày, mẹ mỉm cười: "Về rồi à con. Lại đây mẹ xem nào."','Đứa trẻ bật khóc. Không phải vì điểm thấp. Vì nó biết: mình vẫn được yêu thương, kể cả lúc mình chưa làm tốt.'],ket:'Một nét mặt nói được điều mà lời nói chưa kịp nói ra.'}],
+  do:[{hoi:'Cô bán hàng đã bán cho bà cụ cái gì?',a:['Chỉ một món hàng nhỏ','Cái cảm giác mình được đón','Một lời khuyên nên mua gì'],dung:1,giai:'Món hàng rất nhỏ. Cái bà cụ mang về là cảm giác có người nhìn mình mà cười, lần đầu trong cả ngày. Đó là Nhan Thí.'},
+      {hoi:'Một gương mặt cho đi mà không mất gì. Cho đi cái gì?',a:['Một lời hứa','Một nụ cười','Một cái gật đầu'],dung:1,giai:'Nụ cười cho đi bao nhiêu cũng không vơi. Một người không nói một lời vẫn làm người khác vui lên được, bằng gương mặt.'}],
+  doan:{tinh:'Bạn bước vào phòng họp, không nói gì, nhưng gương mặt cau lại vì chuyện lúc sáng. Cả phòng im hơn một chút.',hoi:'Bạn vừa trao đi, hay vừa lấy đi cái gì?',a:['Không trao, không lấy: mình đã nói gì đâu','Lấy đi sự dễ chịu của cả phòng, bằng nét mặt','Trao cho mọi người sự nghiêm túc'],dung:1,giai:'Nét mặt đi trước lời nói. Chưa nói gì mà cả phòng đã nhận một thứ rồi. Nhan Thí nhắc mình: gương mặt lúc nào cũng đang trao đi một cái gì đó, dù mình không cố ý.'},
+  soi:{hoi:'Hôm nay gương mặt mình mang lại cảm giác gì cho người gặp mình?',a:['Được đón','Bình thường, chắc chẳng ai để ý','Hình như hơi nặng nề'],lua:[88,58,34],
+       t:['Bạn đang trao Nhan Thí mỗi ngày mà có thể chưa gọi tên nó. Từ nay gọi tên nó nhé.','"Chẳng ai để ý" thường không đúng đâu. Người ta để ý nét mặt trước mọi thứ. Mai thử ngẩng lên mỉm cười với một người, xem họ có khác đi không.','Cảm ơn bạn đã soi thật. Gương mặt nặng nề thường vì trong lòng đang nặng. Level này không bắt bạn cười, chỉ mời bạn để ý.']},
+  viet:'Sáng mai, mình sẽ ngẩng lên mỉm cười với ai đầu tiên?',
+  trich:'Lúc người khác nhìn mình, họ nhận được gì từ gương mặt mình?'},
+ {id:3,ma:'nhan2',ten:'Nhãn Thí',phu:'Tặng một ánh mắt',bt:'👁️',huy:'Người Nhìn Thấy',
+  thoai:'Đôi mắt không chỉ để nhìn. <strong>Đôi mắt lộ ra cách mình nhìn một con người.</strong> Level này nói về cách bạn nhìn.',
+  lagi:['<strong>Nhãn</strong> là mắt. Nhãn Thí là cách mình nhìn một con người.','Có ánh mắt làm người ta muốn co rúm lại. Có ánh mắt làm người ta muốn sống tử tế hơn.','Một người nói: "Tôi thất bại rồi." Bạn có thể nhìn họ như một kẻ kém cỏi. Hoặc nhìn thấy một người đang gặp khó, mà bên trong còn rất nhiều khả năng. Hai ánh mắt ấy cho người đối diện hai cuộc gặp khác hẳn nhau.'],
+  nhiemvu:'Lật hai câu chuyện về hai ánh mắt, rồi nhận ra một điều: cách mình nhìn người khác nói về mình nhiều hơn nói về họ.',
+  chuyen:[{ten:'Đứa trẻ làm vỡ cốc',p:['Cậu bé làm vỡ cái cốc. Bố chạy vào. Cậu bé sợ hãi, đứng chờ bị mắng.','Bố nhìn con vài giây rồi hỏi: "Con có bị thương không?"','Cậu bé ngẩng lên. Bố nói tiếp: "Cốc vỡ thì mua cái khác. Bố chỉ muốn chắc là con không bị đau." Rồi bố mới dạy con cách cầm cho cẩn thận.'],ket:'Cùng một lỗi. Nhưng ánh mắt của bố nói: con quan trọng hơn cái cốc.'},
+          {ten:'Hai người khách',p:['Một người đàn ông ăn mặc cũ kỹ bước vào một cửa hàng sang trọng. Nhân viên nhìn ông từ đầu đến chân, lạnh lùng: "Anh định mua gì?"','Hôm sau, một người khác bước vào. Cô nhân viên mỉm cười: "Em giúp anh tìm món nào ạ?"','Túi tiền của hai người khách có thể khác hẳn vẻ ngoài của họ. Nhưng điều đáng nói nằm ở chỗ khác.'],ket:'Cách mình nhìn người khác nói về mình nhiều hơn nói về họ.'}],
+  do:[{hoi:'Cái gì không chạm vào người mà vẫn làm người ta đau?',a:['Một ánh mắt khinh thường','Một cơn gió lạnh','Một tiếng động lớn'],dung:0,giai:'Ánh mắt khinh thường không chạm vào ai, mà làm người ta co rúm lại. Ngược lại, có một thứ không có tiếng mà vẫn nói được "tôi nhìn thấy bạn": ánh mắt có mặt thật sự.'},
+      {hoi:'Muốn một đứa trẻ tin là nó có giá trị, trước hết mình phải làm gì?',a:['Khen nó thật nhiều','Mua cho nó thứ nó thích','Nhìn nó như một người có giá trị'],dung:2,giai:'Trẻ con tin lời khen không bằng tin ánh mắt. Nó đọc cách mình nhìn nó, rồi mới quyết định mình là ai.'}],
+  doan:{tinh:'Bố chạy vào, thấy cốc vỡ, nhìn con vài giây rồi hỏi: "Con có bị thương không?"',hoi:'Đây là Thí gì?',a:['Ngôn Thí: vì bố nói một câu hay','Nhãn Thí: ánh mắt nói "con quan trọng hơn cái cốc"','Thân Thí: vì bố chạy vào'],dung:1,giai:'Câu nói đến sau. Cái cậu bé nhận trước là vài giây bố nhìn con, chứ không nhìn cái cốc. Đó là Nhãn Thí.'},
+  soi:{hoi:'Mình đang nhìn người khác bằng ánh mắt nào?',a:['Thường thấy cái tốt của người ta trước','Tùy người, tùy lúc','Hay thấy chỗ sai của người ta trước'],lua:[88,58,34],
+       t:['Đó là ánh mắt của người đi tìm châu ngọc. Level này giúp bạn làm có ý thức cái bạn vẫn làm tự nhiên.','Tùy người tùy lúc là thật. Thử để ý xem: với người mình thấy "khó", mình nhìn thấy gì trước?','Nhìn thấy chỗ sai trước là thói quen của người cẩn thận, không phải của người xấu. Chỉ cần thêm một nhịp: thấy chỗ sai, rồi thấy con người.']},
+  viet:'Ngày mai, mình sẽ nhìn ai bằng ánh mắt "tôi nhìn thấy bạn"?',
+  trich:'Muốn một đứa trẻ tin là nó có giá trị, trước hết hãy nhìn nó như một người có giá trị.'},
+ {id:4,ma:'ngon',ten:'Ngôn Thí',phu:'Tặng một lời nói',bt:'💬',huy:'Người Nói Lời Nâng Lên',
+  thoai:'Ngôn Thí không phải lúc nào cũng nói lời dễ nghe. Là <strong>nói sự thật theo cách để người ta tốt lên được</strong>.',
+  lagi:['<strong>Ngôn</strong> là lời nói. Ngôn Thí là dùng lời nói để trao đi giá trị.','Thay vì "Em làm thế này mà cũng gọi là làm à?", có thể nói: "Phần này em chưa làm tốt. Mình xem lại cùng nhau, lần sau làm tốt hơn nhé."','Cùng một sự thật. Một câu đánh gục người ta. Một câu nâng người ta đứng dậy.'],
+  nhiemvu:'Lật hai câu chuyện về hai cách nói, rồi học cách nói điều cần nói mà vẫn giữ được con người.',
+  chuyen:[{ten:'Hai người thầy',p:['Một học sinh làm bài rất tệ. Thầy A nói: "Em học kiểu gì mà cũng không làm được?" Em cúi đầu.','Thầy B nhìn bài rồi nói: "Thầy thấy em sai ở phần này. Nhưng thầy nghĩ em làm được. Mai mình sửa cùng nhau."','Cùng một bài kiểm tra, cùng một lỗi sai, hai cách nói. Một câu làm đứa trẻ nghĩ "mình ngu". Một câu làm nó nghĩ "mình chưa làm được".'],ket:'Hai ý nghĩ ấy có thể dẫn tới hai cuộc đời rất khác nhau.'},
+          {ten:'Người vợ',p:['Chồng về muộn. Vợ giận lắm. Cô có thể nói: "Anh lúc nào cũng chỉ biết công việc!"','Nhưng cô dừng lại, rồi nói: "Em biết anh bận. Nhưng anh về muộn mà không báo, em thấy mình không được quan tâm. Lần sau anh nhắn em một câu nhé."','Cô không nuốt cảm xúc. Cũng không công kích người kia.'],ket:'Cô nói điều cần nói, theo cách giữ được tình nghĩa.'}],
+  do:[{hoi:'Có thứ càng cho đi càng nhiều lên. Thứ gì?',a:['Thời gian','Lời động viên','Tiền bạc'],dung:1,giai:'Lời động viên cho đi thì người nhận có thêm, người cho không vơi, mà còn nhiều lên. Một lời tử tế không tốn một đồng, mà đổi được cả một ngày của người khác.'},
+      {hoi:'Nói thật và nói đúng có luôn là một không?',a:['Luôn là một','Không: nói đúng còn phải đúng lúc, đúng cách, đúng ý','Nói đúng là nói cho dễ nghe'],dung:1,giai:'Nói thật là nội dung. Nói đúng còn gồm lúc nào nói, nói kiểu gì, nói để làm gì. Thầy B không nói dối. Thầy nói thật theo cách để em học sinh đứng dậy được.'}],
+  doan:{tinh:'Thầy nói: "Thầy thấy em sai ở phần này. Nhưng thầy nghĩ em làm được. Mai mình sửa cùng nhau."',hoi:'Đây là Thí gì?',a:['Ngôn Thí: lời nói nâng người ta lên','Tọa Thí: thầy nhường chỗ cho em','Phòng Thí: thầy bao dung lỗi của em'],dung:0,giai:'Có bao dung trong đó. Nhưng cái em học sinh nhận được là một câu nói đổi "mình ngu" thành "mình chưa làm được". Đó là Ngôn Thí.'},
+  soi:{hoi:'Hôm nay lời nói của mình nâng người khác lên, hay làm họ nhỏ lại?',a:['Nâng lên là chính','Có cả hai, tùy lúc','Hôm nay mình có làm ai đó nhỏ lại'],lua:[88,58,34],
+       t:['Bạn có sẵn cái nếp quý nhất của Ngôn Thí. Level này chỉ thêm một điều: nói sự thật khó nghe theo cách nâng lên.','Ai cũng có cả hai. Thử nhớ lại một câu hôm nay làm ai đó nhỏ lại, rồi nghĩ xem cùng sự thật ấy, nói cách nào khác được không.','Cảm ơn bạn đã soi thật. Người nhận ra mình vừa làm ai đó nhỏ lại là người sắp nói khác đi.']},
+  viet:'Một câu mình hay nói làm người khác nhỏ lại, ngày mai mình đổi thành câu gì?',
+  trich:'Một câu làm đứa trẻ nghĩ "mình ngu". Một câu làm nó nghĩ "mình chưa làm được". Hai cuộc đời.'},
+ {id:5,ma:'tam',ten:'Tâm Thí',phu:'Tặng một tấm lòng',bt:'❤️',huy:'Người Giữ Tâm',
+  thoai:'Đây là ô <strong>giữa nhà</strong>. Bên ngoài đẹp đẽ mấy mà bên trong không có thiện ý, mọi thứ thành chiêu ứng xử hết.',
+  lagi:['<strong>Tâm Thí</strong> là trao đi sự chân thành, thiện ý, lòng thương và sự có mặt thật sự từ bên trong.','Vì sao nó nằm giữa? Vì nếu bạn cười rất tươi, nói rất hay, nhìn rất hiền hậu, mà trong lòng khinh thường người ta, thì ba cái bên ngoài rất dễ thành diễn.','<strong>Tâm là nguồn. Nhan, Nhãn, Ngôn, Thân là cái lộ ra.</strong> Nắm được câu này là đọc được cả ngôi nhà.'],
+  nhiemvu:'Lật hai câu chuyện về tâm đi trước việc làm, rồi tự hỏi câu khó nhất của chín Level: mình đang cho đi từ đâu?',
+  chuyen:[{ten:'Bác bảo vệ',p:['Một bác lớn tuổi làm bảo vệ ở một tòa nhà. Hôm ấy mưa rất to. Một cô gái chạy ra xe.','Bác lấy cái ô duy nhất của mình đưa cho cô: "Cô cầm đi, tôi ở đây quen rồi." Cô hỏi: "Thế còn bác?" Bác mỉm cười: "Tôi ướt một tí không sao."','Không ai bảo bác làm thế. Không có camera nào ghi lại để thưởng. Không ai vỗ tay.'],ket:'Đó là tâm đi trước việc làm.'},
+          {ten:'Người bạn',p:['Một người bạn gọi điện: "Tớ thất bại rồi." Người kia không khuyên nhủ gì ngay. Chỉ nói: "Ừ. Tớ nghe đây."','Im lặng một lúc. Rồi: "Cậu muốn tớ nghe thôi, hay muốn tớ cùng cậu tìm cách?"','Có lúc Tâm Thí không phải là giải quyết chuyện cho người khác.'],ket:'Mà là ở bên họ đủ lâu, để họ không phải một mình với chuyện ấy.'}],
+  do:[{hoi:'Có một món quà không nhìn thấy, không cầm được, mà người nhận vẫn biết là mình đã nhận. Quà gì?',a:['Một phong bì','Tấm lòng','Một lời hứa'],dung:1,giai:'Người nhận không cầm được, nhưng biết. Vì tấm lòng lộ ra ở chỗ không ai bắt buộc mà mình vẫn làm.'},
+      {hoi:'Làm việc tốt mà trong lòng chỉ muốn được khen, việc ấy còn giá trị không?',a:['Không còn giá trị gì','Việc tốt vẫn có giá trị. Nhưng Tâm Thí hỏi: mình đang cho đi từ đâu?','Có, miễn là được khen đủ nhiều'],dung:1,giai:'Việc tốt vẫn tốt cho người nhận. Nhưng Tâm Thí không hỏi "có làm không", mà hỏi "cho đi từ đâu". Câu đó không ai trả lời thay mình được.'}],
+  doan:{tinh:'Một người mẹ nhìn con đang khóc, không nói gì, chỉ ôm con thật lâu.',hoi:'Đây là Thí gì?',a:['Thân Thí: vì mẹ đã ôm','Tâm Thí: có mặt thật sự, không cần lời','Ngôn Thí: vì mẹ im lặng đúng lúc'],dung:1,giai:'Có cái ôm, nhưng cái đứa con nhận được là mẹ ở đó, trọn vẹn, không vội sửa sai, không vội khuyên nhủ. Đó là Tâm Thí.'},
+  soi:{hoi:'Lúc làm việc tốt, trong lòng mình thật ra đang có gì?',a:['Phần nhiều là muốn người kia đỡ khổ','Lẫn lộn: vừa thương, vừa muốn được ghi nhận','Nói thật thì mình hay cần được khen'],lua:[88,62,40],
+       t:['Bạn đang cho đi từ đúng chỗ. Giữ lấy nó, và đừng để nó thành tự hào vì mình "cho đúng".','Lẫn lộn là thật nhất. Tâm Thí không đòi tâm phải sạch ngay, chỉ cần mình <strong>biết</strong> mình đang cho từ đâu.','Soi được điều này là rất can đảm. Người biết mình cần khen là người bắt đầu bớt cần khen.']},
+  viet:'Một việc tốt mình sẽ làm mà không kể cho ai, là việc gì?',
+  trich:'Tâm là nguồn. Nhan, Nhãn, Ngôn, Thân là cái lộ ra.'},
+ {id:6,ma:'than',ten:'Thân Thí',phu:'Tặng bằng hành động',bt:'🤲',huy:'Người Có Đôi Tay',
+  thoai:'Tâm Thí là "tôi muốn giúp". Thân Thí là <strong>"tôi thật sự làm"</strong>. Đây là chỗ tình thương thành việc làm.',
+  lagi:['<strong>Thân</strong> là cơ thể, là việc làm. Thân Thí là trao đi bằng hành động.','Thấy người già cần giúp thì giúp đỡ. Thấy đồng nghiệp quá tải thì đỡ việc. Biết điều gì có ích thì bỏ thời gian chỉ dẫn cho người ta.','Điều quan trọng: <strong>tâm tốt chưa phải là việc tốt</strong>. Nhiều người đứt ở đúng chỗ này. Trưởng thành là làm cho tâm, lời và việc đi cùng nhau.'],
+  nhiemvu:'Lật hai câu chuyện về hai đôi tay, rồi tìm chỗ "đứt" giữa lòng tốt và việc làm trong chính mình.',
+  chuyen:[{ten:'Chiếc xe giữa đường',p:['Một chị bị thủng lốp xe giữa trời mưa. Bao nhiêu người đi qua.','Một người đàn ông dừng lại. Ông không hỏi "chị trả tôi bao nhiêu". Ông xắn tay áo: "Để tôi thay giúp."','Mười phút sau ông đi tiếp.'],ket:'Không cần một bài diễn văn về lòng tốt. Hai bàn tay đã nói thay rồi.'},
+          {ten:'Đồng nghiệp',p:['Một nhân viên mới lần đầu làm báo cáo. Cô làm mãi không xong. Trưởng nhóm thì đang rất bận.','Anh có thể nói "em tự tìm hiểu đi". Nhưng anh ngồi xuống hai mươi phút, chỉ cho cô cách làm.','Một năm sau, chính cô ấy là người chỉ cho những người mới khác.'],ket:'Một việc nhỏ kéo theo cả một chuỗi việc tốt.'}],
+  do:[{hoi:'"Tôi thương bạn" và "tôi giúp bạn" khác nhau chỗ nào?',a:['Không khác gì','Một bên là cảm xúc, một bên đã thành việc làm','Thương quý hơn giúp'],dung:1,giai:'Thấy người ta ngã mà chỉ nói "tôi thương bạn", thì người ta vẫn chưa được giúp đỡ. Thân Thí là chỗ cảm xúc đứng dậy.'},
+      {hoi:'Lòng tốt có chân từ lúc nào?',a:['Từ lúc nó đứng dậy và bắt tay vào làm','Từ lúc nhiều người biết','Từ lúc có người nhờ'],dung:0,giai:'Lòng tốt có chân từ lúc nó đứng dậy và bắt tay vào làm. Không cần ai nhờ vả, không cần ai biết.'}],
+  doan:{tinh:'Thấy đồng nghiệp loay hoay với một việc khó, một người xắn tay áo vào làm cùng.',hoi:'Đây là Thí gì?',a:['Tâm Thí: vì anh ấy thương đồng nghiệp','Thân Thí: lòng tốt đã thành việc làm','Tọa Thí: vì anh ấy nhường thời gian'],dung:1,giai:'Có tấm lòng, có thời gian. Nhưng cái làm nó khác đi là hai bàn tay đã xắn lên. Đó là Thân Thí.'},
+  soi:{hoi:'Hôm nay mình đã làm một việc tốt cụ thể nào chưa?',a:['Có, một việc cụ thể, bằng tay chân','Có nghĩ tới, nhưng chưa làm','Hôm nay chưa có'],lua:[88,56,34],
+       t:['Lòng tốt của bạn có chân rồi. Level này giúp bạn thấy chuỗi việc tốt nó kéo theo.','"Nghĩ tới mà chưa làm" chính là chỗ đứt Level này đang nói. Mai chọn một việc nhỏ nhất, rồi làm.','Không sao. Thân Thí không cần việc lớn. Mai một việc năm phút là đủ.']},
+  viet:'Ngày mai, một việc năm phút mình sẽ làm giúp ai đó, là việc gì?',
+  trich:'Trưởng thành là làm cho tâm, lời và việc đi cùng nhau.'},
+ {id:7,ma:'toa',ten:'Tọa Thí',phu:'Tặng một chỗ',bt:'🪑',huy:'Người Nhường Chỗ',
+  thoai:'Không chỉ là nhường một cái ghế. Là <strong>biết nhường chỗ, nhường cơ hội, nhường vị trí cho người khác</strong>.',
+  lagi:['<strong>Tọa</strong> là chỗ ngồi. Nghĩa gần nhất: nhường chỗ cho người cần hơn mình.','Ở tầng sâu hơn, Tọa Thí là nhường không gian và vị trí cho người khác. Trong cuộc họp, thay vì "để tôi nói", có thể là "bạn nói trước đi".','Người lãnh đạo trưởng thành không nhất thiết lúc nào cũng đứng giữa sân khấu. Họ biết lúc nào mình bước lên, lúc nào mình lùi lại để người khác tỏa sáng.'],
+  nhiemvu:'Lật hai câu chuyện về hai cái ghế, một trên xe buýt, một trong phòng họp, rồi tự hỏi: hôm nay mình đã nhường "chỗ" cho ai?',
+  chuyen:[{ten:'Cái ghế trên xe buýt',p:['Một cô gái trẻ ngồi trên xe buýt. Một bà cụ bước lên.','Cô đứng dậy: "Bà ngồi đây ạ."','Chỉ vài giây. Nhưng cô vừa trao cho bà một thứ: sự thoải mái, và sự tôn trọng.'],ket:'Một cái ghế chứa được một người. Một chỗ trong lòng thì không có giới hạn.'},
+          {ten:'Người lãnh đạo',p:['Trong cuộc họp, giám đốc nói: "Phần này tôi muốn nghe Minh trình bày." Minh hơi bất ngờ.','Giám đốc nói hết cũng được, ông là người to nhất ở đó mà. Nhưng ông nhường sân khấu.','Minh có cơ hội cho mọi người thấy mình làm được gì.'],ket:'Đó là Tọa Thí ở một tầng khác hẳn: nhường chỗ để người khác lớn lên.'}],
+  do:[{hoi:'Một cái ghế chứa được một người. Một "chỗ" trong lòng chứa được bao nhiêu người?',a:['Chỉ một người','Không có giới hạn','Đúng bảy người'],dung:1,giai:'Cái ghế có giới hạn, tấm lòng thì không. Nhường chỗ ngoài đời là bài tập để lòng mình rộng mở ra.'},
+      {hoi:'Có lúc, muốn người khác lớn lên thì mình phải làm gì?',a:['Nói thay họ cho nhanh','Bớt chiếm chỗ','Ngồi vào cái ghế to nhất'],dung:1,giai:'Người lãnh đạo giỏi không nhất thiết lúc nào cũng ngồi ghế to nhất. Có lúc, muốn người khác lớn lên, mình phải bớt chiếm chỗ.'}],
+  doan:{tinh:'Một người quản lý để nhân viên trẻ trình bày trước cả ban lãnh đạo.',hoi:'Đây là Thí gì?',a:['Ngôn Thí: vì anh ấy nói lời tin tưởng','Tọa Thí: nhường chỗ để người khác lớn lên','Phòng Thí: tạo không gian an toàn'],dung:1,giai:'Cái nhân viên trẻ nhận được là một chỗ đứng trước mọi người. Đó là Tọa Thí.'},
+  soi:{hoi:'Hôm nay mình đã nhường "chỗ" cho ai chưa?',a:['Có, một chỗ ngồi hoặc một lượt nói','Chưa, nhưng mình thấy có một dịp mình đã bỏ qua','Hôm nay mình giữ chỗ của mình khá chặt'],lua:[88,58,36],
+       t:['Bạn đã trao Tọa Thí rồi. Level này mời bạn nhường thêm một thứ khó hơn cái ghế: lượt tỏa sáng.','Thấy được dịp mình bỏ qua là bước đầu rồi. Dịp ấy mai lại đến thôi.','Cảm ơn bạn đã soi thật. Giữ chỗ chặt thường vì sợ mất. Tiếc một tí mà vẫn nhường, mới là món quà.']},
+  viet:'Ngày mai mình sẽ nhường cái gì, cho ai: cái ghế, lượt nói, hay cơ hội?',
+  trich:'Biết lúc nào mình bước lên, và lúc nào mình lùi lại để người khác tỏa sáng.'},
+ {id:8,ma:'phong',ten:'Phòng Thí',phu:'Tặng lòng bao dung',bt:'🏠',huy:'Người Mở Cửa',
+  thoai:'Món quà cuối cùng trong bảy món là <strong>lòng bao dung</strong>: cho một người một chỗ để được là chính mình, được sai, được sửa, được trưởng thành.',
+  lagi:['<strong>Phòng Thí là bố thí lòng bao dung, vị tha.</strong> Chữ "phòng" là căn phòng, là chỗ trú: nghĩa gốc là cho người khác chỗ ở, chỗ nghỉ.','Nhưng cái người ta cần nhất không phải bốn bức tường. Là một tấm lòng rộng để họ được là chính họ, được sai, được sửa, được trưởng thành. Đó là Phòng Thí.','Một người đang mắc lỗi. Mình không vội phán xét, kết tội, gạt bỏ. Mình nói: "Tôi nhìn thấy lỗi lầm của bạn. Nhưng bạn không phải là lỗi lầm đó. Mình cùng sửa chữa."'],
+  nhiemvu:'Lật hai câu chuyện về hai cánh cửa mở ra bằng lòng bao dung, rồi phân biệt bao dung với dung túng.',
+  chuyen:[{ten:'Đứa con trở về',p:['Một người con bỏ nhà đi nhiều năm. Nó từng làm bố mẹ thất vọng. Một ngày nó về.','Bố mở cửa. Không hỏi "mày làm được gì rồi". Không nói "tao đã bảo rồi".','Bố chỉ nói: "Vào nhà đi con." Cửa mở ra trước khi mọi chuyện được giải quyết.'],ket:'Không có nghĩa là đồng ý với mọi việc nó đã làm. Mà là cho nó một chỗ để bắt đầu lại.'},
+          {ten:'Nhân viên mắc lỗi',p:['Một nhân viên mắc lỗi nặng. Quản lý nói: "Sai thì phải chịu trách nhiệm. Nhưng chúng ta không lấy một lỗi để phủ nhận cả con người em."','Rồi ông ngồi với nhân viên, cùng xem: sai ở đâu, vì sao sai, làm sao để không lặp lại.','Đó là một chỗ để chịu trách nhiệm và trưởng thành.'],ket:'Không phải dung túng.'}],
+  do:[{hoi:'Một căn phòng không có tường mà vẫn làm người ta thấy an toàn. Phòng gì?',a:['Một chỗ được dựng bằng bao dung và tôn trọng','Một bí mật','Một cái hầm'],dung:0,giai:'Phòng Thí không cần tường. Nó dựng bằng cách mình nhìn người đang sai: vẫn thấy một con người.'},
+      {hoi:'Bao dung có phải là cho qua mọi việc sai không?',a:['Phải, bao dung là bỏ qua hết','Không: không coi người ta là lỗi lầm của họ, nhưng vẫn giữ ranh giới và trách nhiệm','Phải, nếu người đó xin lỗi'],dung:1,giai:'Bao dung khác dung túng ở chỗ: vẫn có ranh giới, vẫn có trách nhiệm, nhưng không vì một lỗi mà phủ nhận cả con người.'}],
+  doan:{tinh:'Bố mở cửa, nói "vào nhà đi con", trước khi hỏi bất cứ điều gì.',hoi:'Đây là Thí gì?',a:['Phòng Thí: cho một chỗ để bắt đầu lại','Nhan Thí: vì bố không cau mày','Tâm Thí: vì bố thương con'],dung:0,giai:'Có tâm, có nét mặt. Nhưng cái đứa con nhận được là một cánh cửa mở ra trước khi mọi chuyện được giải quyết. Đó là Phòng Thí.'},
+  soi:{hoi:'Hôm nay mình đã bao dung với ai chưa?',a:['Có, có người đã dám sai hoặc dám kể với mình','Mình chưa để ý chuyện này','Hôm nay mình có hơi vội phán xét một người'],lua:[88,58,36],
+       t:['Người ta dám sai trước mặt bạn: đó là bằng chứng rõ nhất của Phòng Thí.','Mai thử để ý: có ai ngập ngừng trước khi kể với mình không? Chỗ ngập ngừng ấy là chỗ đang cần một căn phòng.','Cảm ơn bạn đã soi thật. Vội phán xét thường vì mình cũng từng bị phán xét vội. Mai thử chậm lại một nhịp.']},
+  viet:'Ngày mai mình sẽ bao dung với ai: ai đang cần một chỗ để bắt đầu lại?',
+  trich:'Tôi nhìn thấy lỗi lầm của bạn. Nhưng bạn không phải là lỗi lầm đó.'},
+ {id:9,ma:'noc',ten:'Hai Cột và Nóc Nhà',phu:'Công đức · Phước đức · Giá trị cá nhân · Chất lượng cuộc sống',bt:'🏡',huy:'Người Lợp Mái',
+  thoai:'Bảy món quà trao rồi, nền chắc rồi. Giờ ngước lên: <strong>hai cột và nóc nhà</strong> là cái người trao nhận lại.',
+  lagi:['<strong>Cột bên trái: Công đức · Phước đức.</strong> Cái mình nhận ở bên trong. Người trao được lợi trước: tâm sáng hơn, lòng nhẹ nhõm hơn, phúc dày lên mà không ai nhìn thấy.','<strong>Cột bên phải: Nâng cấp mối quan hệ · Nâng cao giá trị cá nhân.</strong> Cái mình nhận ở bên ngoài. Người ta muốn làm cùng mình, tin tưởng mình, và tay nghề của mình được nhìn nhận đúng giá.','<strong>Nóc nhà: Chất lượng · Cảnh giới cuộc sống.</strong> Khi cả ngôi nhà đứng vững, đời sống hằng ngày và tầm nhìn bên trong cùng được nâng lên. Gói lại trong một dòng: <em>tâm đúng, nhìn đúng, nói đúng, làm đúng, tạo ra giá trị, thành phẩm chất, thành ảnh hưởng.</em>'],
+  nhiemvu:'Lật hai câu chuyện về hai cột nhà, rồi trả lời câu hỏi lớn nhất: người gặp mình hôm nay nhận thêm được gì từ việc có mình ở đó?',
+  chuyen:[{ten:'Cô giáo và học trò cũ',p:['Một cô giáo tiểu học dạy hai mươi năm. Lương không cao. Chẳng ai trao giải.','Một hôm, một người đàn ông trung niên tìm đến trường: "Cô còn nhớ em không? Hồi lớp ba cô bảo em vẽ đẹp. Giờ em là kiến trúc sư."','Cô không nhớ câu ấy. Nhưng câu nói ấy đã sống hai mươi năm trong một người khác.'],ket:'Công đức, phước đức không thấy ngay. Nó tích ở chỗ mình không nhìn thấy, rồi một ngày quay về.'},
+          {ten:'Người được chọn',p:['Trong một công ty, người được chọn làm trưởng phòng không phải người giỏi kỹ thuật nhất.','Hỏi vì sao, giám đốc nói: "Vì ai cũng muốn làm cùng cậu ấy. Cậu ấy nhìn người ta, nghe người ta, nhường lượt cho người ta."','Tay nghề của anh không hề kém đi. Nó chỉ được nhìn nhận đúng giá, nhờ cái cột bên phải.'],ket:'Quan hệ tốt lên, giá trị của mình được nhìn nhận đúng: đó là cột bên phải của ngôi nhà.'}],
+  do:[{hoi:'Lúc trao đi bảy món quà, ai được "ấm lòng" trước?',a:['Người nhận','Chính người trao','Không ai cả'],dung:1,giai:'Người trao được lợi trước: đó là cột bên trái, công đức và phước đức. Người nhận được lợi sau, và cột bên phải lớn lên từ đó.'},
+      {hoi:'Nóc nhà "Chất lượng · Cảnh giới cuộc sống" hiện ra lúc nào?',a:['Lúc mình có nhiều tiền hơn','Lúc bảy cách trao đi đứng trên nền đạo đức và được làm đều mỗi ngày','Lúc người khác khen mình'],dung:1,giai:'Nóc không xây trước được. Nó hiện ra khi móng chắc, bảy phòng sáng, hai cột đứng. Chất lượng cuộc sống là kết quả, không phải đích để đuổi theo.'}],
+  doan:{tinh:'Một người không có tiền, không có chức, không có tài sản gì lớn. Mỗi ngày người ấy gặp rất nhiều người, và trao đi: một thứ bằng khuôn mặt, một thứ bằng đôi mắt, một thứ bằng lời nói, một thứ bằng trái tim, một thứ bằng đôi tay, một thứ bằng cách nhường chỗ, một thứ bằng lòng bao dung.',hoi:'Người ấy cho đi được bao nhiêu mà không nghèo đi?',a:['Vài thứ thôi, rồi sẽ cạn','Cả bảy thứ','Không thứ nào, vì không có tiền'],dung:1,giai:'Cả bảy thứ. Và điều đặc biệt nhất: càng làm đúng, người cho không nghèo đi, mà chính phẩm chất của người cho được bồi đắp. Đó là hai cột và nóc nhà.'},
+  soi:{hoi:'Người gặp mình hôm nay nhận thêm được gì từ việc có mình ở đó?',a:['Mình kể được ít nhất một người, một thứ','Mình không chắc, chưa bao giờ tự hỏi câu này','Hôm nay hình như mình lấy đi nhiều hơn trao'],lua:[92,60,38],
+       t:['Bạn có nóc nhà rồi. Câu hỏi này là câu hỏi cuối ngày của cả chín Level, giữ gìn nó nhé.','Chưa bao giờ tự hỏi là chuyện bình thường, hầu hết chúng ta chưa từng. Từ tối nay, hỏi câu này một lần trước khi ngủ.','Cảm ơn bạn đã soi thật tới tận Level cuối. Người thấy mình lấy đi nhiều hơn trao, mai sẽ là người trao.']},
+  viet:'Tối nay, trước khi ngủ, mình trả lời câu hỏi lớn: hôm nay ai đã nhận thêm được gì từ việc có mình ở đó?',
+  trich:'Tâm đúng, nhìn đúng, nói đúng, làm đúng, tạo ra giá trị, thành phẩm chất, thành ảnh hưởng.'}
+];
+/* 9 câu ở Cổng Khởi Hành / Cổng Về, mỗi câu ứng với một Level */
+var CAU=[
+ {lv:'Nền Nhà',hoi:'Một cô bán hàng cười rất tươi, nói rất ngọt, nhưng cân thiếu cho khách. Nụ cười ấy thiếu gì?',a:['Thiếu chiêu bán hàng','Thiếu nền đạo đức ở dưới, nên thành diễn','Không thiếu gì, khách vẫn vui mà'],dung:1,giai:'Nụ cười, lời nói, ánh mắt, cái gì cũng diễn được. Cái làm cho chúng thật là phần nằm bên dưới: <strong>Đạo đức · Phẩm đức</strong>, làm đúng cả lúc không ai nhìn.'},
+ {lv:'Nhan Thí',hoi:'Cô bán hàng mệt rã rời vẫn ngẩng lên cười với bà cụ: "Bà cứ từ từ xem ạ." Trước cả món hàng, cô đã trao cho bà cụ cái gì?',a:['Một nét mặt đón bà','Một lời khuyên nên mua gì','Một chỗ ngồi'],dung:0,giai:'<strong>Nhan Thí</strong>: dùng nét mặt và cách mình có mặt để người khác thấy mình được đón. Bà cụ nói: cả ngày, đây là lần đầu có người nhìn bà mà cười.'},
+ {lv:'Nhãn Thí',hoi:'Bố thấy con làm vỡ cốc, nhìn con vài giây rồi hỏi: "Con có bị thương không?" Ánh mắt của bố nói gì?',a:['Cái cốc đắt lắm','Con quan trọng hơn cái cốc','Lần sau bố phạt'],dung:1,giai:'<strong>Nhãn Thí</strong>: cách mình nhìn một con người. Cùng một lỗi, ánh mắt của bố nói "con quan trọng hơn cái cốc".'},
+ {lv:'Ngôn Thí',hoi:'Thầy B nói: "Thầy thấy em sai ở phần này. Nhưng em làm được. Mai mình sửa cùng nhau." Câu ấy làm học sinh nghĩ gì?',a:['Mình ngu','Mình chưa làm được','Thầy chẳng quan tâm'],dung:1,giai:'<strong>Ngôn Thí</strong>: nói sự thật theo cách để người ta tốt lên được. "Mình ngu" và "mình chưa làm được" có thể dẫn tới hai cuộc đời khác nhau.'},
+ {lv:'Tâm Thí',hoi:'Bác bảo vệ đưa cái ô duy nhất của mình cho cô gái dưới mưa. Không ai bảo, không ai thấy. Cái gì đi trước việc làm của bác?',a:['Mong được thưởng','Quy định của tòa nhà','Tấm lòng'],dung:2,giai:'<strong>Tâm Thí</strong>: trao đi sự chân thành từ bên trong. Tâm là nguồn; nét mặt, ánh mắt, lời nói, việc làm là cái lộ ra.'},
+ {lv:'Thân Thí',hoi:'Lòng tốt có chân từ lúc nào?',a:['Từ lúc được kể lại','Từ lúc nó đứng dậy và bắt tay vào làm','Từ lúc có người xem'],dung:1,giai:'<strong>Thân Thí</strong>: biến lòng tốt thành việc làm. "Tôi thương bạn" là cảm xúc; "tôi giúp bạn" là việc làm.'},
+ {lv:'Tọa Thí',hoi:'Giám đốc nói: "Phần này tôi muốn nghe Minh trình bày." Ông vừa trao cho Minh cái gì?',a:['Một lời khen','Một bài kiểm tra','Một chỗ để lớn lên'],dung:2,giai:'<strong>Tọa Thí</strong>: nhường chỗ, nhường không gian, nhường cơ hội và vị trí để người khác tỏa sáng.'},
+ {lv:'Phòng Thí',hoi:'Bố mở cửa: "Vào nhà đi con", trước khi hỏi gì. Lòng bao dung ở đây nghĩa là gì?',a:['Đồng ý với mọi việc con đã làm','Cho con một chỗ để bắt đầu lại, nhưng vẫn giữ trách nhiệm','Quên hết chuyện cũ'],dung:1,giai:'<strong>Phòng Thí</strong> là bố thí lòng bao dung: cho một người chỗ để được sai, được sửa, được lớn lên. Bao dung khác dung túng: vẫn giữ ranh giới và trách nhiệm.'},
+ {lv:'Hai Cột và Nóc',hoi:'Người trao đi bảy món quà, ai được "ấm lòng" trước?',a:['Người nhận','Chính người trao','Không ai cả'],dung:1,giai:'Người trao được lợi trước: <strong>Công đức · Phước đức</strong> (cột trái). Rồi quan hệ và giá trị của mình được nâng lên (cột phải). Khi cả nhà đứng vững, nóc nhà hiện ra: <strong>Chất lượng · Cảnh giới cuộc sống</strong>.'}
+];
+
+/* ═══ TRẠNG THÁI ═══ */
+/* NHIỀU BÉ TRONG MỘT NHÀ (chị Hồng chốt 04/10/2026): tối đa 4 bé, mỗi bé một hồ sơ riêng (tên, châu lộc, Level đã xong, bốn phẩm chất,
+   lọ tình thương, cảm nghĩ). Khóa của bé gắn đuôi "@số bé"; bé số 1 giữ khóa cũ nên người chơi cũ không mất dữ liệu.
+   Dùng chung, không đuôi: âm thanh, danh sách hồ sơ, bé đang chọn. Đổi bé thì lưu bé đang chọn rồi tải lại trang. */
+var KEY='7monqua_v3',KEY_AM='7monqua_am',KEY_PROFILES='7monqua_profiles',KEY_ACTIVE='7monqua_active',MAX_BE=4,ACTIVE_ID='1';
+function nsKey(k,id){if(k===KEY_AM||k===KEY_PROFILES||k===KEY_ACTIVE)return k;var w=(id===undefined?ACTIVE_ID:String(id));return w==='1'?k:k+'@'+w;}
+function lsDoc(k,id){try{var d=JSON.parse(localStorage.getItem(nsKey(k,id)));return d&&typeof d==='object'?d:null;}catch(e){return null;}}
+function ssGet(k){try{return sessionStorage.getItem('7monqua_'+k);}catch(e){return null;}}
+function ssSet(k,v){try{if(v===null)sessionStorage.removeItem('7monqua_'+k);else sessionStorage.setItem('7monqua_'+k,v);}catch(e){}}
+try{var _a=String(JSON.parse(localStorage.getItem(KEY_ACTIVE)));if(/^[1-4]$/.test(_a))ACTIVE_ID=_a;}catch(e){}
+var S={ten:'',cl:0,lua:30,xong:[],ngoc:0,pre:null,post:null,ghi:{},lo:0,camnghi:''};
+(function(){var _s=lsDoc(KEY);if(_s){for(var k in _s)S[k]=_s[k];}})();
+function PROFILES(){try{var l=JSON.parse(localStorage.getItem(KEY_PROFILES));return Array.isArray(l)?l:[];}catch(e){return [];}}
+function tenBe(p){return p.name||('Bé '+p.id);}
+function coDuLieu(){return !!(S.ten||S.cl||S.xong.length||S.pre||S.post||S.lo||S.ngoc);}
+function syncProfile(){if(!coDuLieu())return;var l=PROFILES(),e=null;for(var i=0;i<l.length;i++)if(l[i].id===ACTIVE_ID)e=l[i];
+  if(e&&e.name===(S.ten||''))return;if(!e){e={id:ACTIVE_ID};l.push(e);}e.name=S.ten||'';try{localStorage.setItem(KEY_PROFILES,JSON.stringify(l));}catch(x){}}
+function luu(){try{localStorage.setItem(nsKey(KEY),JSON.stringify(S));}catch(e){}syncProfile();}
+/* gói SCORM chỉ báo LMS "hoàn thành" một lần theo tài khoản: bé nào trong nhà xong Level thì tính xong, đổi bé không làm tụt trạng thái */
+function daXongCaNha(n){if(S.xong.indexOf(n)>=0)return true;var l=PROFILES();for(var i=0;i<l.length;i++){var d=lsDoc(KEY,l[i].id);if(d&&d.xong&&d.xong.indexOf(n)>=0)return true;}return false;}
+function tongCaNha(){var t={be:0,cl:0,lo:0,level:0,ngoc:0,viet:0};var l=PROFILES();
+  for(var i=0;i<l.length;i++){var d=lsDoc(KEY,l[i].id)||{};t.be++;t.lo+=+d.lo||0;t.cl+=(+d.cl||0)+(+d.lo||0);t.level+=(d.xong||[]).length;t.ngoc+=+d.ngoc||0;t.viet+=Object.keys(d.ghi||{}).length;}
+  return t;}
+var hienCL=S.cl,rafCL=null,chotCL=null;
+function themCL(n){S.cl+=n;luu();var el=document.getElementById('cl'),tu=hienCL,den=S.cl,b=null;if(rafCL)cancelAnimationFrame(rafCL);
+  rafCL=requestAnimationFrame(function chay(t){if(!b)b=t;var k=Math.min((t-b)/500,1);hienCL=Math.round(tu+(den-tu)*k);el.textContent=hienCL;if(k<1)rafCL=requestAnimationFrame(chay);else{rafCL=null;hienCL=den;el.textContent=den;}});
+  if(chotCL)clearTimeout(chotCL);chotCL=setTimeout(function(){if(rafCL){cancelAnimationFrame(rafCL);rafCL=null;}hienCL=S.cl;el.textContent=S.cl;},620);
+  el.classList.add('pop');setTimeout(function(){el.classList.remove('pop')},360);}
+document.addEventListener('visibilitychange',function(){if(!document.hidden){hienCL=S.cl;document.getElementById('cl').textContent=S.cl;}});
+function datLua(v){S.lua=Math.max(8,Math.min(100,v));luu();document.getElementById('lua').style.width=S.lua+'%';}
+function themLua(n){datLua(S.lua+n);}
+function phaohoa(){keu('dung');var m=['#f5c70f','#eec459','#aa369e','#6fd8a8','#f5f1e8'],h=document.getElementById('phao');for(var i=0;i<34;i++){var d=document.createElement('div');d.className='hat';d.style.left=Math.random()*100+'%';d.style.top='-14px';d.style.background=m[i%m.length];d.style.animationDelay=(Math.random()*.35)+'s';d.style.animationDuration=(1.1+Math.random()*.9)+'s';h.appendChild(d);(function(x){setTimeout(function(){x.remove()},2300)})(d);}}
+function khoa(id){var bs=document.querySelectorAll('#'+id+' .chon');for(var i=0;i<bs.length;i++)bs[i].disabled=true;}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function tenGoi(){return S.ten||'bạn';}
+
+/* ═══ KHUNG MÀN ═══ */
+var V='cong',L=0,ST=0,A={};
+function hud(){document.getElementById('huyso').textContent=S.xong.length;document.getElementById('cl').textContent=S.cl;hienCL=S.cl;document.getElementById('lua').style.width=S.lua+'%';
+  var n=document.getElementById('nut-am');n.textContent=amBat?'🔊':'🔇';
+  var p=document.getElementById('pway'),h='';for(var i=1;i<=9;i++){var c=S.xong.indexOf(i)>=0?'done':((V==='level'&&L===i)?'on':'');h+='<div class="'+c+'">L'+i+'</div>';}p.innerHTML=h;}
+function sang(v,l,st){V=v;if(l!==undefined)L=l;ST=st||0;A={};keu('cham');render();baoScorm();window.scrollTo({top:0,behavior:'smooth'});}
+function render(){var app=document.getElementById('app'),h='';
+  if(V==='cong')h=vCong(false);else if(V==='ve')h=vCong(true);else if(V==='map')h=vMap();else if(V==='level')h=vLevel();else if(V==='who')h=vWho();else if(V==='ten')h=vTen();
+  app.innerHTML='<div class="man">'+h+'</div>';hud();}
+
+/* ═══ NGÔI NHÀ 9 PHẦN ═══ */
+function nhaHtml(moi){function o(id,extra){var lv=LV[id-1],co=S.xong.indexOf(id)>=0;return '<div class="o '+(extra||'')+(co?' co':'')+(moi===id?' moi':'')+'"><span>'+(co?lv.bt:'')+'</span><span class="nh">'+esc(lv.ten)+'</span></div>';}
+  var co9=S.xong.indexOf(9)>=0;
+  return '<div class="nha">'+
+   '<div class="o mai'+(co9?' co':'')+(moi===9?' moi':'')+'"><span class="nh">Chất lượng · Cảnh giới cuộc sống</span></div>'+
+   '<div class="o cot'+(co9?' co':'')+'"><span class="nh">Công đức · Phước đức</span></div>'+
+   o(2)+o(3)+o(4)+
+   '<div class="o cot'+(co9?' co':'')+'"><span class="nh">Quan hệ · Giá trị cá nhân</span></div>'+
+   o(6)+o(5,'tam')+o(7)+
+   '<div class="o" style="border:none;background:none"></div>'+o(8)+'<div class="o" style="border:none;background:none"></div>'+
+   '<div class="o nen'+(S.xong.indexOf(1)>=0?' co':'')+(moi===1?' moi':'')+'"><span class="nh">Đạo đức · Phẩm đức</span></div>'+
+  '</div>';}
+
+/* ═══ CỔNG KHỞI HÀNH / CỔNG VỀ ═══ */
+function vCong(ve){var kq=ve?S.post:S.pre;
+  if(ST===0){
+    if(!ve)return '<div class="tag">Cổng Khởi Hành</div><h1>Trước Khi Lên Đường</h1>'+
+      '<div class="nv-thoai"><div class="nv-duoc nv"></div><div class="loi">Chào bạn! Mình sẽ đi cùng bạn suốt chín Level sắp tới. Nhưng khoan đã, <strong>trước khi lên đường, mình muốn biết bạn đang đứng ở đâu.</strong></div></div>'+
+      '<p>Chào các <em class="hl">Game-thủ-minh-triết</em>!</p>'+
+      '<p>Mình sẽ cùng nhau xây một ngôi nhà: nền là <strong>Đạo đức · Phẩm đức</strong>, bảy phòng là <strong>bảy cách trao đi không tốn tiền</strong>, hai cột và nóc là cái người trao nhận lại. Trước khi vào, mời bạn trả lời chín câu ngắn, mỗi câu ứng với một Level.</p>'+
+      '<p>Đây <strong>không phải bài thi để chấm điểm</strong>. Cứ chọn theo cảm nhận, đừng nghĩ lâu. Qua hết Level 9, mình sẽ quay lại đúng chín câu này, để tự thấy mình đã đi được một đoạn đường thế nào.</p>'+
+      '<div class="hop"><div class="nhan-hop">Luật chơi</div><p style="margin:0;font-size:15px">"Không cần có tiền mới trao được." Chín Level, một ngôi nhà, bảy món quà ai cũng sẵn có.</p></div>'+
+      '<div class="hop"><div class="nhan-hop">Bảy cách bố thí trong "Thất Thí"</div><ol style="margin:0;padding-left:22px;font-size:15px;line-height:1.7">'+
+      '<li><strong>Nhan thí:</strong> bố thí nụ cười chân thành.</li>'+
+      '<li><strong>Nhãn thí:</strong> bố thí ánh mắt nhân ái, hiền từ.</li>'+
+      '<li><strong>Ngôn thí:</strong> bố thí lời nói vui vẻ, khích lệ, mang lại niềm tin.</li>'+
+      '<li><strong>Tâm thí:</strong> bố thí lòng trân trọng và biết ơn.</li>'+
+      '<li><strong>Thân thí:</strong> bố thí bằng hành động giúp đỡ thiết thực.</li>'+
+      '<li><strong>Tọa thí:</strong> nhường chỗ ngồi, hoặc tạo cơ hội, vị thế cho người khác.</li>'+
+      '<li><strong>Phòng thí:</strong> bố thí lòng bao dung, vị tha.</li></ol>'+
+      '<p class="nho" style="margin:10px 0 0">Bảy cách này là bảy phòng của ngôi nhà, Level 2 tới Level 8. Level 1 là nền nhà, Level 9 là hai cột và nóc.</p></div>'+
+      '<p class="nho">Trước khi đi, mình gọi bạn là gì cho thân?</p><textarea id="ten" placeholder="Tên bạn muốn được gọi trong game" style="min-height:52px">'+esc(S.ten)+'</textarea>'+
+      '<div class="hang"><button class="btn" onclick="batDau(false)">Bắt đầu →</button>'+(S.pre?'<button class="btn phu" onclick="sang(\'map\')">Vào ngôi nhà →</button>':'')+'</div>';
+    return '<div class="tag">Cổng Về · sau chín Level</div><h1>Nhìn Lại Đoạn Đường</h1>'+
+      '<div class="nv-thoai"><div class="nv-cup nv"></div><div class="loi">Chín Level, bạn đi hết rồi. Giờ quay lại <strong>đúng chín câu</strong> ở Cổng Khởi Hành, nhưng bằng một con mắt khác.</div></div>'+
+      '<p>Vẫn câu chữ ấy, nhưng lần này sau mỗi câu có <strong>giải thích đầy đủ</strong>. Không phải để chấm đúng sai, mà để gọi tên từng món quà một lần nữa, cho thật rõ.</p>'+
+      '<div class="hang"><button class="btn" onclick="batDau(true)">Trả lời lại chín câu →</button></div>';
+  }
+  if(ST===1){var c=CAU[A.i||0],i=A.i||0,h='<div class="cau-thanh">';for(var k=0;k<9;k++)h+='<span class="'+(k<i?'co':'')+'"></span>';h+='</div>';
+    h+='<div class="cau-so">Câu '+(i+1)+' / 9 · '+c.lv+'</div><h2>'+c.hoi+'</h2><div id="dapan">';
+    for(var j=0;j<3;j++)h+='<button class="chon" onclick="traLoi(this,'+j+','+(ve?1:0)+')">'+c.a[j]+'</button>';
+    return h+'</div><div id="ph"></div>';}
+  /* kết quả */
+  var h2='';
+  if(!ve){h2='<div class="tag">Điểm khởi hành</div><div class="diem-lon">'+kq.dung+'/9</div>'+
+    '<p class="giua" style="font-size:17px;margin-top:8px"><strong>Đây là điểm khởi hành của bạn.</strong></p>'+
+    '<p class="giua nho">Con số này không nói bạn giỏi hay chưa giỏi. Nó chỉ đánh dấu chỗ bạn đang đứng hôm nay, để cuối đường có cái mà so lại.</p><hr class="ngan">'+
+    '<div class="hop"><div class="nhan-hop">Level 1 đang chờ</div><p style="margin:0;font-size:15px"><strong>Nền Nhà · Đạo đức · Phẩm đức.</strong><br>Chưa trao quà ngay đâu. Mình đổ móng trước đã.</p></div>'+
+    '<div class="hang"><button class="btn" onclick="'+(GOI===1?'vaoLevel(1)':'sang(\'map\')')+'">'+(GOI===1?'Vào Level 1 →':'Vào ngôi nhà →')+'</button></div>';}
+  else{var truoc=S.pre?S.pre.dung:null;
+    h2='<div class="tag">Một hành trình khép lại</div>'+
+     (truoc===null?'<p class="giua nho">Máy này không có kết quả Cổng Khởi Hành, nên lần này mình chỉ nhìn con số hôm nay thôi.</p>':
+      '<div class="so-sanh"><div class="ss-o"><div class="ss-n">Trước khi học</div><div class="ss-s">'+truoc+'/9</div></div><div class="ss-mui">→</div><div class="ss-o sau"><div class="ss-n">Sau khi học</div><div class="ss-s">'+kq.dung+'/9</div></div></div>'+
+      (kq.dung>truoc?'<p class="giua" style="color:var(--vang-ruc);font-weight:700">Bạn đã đi được một đoạn đường thật.</p>':(kq.dung===truoc?'<p class="giua nho">Con số giữ nguyên, nhưng cái đã khác nằm ở chỗ <em>vì sao</em> bạn chọn như vậy.</p>':'')))+
+     '<hr class="ngan"><div class="huy"><div class="vong">🏡</div><div class="ten-huy">Người Xây Nhà Bảy Món Quà</div><p class="nho" style="margin:0">Bạn đã đi trọn chín Level, từ móng lên tới nóc.</p></div>'+nhaHtml()+
+     '<div id="pc-bang"></div><hr class="ngan">'+
+     '<h2>Ghép bảy món quà lại</h2><p>Tôi gặp một người. Tôi cho họ một <strong>nụ cười</strong>. Tôi nhìn họ bằng một <strong>ánh mắt</strong> hiền. Tôi nói với họ một <strong>lời tử tế</strong>. Tôi trao cho họ <strong>tấm lòng</strong>. Tôi giúp họ bằng <strong>việc làm</strong>. Tôi nhường cho họ <strong>một chỗ</strong>. Và tôi cho họ <strong>lòng bao dung</strong>, một chỗ để được là chính mình và lớn lên.</p>'+
+     '<div class="hop"><div class="nhan-hop">Câu đố cuối</div><p style="font-size:15px">Một người không có tiền, không có chức, không có tài sản gì lớn. Mỗi ngày người ấy gặp rất nhiều người, và vẫn cho được: một thứ bằng khuôn mặt, một thứ bằng đôi mắt, một thứ bằng lời nói, một thứ bằng trái tim, một thứ bằng đôi tay, một thứ bằng cách nhường chỗ, và một thứ bằng lòng bao dung.</p><p style="margin:0;font-size:15px"><strong>Người ấy cho đi được bao nhiêu mà không nghèo đi?</strong> Cả bảy thứ. Và càng làm đúng, chính phẩm chất của người cho càng dày lên.</p></div>'+
+     '<h2>Bảy câu hỏi mỗi ngày</h2><table class="bang7"><tr><td>Nhan</td><td>Hôm nay khuôn mặt mình đem lại cảm giác gì?</td></tr><tr><td>Nhãn</td><td>Mình đang nhìn người khác bằng ánh mắt nào?</td></tr><tr><td>Ngôn</td><td>Lời nói của mình đang nâng người khác lên, hay làm họ nhỏ lại?</td></tr><tr><td>Tâm</td><td>Bên trong mình thật ra đang có gì?</td></tr><tr><td>Thân</td><td>Mình đã làm một việc tốt cụ thể nào?</td></tr><tr><td>Tọa</td><td>Hôm nay mình đã nhường "chỗ" cho ai?</td></tr><tr><td>Phòng</td><td>Hôm nay mình đã bao dung với ai?</td></tr></table>'+
+     '<div class="trich">"Người gặp tôi hôm nay nhận thêm được gì từ việc có tôi ở đó?"</div>'+
+     '<p class="nho">Những gì bạn viết ở chín Level vẫn nằm trong túi châu ngọc, trên máy này.</p>'+
+     '<hr class="ngan"><h2>Lọ tình thương</h2>'+
+     '<div class="nv-thoai"><div class="nv-ngoc nv"></div><div class="loi">Bạn vừa học bảy cách trao đi không tốn tiền. Giờ thử trao thật một lần: <strong>trao lại một phần châu lộc</strong> của mình vào lọ tình thương, gửi cho người chơi sau.</div></div>'+
+     '<p class="nho">Châu lộc trong game không đổi ra tiền. Nhưng cảm giác lúc trao đi là thật, và đó là cột bên trái của ngôi nhà.</p>'+
+     '<div id="lo-vung">'+loHtml()+'</div>'+
+     '<hr class="ngan"><h2>Cảm nghĩ của bạn</h2><p class="nho">Vài dòng về hành trình vừa qua, và bạn có muốn chơi tiếp bộ game ở trình độ tiếp theo không.</p>'+
+     '<textarea id="camnghi" placeholder="Viết ra đây, chỉ cần vài dòng thật lòng.">'+esc(S.camnghi)+'</textarea>'+
+     '<div class="hang"><button class="btn phu" onclick="guiCamNghi()">Gửi cảm nghĩ</button><span class="nho" id="bao-camnghi">'+(S.camnghi?'✅ Đã gửi. Cảm ơn bạn.':'')+'</span></div>'+
+     '<div class="hang"><button class="btn" onclick="sang(\'map\')">Về ngôi nhà</button><button class="btn phu" onclick="moWho()">👨‍👩‍👧 Cả nhà · đổi bé</button><button class="btn phu" onclick="lamLai()">Làm lại từ đầu</button></div>';}
+  return h2;}
+function loHtml(){var day=Math.min(100,Math.round(S.lo/Math.max(1,S.lo+S.cl)*100));
+  var h='<div class="lo-khung"><div><div class="lo" id="lo"><div class="lo-day" style="height:'+day+'%"></div><div class="lo-tim">'+(S.lo>0?'❤️':'🤍')+'</div></div><div class="lo-so">'+S.lo+' 💎</div><div class="nho giua">đã trao vào lọ</div></div>'+
+   '<div class="stack" style="flex:1;min-width:200px"><p style="margin:0 0 8px">Bạn đang có <strong>'+S.cl+' châu lộc</strong>.</p><div class="lo-nut">'+
+   (S.cl>0?'<button class="btn phu" onclick="traoLo(Math.ceil(S.cl/3))">Trao một phần</button><button class="btn phu" onclick="traoLo(Math.ceil(S.cl/2))">Trao một nửa</button><button class="btn" onclick="traoLo(S.cl)">Trao tất cả</button>':'<span class="nho">Bạn đã trao hết châu lộc vào lọ. Túi trống mà lòng đầy.</span>')+
+   '</div><div id="lo-loi" class="nho" style="margin-top:8px">'+(S.lo>0?'Bạn đã trao <strong>'+S.lo+'</strong> châu lộc. Người trao được lợi trước.':'')+'</div></div></div>';return h;}
+function traoLo(n){n=Math.max(0,Math.min(n,S.cl));if(!n)return;S.cl-=n;S.lo+=n;luu();hienCL=S.cl;document.getElementById('cl').textContent=S.cl;keu('ngoc');phaohoa();
+  var v=document.getElementById('lo-vung');if(v){v.innerHTML=loHtml();var lo=document.getElementById('lo');if(lo){var r=document.createElement('div');r.className='lo-roi';r.textContent='💎';lo.appendChild(r);setTimeout(function(){r.remove();},900);}}}
+function guiCamNghi(){var t=document.getElementById('camnghi'),v=t?t.value.trim():'';var b=document.getElementById('bao-camnghi');if(!v){if(b)b.textContent='Một dòng thôi cũng được.';return;}S.camnghi=v;luu();try{SCORM.comment(v);}catch(e){}keu('dung');if(b)b.innerHTML='✅ Đã gửi. Cảm ơn bạn.';}
+function batDau(ve){if(!ve){var t=document.getElementById('ten');if(t)S.ten=t.value.trim();luu();}A={i:0,dung:0,dapAn:[]};ST=1;themCL(10);render();}
+function traLoi(b,j,ve){ve=!!ve;var i=A.i,c=CAU[i],dung=(j===c.dung);khoa('dapan');A.dapAn.push(dung?1:0);if(dung){A.dung++;phaohoa();}else keu('sai');
+  themCL(dung?25:12);datLua(20+Math.round(A.dung/9*70));var sp=document.querySelectorAll('.cau-thanh span');if(sp[i])sp[i].className='co';
+  var html;
+  if(ve){b.className='chon '+(dung?'dung':'sai');document.querySelectorAll('#dapan .chon')[c.dung].classList.add('dung');
+    html='<div class="phanhoi"><div class="dau">'+(dung?'✅ Đúng rồi':'💡 Gọi tên lại một lần nữa nhé')+'</div><p>'+c.giai+'</p><span class="thuong">+'+(dung?25:12)+' châu lộc</span></div>';}
+  else{b.classList.add('picked');html='<div class="phanhoi"><div class="dau">📝 Mình ghi nhận rồi</div><p>Chưa nói đúng sai vội. Câu trả lời nằm ở <strong>Level '+(i+1)+': '+c.lv+'</strong>, bạn sắp đi qua đó.</p><span class="thuong">+'+(dung?25:12)+' châu lộc</span></div>';}
+  var con=(i<8);html+='<div class="hang"><button class="btn" onclick="'+(con?'cauSau('+(ve?1:0)+')':'xemKQ('+(ve?1:0)+')')+'">'+(con?'Câu tiếp theo →':'Xem kết quả →')+'</button></div>';
+  document.getElementById('ph').innerHTML=html;}
+function cauSau(ve){A.i++;render();window.scrollTo({top:0,behavior:'smooth'});}
+function xemKQ(ve){ve=!!ve;var kq={dung:A.dung,dapAn:A.dapAn};if(ve)S.post=kq;else{S.pre=kq;pcGhiNhan('cong');}luu();ST=2;themCL(40);datLua(100);phaohoa();keu('huy');render();baoScorm();if(ve)pcVe('pc-bang');}
+
+/* ═══ HÔM NAY BÉ NÀO CHƠI? ═══ */
+var TRUOC=null;
+function moWho(){if(V==='who')return;if(V!=='ten')TRUOC={V:V,L:L,ST:ST,A:A};V='who';keu('cham');render();window.scrollTo({top:0,behavior:'smooth'});}
+function danhSachBe(){var l=PROFILES().slice(),co=false;for(var i=0;i<l.length;i++)if(l[i].id===ACTIVE_ID)co=true;
+  if(!co&&S.ten)l.push({id:ACTIVE_ID,name:S.ten});if(!co&&!S.ten&&ACTIVE_ID==='1'&&!l.length)l.push({id:'1',name:''});
+  l.sort(function(a,b){return +a.id-+b.id;});return l;}
+function vWho(){var l=danhSachBe(),h='<div class="tag">Cả nhà</div><h1>Hôm nay bé nào chơi?</h1>'+
+  '<div class="nv-thoai"><div class="nv-duoc nv"></div><div class="loi">Mỗi bé có <strong>ngôi nhà, châu lộc và lọ tình thương riêng</strong>. Bố mẹ chơi cùng từng bé, mỗi lần một bé nhé.</div></div><div class="stack">';
+  for(var i=0;i<l.length;i++){var p=l[i],dang=(p.id===ACTIVE_ID);
+    h+='<button type="button" class="lv'+(dang?' sap':'')+'" onclick="chonBe(\''+p.id+'\')"><div class="so">'+p.id+'</div><div class="lv-t"><div class="lv-ten">'+esc(tenBe(p))+'</div></div><div class="lv-tt">'+(dang?'Đang chơi ✓':'Vào chơi →')+'</div></button>';}
+  h+='</div>';
+  if(l.length<MAX_BE)h+='<div class="hang"><button type="button" class="btn" id="whoAdd" onclick="themBe()">➕ Thêm bé</button></div>';
+  else h+='<p class="nho giua" id="whoMsg" role="alert">Tối đa 4 bé.</p>';
+  var t=tongCaNha();
+  h+='<div class="hop" id="tong-ca-nha"><div class="nhan-hop">Tổng cả nhà · '+t.be+' / '+MAX_BE+' bé</div>'+
+    '<p style="margin:6px 0">💎 <strong>'+t.cl+'</strong> châu lộc đã đào</p>'+
+    '<p style="margin:6px 0">💝 <strong>'+t.lo+'</strong> châu lộc đã trao vào lọ tình thương</p>'+
+    '<p style="margin:6px 0">🏡 <strong>'+t.level+'</strong> Level đã xong</p>'+
+    '<p style="margin:6px 0">✨ <strong>'+t.ngoc+'</strong> viên châu ngọc đã lật · ✍️ <strong>'+t.viet+'</strong> điều đã viết ra</p>'+
+    '<p class="nho" style="margin:8px 0 0">Mỗi bé một hồ sơ riêng. Ở đây chỉ cộng lại cho cả nhà, không xếp hạng.</p></div>'+
+    '<div class="hop" id="chung-nhan-chung"><div class="nhan-hop">Dành cho bố mẹ · Chứng nhận khi cả nhà dùng chung một tài khoản</div>'+
+    '<p style="margin:6px 0;font-size:14px">Cả nhà đang chơi chung trên một tài khoản đăng ký, nên chứng nhận sẽ mang tên người đăng ký, dù người hoàn thành game là bé. Muốn hệ thống Game-học ghi nhận chứng chỉ cuối khóa riêng cho từng bé, bố mẹ hãy đăng ký thành viên riêng cho mỗi bé. Hoặc nếu muốn và nếu làm được, bố mẹ có thể nhờ AI soạn lệnh để thay tên của bé vào chứng chỉ (bố mẹ tự làm). Vườn Game-học Vietwise đồng ý với cách này, vì cả nhà dùng chung một tài khoản sẽ tiết kiệm hơn.</p></div>'+
+    '<div class="hang"><button type="button" class="btn phu" onclick="veTuWho()">← Quay lại</button></div>';
+  return h;}
+function veTuWho(){if(TRUOC){V=TRUOC.V;L=TRUOC.L;ST=TRUOC.ST;A=TRUOC.A;TRUOC=null;render();window.scrollTo({top:0});}else khoiDong();}
+function doiBe(id,hienWho){try{localStorage.setItem(KEY_ACTIVE,JSON.stringify(String(id)));}catch(e){}ssSet('picked','1');ssSet('who',hienWho?'1':null);location.reload();}
+function chonBe(id){keu('cham');if(id===ACTIVE_ID){ssSet('picked','1');TRUOC=null;if(!S.ten&&ACTIVE_ID!=='1'){V='ten';render();}else{khoiDong();}}else doiBe(id,false);}
+function themBe(){var l=danhSachBe();if(l.length>=MAX_BE)return;var dung={},id=null;for(var i=0;i<l.length;i++)dung[l[i].id]=1;
+  for(var j=1;j<=MAX_BE;j++){if(!dung[String(j)]){id=String(j);break;}}if(id){keu('mo');doiBe(id,false);}}
+/* màn nhập tên cho bé mới */
+function vTen(){return '<div class="tag">Bé mới · bé số '+ACTIVE_ID+'</div><h1>Bé tên là gì?</h1>'+
+  '<div class="nv-thoai"><div class="nv-duoc nv"></div><div class="loi">Chào bé mới! Mình gọi bé là gì cho thân? Bé sẽ có <strong>hồ sơ riêng</strong>, bắt đầu từ đầu.</div></div>'+
+  '<textarea id="ten-be" placeholder="Tên bé muốn được gọi trong game" style="min-height:52px"></textarea><p class="nho" id="ten-be-loi" role="alert" style="min-height:20px"></p>'+
+  '<div class="hang"><button class="btn" onclick="luuTenBe()">Vào chơi →</button><button class="btn phu" id="tenVeDs" onclick="veDanhSach()">← Về danh sách bé</button></div>';}
+function luuTenBe(){var t=document.getElementById('ten-be'),v=t?t.value.trim():'';if(!v){document.getElementById('ten-be-loi').textContent='Bé nhập tên giúp mình nhé.';return;}
+  S.ten=v;luu();keu('mo');khoiDong();}
+function veDanhSach(){var l=PROFILES(),id=l.length?l[0].id:'1';doiBe(id,true);}
+
+/* ═══ BẢN ĐỒ NGÔI NHÀ ═══ */
+function vMap(){var sap=S.xong.length+1;var h='<div class="tag">Ngôi nhà của '+esc(tenGoi())+'</div><h1>Ngôi Nhà Của 7 Món Quà</h1>'+
+  '<div class="nv-thoai"><div class="nv-duoc nv"></div><div class="loi">'+(S.xong.length===0?'Mình bắt đầu từ <strong>nền nhà</strong>. Chưa vội trao quà, đổ móng trước đã.':(S.xong.length>=9?'Nhà xong rồi, mái đã hiện! Giờ mình ra <strong>Cổng Về</strong> nhìn lại đoạn đường vừa đi.':'Nhà sáng được <strong>'+S.xong.length+'/9</strong> rồi. Level tiếp theo đang chờ.'))+'</div></div>'+nhaHtml();
+  h+='<div style="margin-top:14px">';
+  for(var i=1;i<=9;i++){var lv=LV[i-1],xong=S.xong.indexOf(i)>=0,mo=GOI?(i===GOI):(xong||i===sap);
+    h+='<button class="lv'+(xong?' xong':(i===sap?' sap':''))+'" '+(mo?'onclick="vaoLevel('+i+')"':'disabled')+'><div class="so">'+i+'</div><div class="lv-t"><div class="lv-ten">'+lv.bt+' '+esc(lv.ten)+'</div><div class="lv-mo">'+esc(lv.phu)+'</div></div><div class="lv-tt">'+(xong?'Xong':(mo?'Vào →':(GOI?'Bài khác':'Khóa')))+'</div></button>';}
+  h+='</div>';
+  if(S.xong.length>=9&&(!GOI||GOI===9))h+='<div class="hang"><button class="btn" onclick="sang(\'ve\')">Ra Cổng Về →</button></div>';
+  if(GOI&&S.xong.indexOf(GOI)<0)h+='<p class="nho" style="margin-top:10px">Bài học này là <strong>Level '+GOI+'</strong>. Các Level khác nằm ở các bài khác trong khóa.</p>';
+  if(!S.pre&&(!GOI||GOI===1))h+='<p class="nho" style="margin-top:14px">Bạn chưa ghé Cổng Khởi Hành. <button class="btn phu" onclick="sang(\'cong\')">Ghé Cổng Khởi Hành</button></p>';
+  h+='<div class="hang"><button class="btn phu" onclick="moWho()">👨‍👩‍👧 Cả nhà · đổi bé</button></div>';
+  h+='<div id="pc-bang" style="margin-top:10px"></div>';
+  setTimeout(function(){pcVe('pc-bang');},0);
+  return h;}
+function vaoLevel(i){sang('level',i,0);}
+function lamLai(){try{localStorage.removeItem(nsKey(KEY));localStorage.removeItem(nsKey(PC_KEY));}catch(e){}S={ten:S.ten,cl:0,lua:30,xong:[],ngoc:0,pre:null,post:null,ghi:{}};luu();sang('cong');}
+
+/* ═══ MỘT LEVEL · 6 màn ═══ */
+function vLevel(){var lv=LV[L-1],tag='Level '+L+' / 9 · '+esc(lv.ten),h='';
+  if(ST===0){h='<div class="tag">'+tag+'</div><h1>'+esc(lv.ten)+'</h1><p class="nho" style="margin-top:-6px">'+esc(lv.phu)+'</p>'+
+    '<div class="nv-thoai"><div class="nv-duoc nv"></div><div class="loi">'+lv.thoai+'</div></div>'+
+    '<p>Chào <em class="hl">'+esc(tenGoi())+'</em>.</p>'+lv.lagi.map(function(p){return '<p>'+p+'</p>';}).join('')+
+    '<div class="hop"><div class="nhan-hop">Nhiệm vụ Level '+L+'</div><p style="margin:0;font-size:15px">'+lv.nhiemvu+'</p></div>'+
+    '<div class="hang"><button class="btn" onclick="sang(\'level\','+L+',1)">Nhận nhiệm vụ →</button></div>';}
+  else if(ST===1){h='<div class="tag">'+tag+' · Hai câu chuyện</div><h2>Hai lá bài úp</h2><p>Hai câu chuyện rất ngắn, chuyện đời thật. <em class="hl">Lật từng lá lên</em>, mỗi lá lật ra là một viên châu ngọc rơi vào túi của bạn.</p>'+
+    '<div class="bai-luoi">'+[0,1].map(function(i){var c=lv.chuyen[i];return '<button class="bai'+(A['lat'+i]?' lat':'')+'" id="bai'+i+'" onclick="lat('+i+')"><div class="bai-trong"><div class="mat mat-truoc"><div class="nv-hoi nv-bia"></div><div class="nhan">Câu chuyện '+(i+1)+'</div></div><div class="mat mat-sau"><div class="bieu">'+lv.bt+'</div><div class="ten">'+esc(c.ten)+'</div><div class="mo">'+esc(c.ket)+'</div></div></div></button>';}).join('')+'</div>'+
+    '<div class="tui">'+[0,1].map(function(i){return '<div class="ngoc'+(A['lat'+i]?'':' trong')+'" id="ng'+i+'">'+(A['lat'+i]?'💎':'')+'</div>';}).join('')+'</div>'+
+    '<div id="chuyen">'+[0,1].map(function(i){if(!A['lat'+i])return '';var c=lv.chuyen[i];return '<div class="chuyen"><div class="ten">'+esc(c.ten)+'</div>'+c.p.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'<p class="ket">'+esc(c.ket)+'</p></div>';}).join('')+'</div>'+
+    '<div id="ph1">'+(A.lat0&&A.lat1?'<div class="hang"><button class="btn" onclick="sang(\'level\','+L+',2)">Sang câu đố →</button></div>':'')+'</div>';}
+  else if(ST===2){var q=A.q||0,d=lv.do[q];h='<div class="tag">'+tag+' · Câu đố</div><div class="cau-so">Câu đố '+(q+1)+' / '+lv.do.length+'</div><h2>'+esc(d.hoi)+'</h2><p class="nho">Chọn sai vẫn có châu lộc, vì chỗ sai mới là chỗ học được nhiều nhất.</p><div id="dapan">'+d.a.map(function(a,j){return '<button class="chon" onclick="doDo(this,'+j+')">'+esc(a)+'</button>';}).join('')+'</div><div id="ph"></div>';}
+  else if(ST===3){var dn=lv.doan;h='<div class="tag">'+tag+' · Đoán Thí</div><h2>Nhìn đời bằng con mắt bảy Thí</h2>'+
+    '<div class="nv-thoai"><div class="nv-hoi nv"></div><div class="loi">Một chuyện có thật. <strong>Bạn đoán xem đây là Thí gì?</strong></div></div>'+
+    '<div class="hop"><div class="nhan-hop">Tình huống</div><p style="margin:0;font-size:15.5px">'+esc(dn.tinh)+'</p></div><p><strong>'+esc(dn.hoi)+'</strong></p>'+
+    '<div id="dapan">'+dn.a.map(function(a,j){return '<button class="chon" onclick="doan(this,'+j+')">'+esc(a)+'</button>';}).join('')+'</div><div id="ph"></div>';}
+  else if(ST===4){var s=lv.soi;h='<div class="tag">'+tag+' · Soi gương</div>'+
+    '<div class="nv-thoai"><div class="nv-guong nv"></div><div class="loi">Màn này không có đúng sai. <strong>Cứ soi thật</strong>, ngọn lửa trên thanh phía trên sẽ chỉnh theo đúng câu bạn chọn.</div></div>'+
+    '<h2>'+esc(s.hoi)+'</h2><div id="dapan">'+s.a.map(function(a,j){return '<button class="chon" onclick="soi(this,'+j+')">'+esc(a)+'</button>';}).join('')+'</div><div id="ph"></div>';}
+  else if(ST===5){var vt=S.ghi[L]||'';h='<div class="tag">'+tag+' · Cất vào túi</div><h2>Một việc làm được ngay ngày mai</h2><p><strong>'+esc(lv.viet)+'</strong></p>'+
+    '<textarea id="ghi" placeholder="Viết ra đây. Chỉ mình bạn đọc được, và nó theo bạn suốt các Level còn lại.">'+esc(vt)+'</textarea>'+
+    '<div class="hang"><button class="btn phu" onclick="luuGhi()">Cất vào túi châu ngọc</button><span class="nho" id="bao-luu">'+(vt?'✅ Đã cất.':'')+'</span></div>'+
+    '<div class="hang"><button class="btn" onclick="ketLevel()">Kết Level '+L+' →</button></div>';}
+  else{h='<div class="tag">'+tag+' · Kết Level</div>'+
+    '<div class="nv-thoai"><div class="nv-cup nv"></div><div class="loi">'+(L===9?'Nóc nhà hiện rồi. <strong>Bạn xây xong rồi đấy.</strong>':'Hai viên châu ngọc, bạn tự tay lật ra. <strong>Mình chỉ đi bên cạnh thôi.</strong>')+'</div></div>'+
+    '<div class="huy"><div class="vong">'+lv.bt+'</div><div class="ten-huy">'+esc(lv.huy)+'</div><p class="nho" style="margin:0">Huy hiệu Level '+L+' · '+esc(lv.phu)+'</p></div>'+nhaHtml(L)+
+    '<p class="giua nho">Nhà sáng được <strong>'+S.xong.length+'/9</strong> phần rồi.</p><div id="pc-bang"></div>'+
+    '<div class="trich">"'+esc(lv.trich)+'"</div>'+
+    '<div class="hang">'+(L<9?(GOI?'<span class="nho">Level '+(L+1)+': '+esc(LV[L].ten)+' nằm ở bài tiếp theo trong khóa. Bài này tính là xong rồi.</span>':'<button class="btn" onclick="vaoLevel('+(L+1)+')">Level '+(L+1)+': '+esc(LV[L].ten)+' →</button>'):'<button class="btn" onclick="sang(\'ve\')">Ra Cổng Về →</button>')+'<button class="btn phu" onclick="sang(\'map\')">Về ngôi nhà</button></div>';
+    setTimeout(function(){pcVe('pc-bang');},0);}
+  return h;}
+function lat(i){if(A['lat'+i])return;A['lat'+i]=true;S.ngoc++;luu();themCL(25);themLua(6);keu('ngoc');
+  var lv=LV[L-1],c=lv.chuyen[i];document.getElementById('bai'+i).classList.add('lat');var n=document.getElementById('ng'+i);n.className='ngoc';n.textContent='💎';
+  document.getElementById('chuyen').innerHTML+='<div class="chuyen"><div class="ten">'+esc(c.ten)+'</div>'+c.p.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'<p class="ket">'+esc(c.ket)+'</p></div>';
+  if(A.lat0&&A.lat1){phaohoa();themCL(20);document.getElementById('ph1').innerHTML='<div class="phanhoi"><div class="dau">💎 Đủ hai viên!</div><p>Hai câu chuyện có một điểm chung: <strong>không ai trong đó cần tiền để trao.</strong> Giờ xem bạn đọc ra được gì.</p><span class="thuong">+20 châu lộc</span></div><div class="hang"><button class="btn" onclick="sang(\'level\','+L+',2)">Sang câu đố →</button></div>';}}
+function doDo(b,j){var lv=LV[L-1],q=A.q||0,d=lv.do[q],dung=(j===d.dung);khoa('dapan');b.className='chon '+(dung?'dung':'sai');document.querySelectorAll('#dapan .chon')[d.dung].classList.add('dung');
+  if(dung)phaohoa();else{keu('sai');pcGhiNhan('sai');}themCL(dung?30:15);themLua(dung?8:4);
+  var con=(q<lv.do.length-1);
+  document.getElementById('ph').innerHTML='<div class="phanhoi"><div class="dau">'+(dung?'✅ Đúng rồi':'💡 Chỗ này nhiều người nhầm')+'</div><p>'+esc(d.giai)+'</p><span class="thuong">+'+(dung?30:15)+' châu lộc · 🔥 ngọn lửa sáng thêm</span></div>'+
+    '<div class="hang"><button class="btn" onclick="'+(con?'cauDoSau()':'sang(\'level\','+L+',3)')+'">'+(con?'Câu đố tiếp →':'Đoán Thí nào →')+'</button></div>';}
+function cauDoSau(){A.q=(A.q||0)+1;render();window.scrollTo({top:0,behavior:'smooth'});}
+function doan(b,j){var lv=LV[L-1],d=lv.doan,dung=(j===d.dung);khoa('dapan');b.className='chon '+(dung?'dung':'sai');document.querySelectorAll('#dapan .chon')[d.dung].classList.add('dung');
+  if(dung)phaohoa();else{keu('sai');pcGhiNhan('sai');}themCL(dung?30:15);themLua(dung?6:3);
+  document.getElementById('ph').innerHTML='<div class="phanhoi"><div class="dau">'+(dung?'✅ Đúng rồi, là nó':'💡 Gần đúng, nhìn kỹ thêm chút nữa')+'</div><p>'+esc(d.giai)+'</p><span class="thuong">+'+(dung?30:15)+' châu lộc</span></div><div class="hang"><button class="btn" onclick="sang(\'level\','+L+',4)">Soi lại mình một chút →</button></div>';}
+function soi(b,j){var lv=LV[L-1],s=lv.soi;khoa('dapan');b.classList.add('picked');datLua(s.lua[j]);themCL(20);
+  document.getElementById('ph').innerHTML='<div class="phanhoi"><div class="dau">🔥 Ngọn lửa của bạn: '+S.lua+'%</div><p>'+s.t[j]+'</p><span class="thuong">+20 châu lộc</span></div><div class="hang"><button class="btn" onclick="sang(\'level\','+L+',5)">Tiếp →</button></div>';}
+function luuGhi(){var v=document.getElementById('ghi').value.trim();if(!v){document.getElementById('bao-luu').textContent='Một dòng thôi cũng được.';return;}S.ghi[L]=v;luu();pcGhiNhan('viet',L);themCL(20);keu('ngoc');document.getElementById('bao-luu').innerHTML='✅ Đã cất. <strong>+20 châu lộc</strong>';}
+function ketLevel(){if(S.xong.indexOf(L)<0){S.xong.push(L);S.xong.sort(function(a,b){return a-b;});luu();pcGhiNhan('chang',L);themCL(50);datLua(100);}keu('huy');ST=6;render();baoScorm();phaohoa();setTimeout(phaohoa,700);window.scrollTo({top:0,behavior:'smooth'});}
+
+/* khởi động: chưa qua cổng thì vào cổng, qua rồi thì vào bản đồ */
+function khoiDong(){if(!GOI){V=S.pre?'map':'cong';ST=0;}else if(GOI===1&&!S.pre){V='cong';ST=0;}else{V='level';L=GOI;ST=S.xong.indexOf(GOI)>=0?6:0;}A={};render();baoScorm();}
+syncProfile();   /* người chơi cũ (khóa không đuôi) tự thành bé số 1 */
+(function(){var hoiWho=ssGet('who')==='1';ssSet('who',null);
+  if(!S.ten&&ACTIVE_ID!=='1'){V='ten';render();}
+  else if(hoiWho||(PROFILES().length>=2&&ssGet('picked')!=='1')){V='who';render();}
+  else khoiDong();})();
+window.__NQ={st:function(){return S;},sang:sang,reset:function(){try{localStorage.removeItem(nsKey(KEY));localStorage.removeItem(nsKey(PC_KEY));}catch(e){}location.reload();}};
+</script>
+</body>
+</html>
