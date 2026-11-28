@@ -1,0 +1,16 @@
+{
+  "name": "Vườn Vòng Đời",
+  "short_name": "Vườn Vòng Đời",
+  "description": "Game 3D về vòng đời trong tự nhiên cho trẻ 3-12 tuổi, Vietwise.",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFEF3",
+  "theme_color": "#FFFEF3",
+  "icons": [
+    { "src": "bieu-tuong-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "bieu-tuong-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
