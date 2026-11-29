@@ -100,8 +100,6 @@ var pad=function(i){return i<10?'0'+i:''+i;};
 var TUOI3=function(id){return ['3-5','6-8','9-12'].map(function(t){return {ten:'Bé '+t.replace('-','–')+' tuổi',loc:t,nut:L(function(i){return id+'-'+t+'-l'+i;},3).map(function(x){return ['Level '+x[0],x[1]];})};});};
 var DS=[
  {nhom:'Cho bé',ds:[
-  {ten:'Robi Smiles Explorer · Quặng Ngọc song ngữ',mo:'Mỗi tuần một vùng đất, mỗi ngày một chặng. Bé chọn chơi bằng tiếng Anh hoặc tiếng Việt.',nhan:['Anh – Việt','4 tuần × 7 chặng'],loc:['3-5','6-8','9-12'],tuoi:'3–15 tuổi',
-   khoi:[['Tuần 1 · Iquique, Chile','01'],['Tuần 2 · London, Anh','02'],['Tuần 3 · Tokyo, Nhật Bản','03'],['Tuần 4 · Loikaw, Myanmar','04']].map(function(w){return {ten:w[0],nut:L(function(i){return 'robi-t'+w[1]+'-c'+i;},7).map(function(x){return ['Chặng '+x[0],x[1]];})};})},
   {ten:'Mầm Xanh Lá · Sống thuận tự nhiên',mo:'Cùng bạn Mầm Mori về quê thăm Bà Nội, theo hạt đậu nhỏ từ lúc ngủ trong đất đến khi thành ly sữa hạt.',nhan:['3 level mỗi tuổi'],loc:['3-5','6-8','9-12'],khoi:TUOI3('mam-xanh-la')},
   {ten:'Mật Mật · Hành trình trao vị ngọt',mo:'Cùng chú ong Mật Mật khám phá Tây Bắc và núi đá Đồng Văn, nơi hoa bạc hà hoang dã làm nên mật ong.',nhan:['3 level mỗi tuổi'],loc:['3-5','6-8','9-12'],khoi:TUOI3('mat-mat')},
   {ten:'Ngon Bổ Thuận Tự Nhiên',mo:'Cùng bạn Nấm và Bác Chuyên gia khám phá năm quy tắc ăn uống ngon bổ, dễ như đếm năm ngón tay.',nhan:['3 level mỗi tuổi'],loc:['3-5','6-8','9-12'],khoi:TUOI3('ngon-bo')},
