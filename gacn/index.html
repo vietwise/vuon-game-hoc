@@ -510,6 +510,14 @@ mark{background:linear-gradient(180deg,transparent 58%,rgba(249,193,45,.75) 58%)
 @keyframes mwspin{to{transform:rotate(360deg)}}
 @keyframes wglow{0%,100%{box-shadow:0 0 0 2px color-mix(in srgb,var(--wc) 22%,transparent)}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--wc) 6%,transparent)}}
 @media (prefers-reduced-motion: reduce){.wopen,.wopen .mwheel .mwr{animation:none}}
+/* v2.9 chọn ngôn ngữ */
+.brandrow .bt b,.brandrow .bt small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.langpick{flex:none;position:relative}
+.langpick .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.langpick select{appearance:none;-webkit-appearance:none;font:600 13px/1 var(--display);color:var(--topink,#0018F9);background-color:transparent;border:1.5px solid var(--line);border-radius:999px;padding:7px 22px 7px 10px;min-height:34px;max-width:104px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 12px) 15px,calc(100% - 8px) 15px;background-size:4px 4px;background-repeat:no-repeat}
+.langpick select option{color:#0B1A6B;background:#fff}
+html.i18n-wait #app,html.i18n-wait .bnav,html.i18n-wait .brandrow .bt{visibility:hidden}
+@media (max-width:360px){.brandrow .logo{display:none}}
 /* v2.8 đầu trang có logo GACN */
 .brandrow .appic{width:40px;height:40px;border-radius:10px;flex:none;box-shadow:0 2px 8px -2px rgba(0,24,249,.45)}
 .brandrow .bt{flex:1;min-width:0}
@@ -540,7 +548,7 @@ mark{background:linear-gradient(180deg,transparent 58%,rgba(249,193,45,.75) 58%)
 </head>
 <body>
 <header class="top">
-  <div class="brandrow"><img class="appic" src="icon-192.png" alt="GACN" width="40" height="40"><div class="bt"><b>Giáo án cá nhân</b><small>Hạnh phúc · Hữu ích · Tiến hóa</small></div><span class="logo"><img src="logo-vuon-game-hoc.jpg" alt="Vietwise · Vườn Game-học"></span></div>
+  <div class="brandrow"><img class="appic" src="icon-192.png" alt="GACN" width="40" height="40"><div class="bt"><b>Giáo án cá nhân</b><small>Hạnh phúc · Hữu ích · Tiến hóa</small></div><label class="langpick"><span class="sr">Ngôn ngữ</span><select id="langSel" aria-label="Ngôn ngữ / Language"></select></label><span class="logo"><img src="logo-vuon-game-hoc.jpg" alt="Vietwise · Vườn Game-học"></span></div>
 </header>
 <main id="app"></main>
 <nav class="tabs bnav" aria-label="Điều hướng"></nav>
@@ -548,7 +556,7 @@ mark{background:linear-gradient(180deg,transparent 58%,rgba(249,193,45,.75) 58%)
 <script>
 (function () {
   'use strict';
-  var VERSION = '2.8.0';
+  var VERSION = '2.9.0';
   var KEY = 'gacn-v1';
   var ZALO = 'https://zalo.me/0977206471';
   var LEGAL = {
@@ -685,7 +693,7 @@ mark{background:linear-gradient(180deg,transparent 58%,rgba(249,193,45,.75) 58%)
     var q = NUDGES[(parse(k).getTime() / 864e5 | 0) % NUDGES.length];
     if (tstep == null) tstep = autoStep(d, isToday);
     var ss = stepState(d), h = '';
-    h += '<div class="daybar"><button class="iconbtn" data-go="-1" aria-label="Ngày trước">' + ic('back') + '</button><div class="d">' + (isToday ? 'Hôm nay' : esc(pretty(k))) + (isToday ? '<small>' + esc(pretty(k)) + '</small>' : '') + '<small class="bd">' + ic('cal') + ' ' + esc(bLine(bday(k))) + '</small></div><button class="iconbtn" data-go="1" aria-label="Ngày sau"' + (isToday ? ' disabled style="opacity:.35"' : '') + '>' + ic('arrow') + '</button></div>';
+    h += '<div class="daybar"><button class="iconbtn" data-go="-1" aria-label="Ngày trước">' + ic('back') + '</button><div class="d">' + (isToday ? 'Hôm nay' : esc(pretty(k))) + (isToday ? '<small>' + esc(pretty(k)) + '</small>' : '') + '</div><button class="iconbtn" data-go="1" aria-label="Ngày sau"' + (isToday ? ' disabled style="opacity:.35"' : '') + '>' + ic('arrow') + '</button></div>';
     if (tstep === 0) h += '<div class="quote"><img src="be-nam-guong.webp" alt="" width="54" height="54"><div><p>' + esc(q[0]) + '</p><small>Lời nhắn hôm nay · ' + esc(q[1]) + '</small><p class="qm"><b>' + esc(bName(bday(k)).replace(/^t/, 'T')) + '.</b> ' + esc(bSentence(bday(k)).replace(/^Tháng này /, '').replace(/^./, function (c) { return c.toUpperCase(); })) + '</p></div></div>';
     h += stepper([['sun', 'Chủ đích', 'Đầu ngày'], ['bolt', 'Phát sinh', 'Trong ngày'], ['gem', 'Tổng kết', 'Cuối ngày']], tstep, 'data-ts', ss);
     if (tstep === 0) h += panelIntent(d, pd, pk, k, isToday);
@@ -816,7 +824,7 @@ mark{background:linear-gradient(180deg,transparent 58%,rgba(249,193,45,.75) 58%)
     if (d.review.why) L.push('- Nhờ: ' + d.review.why);
     if (d.review.feel) L.push('- Niềm vui, phần thưởng trong lương tâm: ' + d.review.feel);
     if ((d.review.tomorrow || []).length) L.push('- Chủ đích ngày mai: ' + d.review.tomorrow.map(up).join(', '));
-    return L.join('\n');
+    return trShare(L.join('\n'));
   }
   function copyText(t) {
     if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return fallback(); });
@@ -1313,7 +1321,84 @@ mark{background:linear-gradient(180deg,transparent 58%,rgba(249,193,45,.75) 58%)
 
   function flush() { if (!saveT) return; clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   window.addEventListener('pagehide', flush); document.addEventListener('visibilitychange', function () { if (document.hidden) flush(); });
-  load(); applyTheme(); carryWeek(); render();
+
+  // ---------- Đa ngôn ngữ: dịch giao diện sau khi vẽ, từ điển ở i18n/<mã>.json (khóa là chữ tiếng Việt) ----------
+  var LANGS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zh', '中文'], ['ja', '日本語'], ['ko', '한국어'], ['fr', 'Français'], ['es', 'Español'], ['de', 'Deutsch'], ['pt', 'Português'], ['ru', 'Русский']];
+  var LX = null, LXU = null, LXT = [], RX = null, RXT = [], LXcode = 'vi', LXobs = null;
+  var WDRE = /^(Thứ hai|Thứ ba|Thứ tư|Thứ năm|Thứ sáu|Thứ bảy|Chủ nhật), (\d{1,2})\/(\d{1,2})\/(\d{4})$/;
+  function reEsc(t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function setDict(o) {
+    LX = {}; LXU = {}; LXT = []; RX = {}; RXT = [];
+    Object.keys(o).forEach(function (k) {
+      var v = o[k], rich = /<(em|b|mark)>/.test(k);
+      if (k.indexOf('{0}') >= 0) (rich ? RXT : LXT).push([new RegExp('^' + reEsc(k).replace(/\\\{(\d)\\\}/g, '([\\s\\S]+?)') + '$'), v, k.length]);
+      else if (rich) RX[k] = v;
+      else { LX[k] = v; LXU[k.toUpperCase()] = v; }
+    });
+    LXT.sort(function (a, b) { return b[2] - a[2]; }); RXT.sort(function (a, b) { return b[2] - a[2]; });
+  }
+  function trT(t) {
+    if (LX[t] != null) return LX[t];
+    var i, m;
+    for (i = 0; i < LXT.length; i++) if ((m = LXT[i][0].exec(t))) return LXT[i][1].replace(/\{(\d)\}/g, function (_, j) { var c = m[+j + 1]; var r = trT(c); return r == null ? c : r; });
+    if ((m = WDRE.exec(t))) { try { return new Date(+m[4], +m[3] - 1, +m[2]).toLocaleDateString(LXcode, { weekday: 'long', day: 'numeric', month: 'numeric', year: 'numeric' }); } catch (e) {} }
+    if (t === t.toUpperCase() && LXU[t] != null) return LXU[t].toUpperCase();
+    var seps = [' · ', ', ', ' và '];
+    for (i = 0; i < seps.length; i++) if (t.indexOf(seps[i]) > 0) {
+      var ps = t.split(seps[i]), ch = false, out = ps.map(function (p) { var r = trT(p.trim()); if (r != null) { ch = true; return r; } return p; });
+      if (ch) return out.join(seps[i] === ' và ' ? ' & ' : seps[i]);
+    }
+    return null;
+  }
+  var RICH_SEL = 'h2,h3,p,small,span,label,li,summary,b,button,dd,div';
+  function trRoot(root) {
+    if (!LX || !root) return;
+    var els = root.querySelectorAll ? root.querySelectorAll(RICH_SEL) : [];
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i], ch = e.children, ok = false, bad = false;
+      for (var j = 0; j < ch.length; j++) { var tg = ch[j].tagName; if (tg === 'EM' || tg === 'B' || tg === 'MARK') ok = true; else if (tg.toLowerCase() !== 'svg') { bad = true; break; } }
+      if (!ok || bad) continue;
+      var svg = '', html = e.innerHTML.replace(/<svg[\s\S]*?<\/svg>/g, function (x) { svg += x; return ''; }).trim(), r = RX[html], m;
+      if (r == null) for (var q = 0; q < RXT.length; q++) if ((m = RXT[q][0].exec(html))) { r = RXT[q][1].replace(/\{(\d)\}/g, function (_, n) { var c = m[+n + 1], t = trT(c); return t == null ? c : t; }); break; }
+      if (r != null) e.innerHTML = svg + (svg ? ' ' : '') + r;
+    }
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, list = [];
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function (n) {
+      var p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(p.nodeName)) return;
+      var v = n.nodeValue, t = v.trim(); if (!t || !/[A-Za-zÀ-ỹ]/.test(t)) return;
+      var r = trT(t); if (r != null && r !== t) n.nodeValue = v.replace(t, r);
+    });
+    var at = root.querySelectorAll ? root.querySelectorAll('[placeholder],[aria-label],[title]') : [];
+    for (var a = 0; a < at.length; a++) ['placeholder', 'aria-label', 'title'].forEach(function (k) { var v = at[a].getAttribute(k); if (v) { var r = trT(v.trim()); if (r != null) at[a].setAttribute(k, r); } });
+  }
+  function trLine(l) {
+    var t = l.trim(); if (!t || !LX) return l;
+    var r = trT(t); if (r != null) return r;
+    var keys = Object.keys(LX).filter(function (k) { return /:$/.test(k) && t.indexOf(k) === 0; }).sort(function (a, b) { return b.length - a.length; });
+    if (keys.length) return LX[keys[0]] + t.slice(keys[0].length);
+    return l;
+  }
+  function trShare(txt) { return LX ? txt.split('\n').map(trLine).join('\n') : txt; }
+  function startI18n() {
+    if (!LX) return;
+    trRoot(document.body);
+    LXobs = new MutationObserver(function () { LXobs.disconnect(); trRoot(document.body); LXobs.observe(document.body, { childList: true, subtree: true, characterData: true }); });
+    LXobs.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  function initLang(go) {
+    var sel = document.getElementById('langSel'), code = S.lang || 'vi';
+    if (sel) {
+      sel.innerHTML = LANGS.map(function (l) { return '<option value="' + l[0] + '"' + (l[0] === code ? ' selected' : '') + '>' + l[1] + '</option>'; }).join('');
+      sel.addEventListener('change', function () { S.lang = sel.value; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} location.reload(); });
+    }
+    if (code === 'vi') { go(); return; }
+    LXcode = code; document.documentElement.lang = code; document.documentElement.classList.add('i18n-wait');
+    var done = false, fin = function () { if (done) return; done = true; go(); startI18n(); document.documentElement.classList.remove('i18n-wait'); };
+    setTimeout(fin, 2500);
+    fetch('i18n/' + code + '.json').then(function (r) { return r.json(); }).then(function (o) { setDict(o); fin(); }).catch(fin);
+  }
+  load(); applyTheme(); carryWeek(); initLang(render);
   if ('serviceWorker' in navigator) {
     var hadCtl = !!navigator.serviceWorker.controller, reloaded = false;
     navigator.serviceWorker.addEventListener('controllerchange', function () {
