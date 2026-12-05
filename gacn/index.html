@@ -502,6 +502,14 @@ mark{background:linear-gradient(180deg,transparent 58%,rgba(249,193,45,.75) 58%)
 .wbox.inline.gt .whead{color:var(--i-gt)}
 .whead .ico{width:22px;height:22px}
 .ways .way.main{grid-column:1/-1;min-height:0}
+/* v2.7.2 — bánh xe mini xoay nhỏ nhỏ trên nút vòng quay (học từ app Unity in Diversity) */
+.wopen .mwheel{width:46px;height:46px;flex:none;filter:drop-shadow(0 3px 5px rgba(0,24,249,.25))}
+.wopen .mwheel .mwr{animation:mwspin 6s linear infinite;transform-origin:32px 34px;transform-box:view-box}
+.wopen:hover .mwheel .mwr,.wopen:focus-visible .mwheel .mwr{animation-duration:1.4s}
+.wopen{animation:wglow 2.4s ease-in-out infinite}
+@keyframes mwspin{to{transform:rotate(360deg)}}
+@keyframes wglow{0%,100%{box-shadow:0 0 0 2px color-mix(in srgb,var(--wc) 22%,transparent)}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--wc) 6%,transparent)}}
+@media (prefers-reduced-motion: reduce){.wopen,.wopen .mwheel .mwr{animation:none}}
 /* v2.8 đầu trang có logo GACN */
 .brandrow .appic{width:40px;height:40px;border-radius:10px;flex:none;box-shadow:0 2px 8px -2px rgba(0,24,249,.45)}
 .brandrow .bt{flex:1;min-width:0}
@@ -1077,8 +1085,14 @@ mark{background:linear-gradient(180deg,transparent 58%,rgba(249,193,45,.75) 58%)
     document.addEventListener('keydown', k1);
     box.querySelector('.nut-quay').focus();
   }
+  // bánh xe mini 8 màu Vườn Game-học, tự xoay chậm; kim cam đứng yên
+  function miniWheel() {
+    var s = '<svg class="mwheel" viewBox="0 0 64 64" aria-hidden="true"><g class="mwr">';
+    for (var i = 0; i < 8; i++) { var a0 = (i * 45 - 112.5) * Math.PI / 180, a1 = (i * 45 - 67.5) * Math.PI / 180; s += '<path d="M32 34L' + (32 + 26 * Math.cos(a0)).toFixed(1) + ' ' + (34 + 26 * Math.sin(a0)).toFixed(1) + 'A26 26 0 0 1 ' + (32 + 26 * Math.cos(a1)).toFixed(1) + ' ' + (34 + 26 * Math.sin(a1)).toFixed(1) + 'Z" fill="' + WCOL[i][0] + '" stroke="#fff" stroke-width=".8"/>'; }
+    return s + '</g><circle cx="32" cy="34" r="27" fill="none" stroke="#0B1A6B" stroke-width="2.2"/><circle cx="32" cy="34" r="6" fill="#FFFEF3" stroke="#F9C12D" stroke-width="2"/><path d="M32 13 L26.5 3 H37.5 Z" fill="#F96726" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+  }
   function wheelBtn(mode, id) {
-    return '<button type="button" class="wopen ' + mode + '"' + (id ? ' id="' + id + '"' : ' data-wheel="' + mode + '"') + '>' + ic('spin') + '<span><b>' + (mode === 'gt' ? 'Vòng quay Gương Thần' : 'Vòng quay giá trị sống') + '</b><small>' + (mode === 'gt' ? 'Để vòng quay chọn giúp một yếu tố để soi' : 'Để vòng quay chọn giúp một giá trị sống') + '</small></span>' + ic('arrow', 'go') + '</button>';
+    return '<button type="button" class="wopen ' + mode + '"' + (id ? ' id="' + id + '"' : ' data-wheel="' + mode + '"') + '>' + miniWheel() + '<span><b>' + (mode === 'gt' ? 'Vòng quay Gương Thần' : 'Vòng quay giá trị sống') + '</b><small>' + (mode === 'gt' ? 'Để vòng quay chọn giúp một yếu tố để soi' : 'Để vòng quay chọn giúp một giá trị sống') + '</small></span>' + ic('arrow', 'go') + '</button>';
   }
   function inlineWheel(mode, host) {
     var items = wheelItems(mode);
