@@ -502,11 +502,45 @@ mark{background:linear-gradient(180deg,transparent 58%,rgba(249,193,45,.75) 58%)
 .wbox.inline.gt .whead{color:var(--i-gt)}
 .whead .ico{width:22px;height:22px}
 .ways .way.main{grid-column:1/-1;min-height:0}
+/* v2.7.2 — bánh xe mini xoay nhỏ nhỏ trên nút vòng quay (học từ app Unity in Diversity) */
+.wopen .mwheel{width:46px;height:46px;flex:none;filter:drop-shadow(0 3px 5px rgba(0,24,249,.25))}
+.wopen .mwheel .mwr{animation:mwspin 6s linear infinite;transform-origin:32px 34px;transform-box:view-box}
+.wopen:hover .mwheel .mwr,.wopen:focus-visible .mwheel .mwr{animation-duration:1.4s}
+.wopen{animation:wglow 2.4s ease-in-out infinite}
+@keyframes mwspin{to{transform:rotate(360deg)}}
+@keyframes wglow{0%,100%{box-shadow:0 0 0 2px color-mix(in srgb,var(--wc) 22%,transparent)}50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--wc) 6%,transparent)}}
+@media (prefers-reduced-motion: reduce){.wopen,.wopen .mwheel .mwr{animation:none}}
+/* v2.8 đầu trang có logo GACN */
+.brandrow .appic{width:40px;height:40px;border-radius:10px;flex:none;box-shadow:0 2px 8px -2px rgba(0,24,249,.45)}
+.brandrow .bt{flex:1;min-width:0}
+.brandrow .logo{padding:3px 6px}
+.brandrow .logo img{height:22px}
+/* v2.8 xếp mở */
+.fold{margin:12px 0 0;border:1px dashed var(--line);border-radius:14px;background:var(--field)}
+.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:10px 12px;min-height:44px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary .ico{width:20px;height:20px;flex:none;color:var(--ink);opacity:.8}
+.fold .ft{flex:1;min-width:0;display:flex;flex-direction:column}
+.fold .ft b{font-family:var(--display);font-weight:600;font-size:15px;color:var(--ink)}
+.fold .ft small{font-size:12.5px;color:var(--muted,#6b6b8a);line-height:1.35}
+.fold .chev{width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 4px 4px;color:var(--ink);transition:transform .2s}
+.fold[open]>summary .chev{transform:rotate(-135deg);margin-bottom:-4px}
+.fold[open]{border-style:solid}
+.fold>.fb{padding:0 12px 12px}
+.fold>.fb>.ways:first-child,.fold>.fb>.wopen:first-child{margin-top:0}
+.fold>.fb>section.card{margin:10px 0 0}
+.fold>.fb>section.card:first-child{margin-top:0}
+.ways.one{grid-template-columns:1fr}
+.foldwrap{margin:0 0 14px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .quote .qm b{color:#F9C12D}}
+:root[data-theme="dark"] .quote .qm b{color:#F9C12D}
+.foldwrap>.fold{margin:0;background:var(--surface,#fff)}
+.ph{margin-bottom:6px}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brandrow"><span class="logo"><img src="logo-vuon-game-hoc.jpg" alt="Vietwise · Vườn Game-học"></span><div><b>Giáo án cá nhân</b><small>Hạnh phúc · Hữu ích · Tiến hóa</small></div></div>
+  <div class="brandrow"><img class="appic" src="icon-192.png" alt="GACN" width="40" height="40"><div class="bt"><b>Giáo án cá nhân</b><small>Hạnh phúc · Hữu ích · Tiến hóa</small></div><span class="logo"><img src="logo-vuon-game-hoc.jpg" alt="Vietwise · Vườn Game-học"></span></div>
 </header>
 <main id="app"></main>
 <nav class="tabs bnav" aria-label="Điều hướng"></nav>
@@ -514,7 +548,7 @@ mark{background:linear-gradient(180deg,transparent 58%,rgba(249,193,45,.75) 58%)
 <script>
 (function () {
   'use strict';
-  var VERSION = '2.7.1';
+  var VERSION = '2.8.0';
   var KEY = 'gacn-v1';
   var ZALO = 'https://zalo.me/0977206471';
   var LEGAL = {
@@ -621,7 +655,13 @@ mark{background:linear-gradient(180deg,transparent 58%,rgba(249,193,45,.75) 58%)
     }).join('') + '</nav>';
   }
   function uniq(a) { var o = []; a.forEach(function (v) { if (v && o.map(norm).indexOf(norm(v)) < 0) o.push(v); }); return o; }
-  var EXP = {}, tstep = null;
+  var EXP = {}, tstep = null, FOLD = {};
+  // Xếp mở: phần nâng cao gọn sau một dòng, chạm để mở. Nhớ trạng thái khi vẽ lại.
+  function fold(id, icon, title, body, sub, dflt) {
+    var open = FOLD[id] == null ? !!dflt : FOLD[id];
+    return '<details class="fold" data-fold="' + id + '"' + (open ? ' open' : '') + '><summary>' + ic(icon) + '<span class="ft"><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span><span class="chev" aria-hidden="true"></span></summary><div class="fb">' + body + '</div></details>';
+  }
+  document.addEventListener('toggle', function (e) { var t = e.target; if (t && t.dataset && t.dataset.fold) FOLD[t.dataset.fold] = t.open; }, true);
   // Chip gọn: chỉ hiện gợi ý + cái đang chọn; bấm "Giá trị khác" mới mở cả danh sách
   function pick(sug, selected, attr, key, pri) {
     var base = uniq((selected || []).concat(sug));
@@ -645,7 +685,7 @@ mark{background:linear-gradient(180deg,transparent 58%,rgba(249,193,45,.75) 58%)
     var q = NUDGES[(parse(k).getTime() / 864e5 | 0) % NUDGES.length];
     if (tstep == null) tstep = autoStep(d, isToday);
     var ss = stepState(d), h = '';
-    h += '<div class="daybar"><button class="iconbtn" data-go="-1" aria-label="Ngày trước">' + ic('back') + '</button><div class="d">' + (isToday ? 'Hôm nay' : esc(pretty(k))) + '<small>' + (isToday ? esc(pretty(k)) + ' · ' : '') + (isWritten(d) ? 'Ngày viết thứ ' + nIdx : 'Đã viết ' + n + ' ngày') + '</small><small class="bd">' + ic('cal') + ' ' + esc(bLine(bday(k))) + '</small></div><button class="iconbtn" data-go="1" aria-label="Ngày sau"' + (isToday ? ' disabled style="opacity:.35"' : '') + '>' + ic('arrow') + '</button></div>';
+    h += '<div class="daybar"><button class="iconbtn" data-go="-1" aria-label="Ngày trước">' + ic('back') + '</button><div class="d">' + (isToday ? 'Hôm nay' : esc(pretty(k))) + (isToday ? '<small>' + esc(pretty(k)) + '</small>' : '') + '<small class="bd">' + ic('cal') + ' ' + esc(bLine(bday(k))) + '</small></div><button class="iconbtn" data-go="1" aria-label="Ngày sau"' + (isToday ? ' disabled style="opacity:.35"' : '') + '>' + ic('arrow') + '</button></div>';
     if (tstep === 0) h += '<div class="quote"><img src="be-nam-guong.webp" alt="" width="54" height="54"><div><p>' + esc(q[0]) + '</p><small>Lời nhắn hôm nay · ' + esc(q[1]) + '</small><p class="qm"><b>' + esc(bName(bday(k)).replace(/^t/, 'T')) + '.</b> ' + esc(bSentence(bday(k)).replace(/^Tháng này /, '').replace(/^./, function (c) { return c.toUpperCase(); })) + '</p></div></div>';
     h += stepper([['sun', 'Chủ đích', 'Đầu ngày'], ['bolt', 'Phát sinh', 'Trong ngày'], ['gem', 'Tổng kết', 'Cuối ngày']], tstep, 'data-ts', ss);
     if (tstep === 0) h += panelIntent(d, pd, pk, k, isToday);
@@ -654,7 +694,7 @@ mark{background:linear-gradient(180deg,transparent 58%,rgba(249,193,45,.75) 58%)
     h += '<p class="saved" id="saved">' + (lastSaved ? 'Đã lưu trên máy lúc ' + hm(new Date(lastSaved)) : 'Tự lưu trên máy khi bạn gõ') + '</p>';
     app.innerHTML = h;
   }
-  function phead(icon, eb, title, hint) { return '<div class="ph"><span class="pico">' + ic(icon) + '</span><div><span class="step">' + eb + '</span><h2>' + title + '</h2></div></div>' + (hint ? '<p class="hint">' + hint + '</p>' : ''); }
+  function phead(icon, eb, title, hint) { return '<div class="ph"><span class="pico">' + ic(icon) + '</span><div><h2>' + title + '</h2></div></div>' + (hint ? '<p class="hint">' + hint + '</p>' : ''); }
   function wayLich(k) {
     var b = bday(k), it = bItem(b);
     if (it) return '<button type="button" class="way lich" id="goLich">' + ic('cal') + '<b>Theo lịch: Vòng ' + (it.layer + 1) + ' · ' + esc(it.item) + '</b><small>' + esc(bLine(b)) + '. Chạm để soi yếu tố này</small></button>';
@@ -678,8 +718,9 @@ mark{background:linear-gradient(180deg,transparent 58%,rgba(249,193,45,.75) 58%)
     var b1 = '';
     if (d.mirror.done) b1 += '<div class="srow good"><span class="sico">' + ic('check') + '</span><div><b>Đã soi Gương Thần</b>' + (d.mirror.tags.length ? '<small>' + esc(d.mirror.tags.join(' · ')) + '</small>' : '') + '</div><button type="button" class="linkbtn" id="mUndo">Bỏ dấu</button></div>';
     else {
-      if (isToday) b1 += '<div class="ways">' + wayLich(k) + '<button type="button" class="way main" id="goMirror">' + ic('mirror') + '<b>Tự soi</b><small>3 bước · 3 phút</small></button></div>' + wheelBtn('gt', 'goWheel');
-      b1 += '<div class="linkrow"><button type="button" class="linkbtn" id="mSelf">' + ic('check') + ' Mình đã soi ngoài app</button><button type="button" class="linkbtn" data-sub="intent:1">Chọn giá trị sống luôn ' + ic('arrow') + '</button></div>';
+      if (isToday) b1 += '<div class="ways one"><button type="button" class="way main" id="goMirror">' + ic('mirror') + '<b>Soi Gương Thần</b><small>Lặng, soi, chọn · 3 phút</small></button></div>';
+      b1 += fold('soikhac', 'plus', 'Cách soi khác', (isToday ? '<div class="ways">' + wayLich(k) + '</div>' + wheelBtn('gt', 'goWheel') : '') + '<div class="linkrow"><button type="button" class="linkbtn" id="mSelf">' + ic('check') + ' Mình đã soi ngoài app</button></div>', 'Theo lịch 19 tháng, vòng quay, đã soi ngoài app');
+      b1 += '<div class="linkrow"><button type="button" class="linkbtn" data-sub="intent:1">Bỏ qua, chọn giá trị sống ' + ic('arrow') + '</button></div>';
     }
     // ý 2: chọn giá trị sống
     var tmr = (pd && pd.review && pd.review.tomorrow) || [], b2 = '';
@@ -687,14 +728,14 @@ mark{background:linear-gradient(180deg,transparent 58%,rgba(249,193,45,.75) 58%)
     var nuoiV = (S.nuoi || {})[bday(k).key], sug = uniq((nuoiV ? [nuoiV] : []).concat(tmr).concat(d.mirror.tags.filter(function (t) { return VALUES.map(norm).indexOf(norm(t)) >= 0; }), VALUES.slice(0, 6)));
     b2 += pick(sug, d.values, 'data-val', 'val');
     if (EXP.val) b2 += '<div class="row"><button type="button" class="chip add" id="addVal">' + ic('plus') + ' Tự đặt tên giá trị sống</button></div><div class="row" id="addBox" hidden><input type="text" id="newVal" placeholder="Tên giá trị sống" style="flex:1;min-width:0"><button class="btn small" id="addValOk">Thêm</button></div>';
-    b2 += EXP.wheel ? '<div data-whost="val"></div>' : wheelBtn('val');
+    b2 += EXP.wheel ? '<div data-whost="val"></div>' : fold('valkhac', 'spin', 'Chưa biết chọn gì?', wheelBtn('val'), 'Để vòng quay chọn giúp');
     if (d.values.length > 3) b2 += '<div class="warn">Chủ đích nhiều quá thì cũng như không có. Người mới nên giữ một giá trị sống, có thể giữ cả tuần.</div>';
     if (d.values.length) b2 += nextSub('intent', 2);
     // ý 3: nghĩa là…
     var b3 = '<div class="la"><p>' + laLine(d.values) + '</p><textarea id="iNote" rows="2" placeholder="Sống giá trị này hôm nay trông ra sao?">' + esc(d.intentNote) + '</textarea>' + (d.intentNote ? '' : '<p class="small muted" style="margin:6px 0 0">' + esc(LA_EX) + '</p>') + '</div>';
     var looksTodo = TODO_WORDS.filter(function (w) { return norm(d.intentNote).indexOf(w) >= 0; });
     if (looksTodo.length) b3 += '<div class="warn">"' + esc(looksTodo[0]) + '" là <b>chủ đề</b> (việc cần làm). Chủ đích là giá trị sống mình mang vào việc đó. Ví dụ: "ăn cơm" là chủ đề, "yêu thương trong bữa ăn" là chủ đích.</div>';
-    b3 += '<label class="check slim"><input type="checkbox" id="keepWeek"' + (d.keepWeek ? ' checked' : '') + '><span class="small">Giữ chủ đích này cả tuần <span class="muted">(hợp với người mới)</span></span></label>';
+    b3 += fold('tuychon', 'gear', 'Tùy chọn', '<label class="check slim"><input type="checkbox" id="keepWeek"' + (d.keepWeek ? ' checked' : '') + '><span class="small">Giữ chủ đích này cả tuần <span class="muted">(hợp với người mới)</span></span></label>', d.keepWeek ? 'Đang giữ cả tuần' : '', d.keepWeek);
     h += subs('intent', [
       { title: 'Soi Gương Thần', done: d.mirror.done || d.values.length > 0, sum: d.mirror.done ? esc(d.mirror.tags.join(' · ') || 'Đã soi') : 'Lần này bỏ qua', body: b1 },
       { title: 'Chọn giá trị sống', done: d.values.length > 0, sum: '<span class="v">' + esc(d.values.map(up).join(', ')) + '</span>', body: b2 },
@@ -721,7 +762,8 @@ mark{background:linear-gradient(180deg,transparent 58%,rgba(249,193,45,.75) 58%)
       if (e.values && e.values.length && pri.length && !e.values.some(function (v) { return pri.map(norm).indexOf(norm(v)) >= 0; })) h += '<div class="small muted">Tình huống này mình dùng giá trị sống khác chủ đích. Linh hoạt cũng được, miễn mình không né sang cái dễ.</div>';
       h += '</div>';
     });
-    h += '<div class="row"><button class="btn" id="addEv">' + ic('plus') + ' Thêm tình huống</button><button class="btn ghost" id="addGame">' + ic('sprout') + ' Việc nhỏ trong game Tiểu Vũ Trụ</button></div>';
+    h += '<div class="row"><button class="btn" id="addEv">' + ic('plus') + ' Thêm tình huống</button></div>';
+    h += fold('goiy', 'sprout', 'Gợi ý tình huống', '<p class="small muted" style="margin:0 0 8px">Chơi game Khám Phá Tiểu Vũ Trụ cùng con cũng là một tình huống để mang chủ đích vào.</p><button class="btn ghost small" id="addGame">' + ic('sprout') + ' Việc nhỏ trong game Tiểu Vũ Trụ</button>', 'Việc nhỏ trong game cùng con');
     h += '<div class="navrow"><button class="btn ghost" data-ts="0" aria-label="Về bước 1">' + ic('back') + '</button><button class="btn next" data-ts="2">Sang Tổng kết ' + ic('arrow') + '</button></div></section>';
     return h;
   }
@@ -752,7 +794,7 @@ mark{background:linear-gradient(180deg,transparent 58%,rgba(249,193,45,.75) 58%)
     ];
     var okN = checks.filter(function (c) { return c[0]; }).length;
     h += '<details class="soatbox"' + (okN < 6 ? '' : '') + '><summary>' + ic('check') + ' Tự soát giáo án <span class="badge">' + okN + '/6</span></summary><ul class="soat">' + checks.map(function (c) { return '<li><span class="m' + (c[0] ? ' y' : '') + '">' + (c[0] ? ic('check') : '·') + '</span><span>' + c[1] + '</span></li>'; }).join('') + '</ul></details>';
-    h += '<div class="navrow"><button class="btn gold" id="share">' + ic('send') + ' Gửi giáo án</button><button class="btn ghost" id="copy">' + ic('copy') + ' Sao chép</button></div><p class="small muted" style="margin:8px 0 0">App soạn sẵn giáo án thành văn bản ngắn. Bạn tự chọn gửi cho cô, nhóm Zalo hay đăng Facebook.</p></section>';
+    h += '<div class="navrow"><button class="btn gold" id="share">' + ic('send') + ' Gửi giáo án</button><button class="btn ghost" id="copy">' + ic('copy') + ' Sao chép</button></div><p class="small muted" style="margin:8px 0 0">Bạn tự chọn gửi cho ai.</p></section>';
     return h;
   }
 
@@ -825,12 +867,14 @@ mark{background:linear-gradient(180deg,transparent 58%,rgba(249,193,45,.75) 58%)
     var freq = {}; ks.forEach(function (k) { (S.days[k].values || []).forEach(function (v) { var n = up(v); freq[n] = (freq[n] || 0) + 1; }); });
     var top = Object.keys(freq).sort(function (a, b) { return freq[b] - freq[a]; }).slice(0, 6);
     var good = 0; ks.forEach(function (k) { good += (S.days[k].events || []).filter(function (e) { return e.cons === 'vui'; }).length; });
-    var h = lichCards() + '<section class="card"><h2>Hành trình <em>' + goal + ' ngày</em></h2><div class="ring"><svg width="110" height="110" viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="' + R + '" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="55" cy="55" r="' + R + '" fill="none" stroke="var(--yellow)" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + (C * pct).toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 55 55)"/><text x="55" y="62" text-anchor="middle" font-size="24" font-weight="700" fill="var(--ink)" font-family="Georgia,serif">' + written + '</text></svg><div><b>' + written + ' ngày đã viết đủ giáo án</b><div class="small muted">Chỉ đếm ngày mình làm được. Ngày nào bỏ lỡ thì hôm sau làm tiếp, không tính lùi.</div><div class="small" style="margin-top:6px">Tổng số lần làm được: <b>' + good + '</b></div></div></div>';
+    var bh = bday(ymd()), lichOpen = !!(bh.tong || !bh.m);
+    var h = '<section class="card"><h2>Hành trình <em>' + goal + ' ngày</em></h2><div class="ring"><svg width="110" height="110" viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="' + R + '" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="55" cy="55" r="' + R + '" fill="none" stroke="var(--yellow)" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + (C * pct).toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 55 55)"/><text x="55" y="62" text-anchor="middle" font-size="24" font-weight="700" fill="var(--ink)" font-family="Georgia,serif">' + written + '</text></svg><div><b>' + written + ' ngày đã viết đủ giáo án</b><div class="small muted">Chỉ đếm ngày mình làm được. Ngày nào bỏ lỡ thì hôm sau làm tiếp, không tính lùi.</div><div class="small" style="margin-top:6px">Tổng số lần làm được: <b>' + good + '</b></div></div></div>';
     if (top.length) h += '<h3>Giá trị sống mình đã rèn</h3><div class="chips">' + top.map(function (v) { return '<span class="chip" style="cursor:default">' + esc(v) + ' · ' + freq[v] + '</span>'; }).join('') + '</div>';
     h += '</section><section class="card"><h2>Các ngày <em>đã viết</em></h2>';
     if (!ks.length) h += '<p class="muted small">Chưa có ngày nào. Bắt đầu ở thẻ Hôm nay.</p>';
     else h += '<div class="hist">' + ks.map(function (k) { var d = S.days[k], ev = d.events || []; return '<a href="#" data-open="' + k + '"><span>' + esc(pretty(k)) + '<br><span class="vals">' + esc((d.values || []).map(up).join(', ') || 'chưa có chủ đích') + '</span></span><span class="small muted" style="text-align:right">' + (isWritten(d) ? '✓ ' : '') + ev.filter(function (e) { return e.cons === 'vui'; }).length + ' lần<br>làm được</span></a>'; }).join('') + '</div>';
     h += '</section>';
+    h = h.replace('<section class="card"><h2>Các ngày', fold('lich', 'cal', 'Lịch 19 tháng và Mandala', lichCards(), esc(bLine(bh)) + (bh.tong ? ' · Ngày Tổng Soi' : ''), lichOpen) + '<section class="card"><h2>Các ngày');
     app.innerHTML = h;
   }
 
@@ -995,7 +1039,7 @@ mark{background:linear-gradient(180deg,transparent 58%,rgba(249,193,45,.75) 58%)
     }
     h += '</section>';
     var kl = function (title, rows) { return '<h3 class="kh">' + title + '</h3><ul class="keys">' + rows.map(function (r) { return '<li><span class="kico" style="--k:' + r[0] + '">' + ic(r[1]) + '</span><div><b style="color:' + r[0] + '">' + r[2] + '</b><span>' + r[3] + '</span></div></li>'; }).join('') + '</ul>'; };
-    h += '<details class="card more" open><summary>' + ic('book') + ' Tìm hiểu thêm</summary>';
+    h += '<details class="card more"><summary>' + ic('book') + ' Tìm hiểu thêm</summary>';
     h += '<div class="seed"><b>Gương Thần trong 15 hạt giống</b><span>Vườn Game-học gieo cho con 15 hạt giống trước 15 tuổi, mỗi ngày 15 phút, qua những trò chơi cả nhà cùng cười. Gương Thần là một trong 4 công cụ.</span></div>';
     h += kl('4 <em>công cụ</em>', [['#0018F9', 'mirror', 'Gương Thần', 'Năng lực soi tâm.'], ['#F96726', 'gem', 'Quạt Thần', 'Năng lực tạo và trao đổi giá trị.'], ['#4E9F2E', 'heart', 'Thảm Thần', 'Năng lực cộng hưởng tập thể.'], ['#C8971A', 'sun', 'Đèn Thần', 'Năng lực dùng công nghệ.']]);
     h += kl('4 phẩm chất <em>thế kỷ 21</em>', [['#F96726', 'eye', 'Hiếu kỳ', 'Để không sợ cái mới.'], ['#4E9F2E', 'sprout', 'Thích nghi', 'Để không gãy trước biến động.'], ['#0018F9', 'key', 'Bền chí', 'Để đi đường dài.'], ['#C8971A', 'wind', 'An lạc', 'Để không đánh mất chính mình.']]);
@@ -1041,8 +1085,14 @@ mark{background:linear-gradient(180deg,transparent 58%,rgba(249,193,45,.75) 58%)
     document.addEventListener('keydown', k1);
     box.querySelector('.nut-quay').focus();
   }
+  // bánh xe mini 8 màu Vườn Game-học, tự xoay chậm; kim cam đứng yên
+  function miniWheel() {
+    var s = '<svg class="mwheel" viewBox="0 0 64 64" aria-hidden="true"><g class="mwr">';
+    for (var i = 0; i < 8; i++) { var a0 = (i * 45 - 112.5) * Math.PI / 180, a1 = (i * 45 - 67.5) * Math.PI / 180; s += '<path d="M32 34L' + (32 + 26 * Math.cos(a0)).toFixed(1) + ' ' + (34 + 26 * Math.sin(a0)).toFixed(1) + 'A26 26 0 0 1 ' + (32 + 26 * Math.cos(a1)).toFixed(1) + ' ' + (34 + 26 * Math.sin(a1)).toFixed(1) + 'Z" fill="' + WCOL[i][0] + '" stroke="#fff" stroke-width=".8"/>'; }
+    return s + '</g><circle cx="32" cy="34" r="27" fill="none" stroke="#0B1A6B" stroke-width="2.2"/><circle cx="32" cy="34" r="6" fill="#FFFEF3" stroke="#F9C12D" stroke-width="2"/><path d="M32 13 L26.5 3 H37.5 Z" fill="#F96726" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+  }
   function wheelBtn(mode, id) {
-    return '<button type="button" class="wopen ' + mode + '"' + (id ? ' id="' + id + '"' : ' data-wheel="' + mode + '"') + '>' + ic('spin') + '<span><b>' + (mode === 'gt' ? 'Vòng quay Gương Thần' : 'Vòng quay giá trị sống') + '</b><small>' + (mode === 'gt' ? 'Để vòng quay chọn giúp một yếu tố để soi' : 'Để vòng quay chọn giúp một giá trị sống') + '</small></span>' + ic('arrow', 'go') + '</button>';
+    return '<button type="button" class="wopen ' + mode + '"' + (id ? ' id="' + id + '"' : ' data-wheel="' + mode + '"') + '>' + miniWheel() + '<span><b>' + (mode === 'gt' ? 'Vòng quay Gương Thần' : 'Vòng quay giá trị sống') + '</b><small>' + (mode === 'gt' ? 'Để vòng quay chọn giúp một yếu tố để soi' : 'Để vòng quay chọn giúp một giá trị sống') + '</small></span>' + ic('arrow', 'go') + '</button>';
   }
   function inlineWheel(mode, host) {
     var items = wheelItems(mode);
@@ -1170,6 +1220,10 @@ mark{background:linear-gradient(180deg,transparent 58%,rgba(249,193,45,.75) 58%)
     h += '<section class="card"><h2>Thông tin <em>pháp nhân</em></h2><dl><dt>Đơn vị vận hành</dt><dd>' + esc(LEGAL.name) + '</dd><dt>Mã số hộ kinh doanh</dt><dd>' + esc(LEGAL.code) + '</dd><dt>Trụ sở</dt><dd>' + esc(LEGAL.addr) + '</dd><dt>Chủ hộ kinh doanh</dt><dd>' + esc(LEGAL.owner) + '</dd><dt>Ngành nghề chính</dt><dd>' + esc(LEGAL.field) + '</dd><dt>Liên hệ</dt><dd><a href="' + ZALO + '" target="_blank" rel="noopener">Zalo</a> · <a href="mailto:' + LEGAL.email + '">' + LEGAL.email + '</a> · <a href="' + LEGAL.web + '" target="_blank" rel="noopener">vietwise.edu.vn</a></dd></dl>';
     h += '<p class="small" style="margin:10px 0 0"><a href="' + LEGAL.terms + '" target="_blank" rel="noopener">Điều khoản dịch vụ</a> · <a href="' + LEGAL.privacy + '" target="_blank" rel="noopener">Chính sách bảo mật</a></p>';
     h += '<p class="small muted" style="margin:8px 0 0"><b>Quyền riêng tư:</b> giáo án của bạn chỉ lưu trên điện thoại này. App không gửi dữ liệu đi đâu; bạn tự chọn gửi gì, cho ai.</p><p class="small muted" style="margin:6px 0 0">Phiên bản ' + VERSION + '</p></section>';
+    // phần ít dùng: xếp gọn
+    function wrapSec(head, id, icon, title, sub) { var i = h.indexOf('<section class="card"><h2>' + head); if (i < 0) return; var j = h.indexOf('</section>', i) + 10; var inner = h.slice(i, j).replace(/^<section class="card"><h2>.*?<\/h2>/, '').replace(/<\/section>$/, ''); h = h.slice(0, i) + '<div class="foldwrap">' + fold(id, icon, title, inner, sub) + '</div>' + h.slice(j); }
+    wrapSec('Mã <em>màu</em>', 'mamau', 'eye', 'Mã màu trong app', 'Mỗi màu mang một nghĩa');
+    wrapSec('Thông tin <em>pháp nhân</em>', 'phapnhan', 'book', 'Thông tin pháp nhân và quyền riêng tư', 'Phiên bản ' + VERSION);
     app.innerHTML = h;
   }
 
