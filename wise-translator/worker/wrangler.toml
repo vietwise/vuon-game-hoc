@@ -1,0 +1,30 @@
+name = "wise-translator-api"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[[durable_objects.bindings]]
+name = "WS"
+class_name = "Workspace"
+
+[[durable_objects.bindings]]
+name = "G"
+class_name = "Global"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Workspace", "Global"]
+
+# Không phải bí mật. Khoá ANTHROPIC_API_KEY và OWNER_PASS đặt trong Cloudflare (Settings > Variables and Secrets).
+[vars]
+ALLOWED_ORIGINS = "https://vietwise.github.io"
+MODEL_QUICK = "claude-haiku-5-5"
+MODEL_DEFAULT = "claude-haiku-5-5"
+PRICE_IN = "0.1"
+PRICE_OUT = "0.5"
+TRIAL_H = "72"
+GRACE_D = "7"
+QUOTA_CALLS = "4000"
+DAILY_USD = "15"
+TRIAL_PER_IP = "10"
