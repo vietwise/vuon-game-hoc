@@ -300,6 +300,10 @@
         '<div class="lg-msg" role="alert"></div>' +
         '<p class="lg-help">Quên mật khẩu? Nhắn chủ nhóm hoặc vietwise.vn@gmail.com để được đặt lại.<br>Forgot your password? Ask your group owner or vietwise.vn@gmail.com to reset it.</p>' +
         "</form>";
+      // Dải logo chuẩn Vietwise (Vườn Game-học + We Are One) ở đầu và chân màn đăng nhập: chép từ dải của trang.
+      var top = document.querySelector(".brand:not(.bot)"), bot = document.querySelector("footer.brand.bot");
+      if (top) bg.insertBefore(top.cloneNode(true), bg.firstChild);
+      if (bot) { var c = bot.cloneNode(true); [].forEach.call(c.querySelectorAll("button"), function (x) { x.remove(); }); bg.appendChild(c); }
       document.body.appendChild(bg);
       var f = bg.querySelector("form"), msg = bg.querySelector(".lg-msg"), mode = "login";
       var sel = f.querySelector("select");
@@ -503,6 +507,21 @@ input[type=text]:focus,select:focus,textarea:focus{border-color:var(--blue);outl
 .empty img{width:110px;height:auto;border-radius:18px;background:#fff}
 .empty h3{font-size:18px;color:var(--blue);margin-bottom:4px}
 .empty p{margin:0;color:var(--mut)}
+.quote[hidden]{display:none!important}
+.jw h3{display:flex;align-items:baseline;gap:2px}
+.jw-dots{display:inline-flex;gap:4px;margin-left:4px}
+.jw-dots i{width:7px;height:7px;border-radius:50%;background:var(--blue);display:block}
+.jw-dots i:nth-child(2){background:var(--vang)}.jw-dots i:nth-child(3){background:var(--cam)}
+.jw-bar{height:6px;border-radius:999px;background:#fff;overflow:hidden;margin-top:10px}
+.jw-bar span{display:block;height:100%;width:35%;border-radius:999px;background:var(--xanh)}
+.jw .btn{margin-top:10px}
+@media(prefers-reduced-motion:no-preference){
+.jw-img{animation:jwb 1.4s ease-in-out infinite}
+.jw-dots i{animation:jwd 1s ease-in-out infinite}.jw-dots i:nth-child(2){animation-delay:.15s}.jw-dots i:nth-child(3){animation-delay:.3s}
+.jw-bar span{animation:jwr 1.3s ease-in-out infinite}}
+@keyframes jwb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.04)}}
+@keyframes jwd{0%,80%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-5px);opacity:1}}
+@keyframes jwr{0%{transform:translateX(-110%)}100%{transform:translateX(320%)}}
 @media(max-width:480px){.empty{grid-template-columns:72px minmax(0,1fr)}.empty img{width:72px}}
 /* Toàn cảnh */
 .gzones{display:flex;flex-direction:column;gap:16px}
@@ -815,7 +834,8 @@ body.pg-group #admin,body.pg-group #logins{display:none!important}
 .mm-in{display:grid;gap:4px;min-width:0}.mm-in h3{font-size:18px}.mm-in ul{margin:0;padding-left:20px}.mm-in p{margin:0}
 .mm-acts{display:grid;gap:6px}.mm-a{border-left:4px solid var(--cam);background:var(--soft);border-radius:10px;padding:8px 10px;display:grid;gap:2px}.mm-a small{color:var(--mut)}.mm-a.st-done{border-left-color:var(--xanh)}.mm-a.st-doing{border-left-color:var(--vang)}
 .mm-card{border:1.5px dashed var(--k-all);border-radius:14px;padding:10px 12px;margin:0 0 10px;display:grid;gap:8px}
-.lg-bg{position:fixed;inset:0;z-index:9998;background:linear-gradient(160deg,#1530D0,#0d1f8f 60%,#F26419 160%);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.lg-bg{position:fixed;inset:0;z-index:9998;background:linear-gradient(160deg,#1530D0,#0d1f8f 60%,#F26419 160%);display:flex;flex-direction:column;align-items:stretch;overflow:auto}
+.lg-bg>.brand{flex:0 0 auto}.lg-bg>.brand.bot{margin-top:auto}.lg-bg>.lg{margin:24px auto;flex:0 0 auto}@media(max-width:480px){.lg-bg>.lg{width:calc(100% - 24px);margin:16px auto}}
 .lg{background:#fff;color:#1b1b2b;border-radius:22px;padding:24px 22px;width:100%;max-width:420px;display:grid;gap:12px;box-shadow:0 16px 50px rgba(0,0,0,.3);font:16px var(--f-body)}
 .lg-logo{width:72px;height:72px;border-radius:18px;justify-self:center}
 .lg h1{text-align:center;color:#1530D0;font-size:26px}.lg-sub{text-align:center;margin:-6px 0 0;color:#5b5b70;font-size:14px}
@@ -911,7 +931,6 @@ body.pg-group #admin,body.pg-group #logins{display:none!important}
           <h3>Câu chuyện ra đời</h3>
           <p class="story-p">App ra đời từ những lần chị Hong Le gặp các team phụng sự quốc tế. Họ làm việc xuyên quốc gia, và một phần lớn ngân sách của quỹ phải chi cho các dịch vụ dịch thuật chuyên nghiệp vốn rất tốn kém. Wise-Translator muốn gánh bớt phần đó, để mỗi đồng của quỹ đi được xa hơn tới những người cần giúp đỡ.</p>
           <p class="story-q">Chúng tôi tin rằng hiểu nhau là bước đầu của yêu thương, hòa bình và phụng sự.</p>
-          <p class="story-s">Vì vậy mỗi ngày app mở bằng một "Lời nhắn hôm nay" có nguồn rõ ràng.</p>
         </div>
       </div>
       <div class="rd-intro">
@@ -973,7 +992,7 @@ body.pg-group #admin,body.pg-group #logins{display:none!important}
     </div>
   </section>
 
-  <section class="quote" id="quote" aria-label="Lời nhắn hôm nay">
+  <section class="quote" id="quote" aria-label="Lời nhắn hôm nay" hidden>
     <div class="qtop"><i data-ic="heart"></i><span class="ql">Lời nhắn hôm nay</span><span class="qtheme" id="qTheme"></span>
       <span class="qnav"><button type="button" class="qb" id="qPrev" aria-label="Câu trước"><i data-ic="left"></i></button><button type="button" class="qb" id="qNext" aria-label="Câu sau"><i data-ic="right"></i></button></span></div>
     <blockquote class="uc" id="qOrig"></blockquote>
@@ -1575,11 +1594,19 @@ function msgEl(m,me){
  if(mine){var tl=el('div','tolist uc');recips(m).forEach(function(r){var l=outLang(m,r);var ok=!m.text&&m.kind!=='image'||l===m.src||m['tr_'+l];tl.appendChild(el('span',null,'→ '+r.name+' · '+l.toUpperCase()+(ok?' ✓':' …')))});b.appendChild(tl)}
  w.appendChild(b);return w;
 }
+/* Đang vào nhóm: hình nhún, ba chấm chạy, chữ đổi theo thời gian; chờ lâu thì tự thử lại rồi hiện nút Tải lại */
+function joinWait(e,im,d){if(!S.jw0)S.jw0=Date.now();var sec=(Date.now()-S.jw0)/1000;e.classList.add('jw');im.classList.add('jw-img');
+ var h=el('h3',null,'Đang vào nhóm');var dots=el('span','jw-dots');for(var i=0;i<3;i++)dots.appendChild(el('i'));h.appendChild(dots);d.appendChild(h);
+ d.appendChild(el('p',null,sec<6?'Đang kết nối với máy chủ…':sec<15?'Đang tải thành viên và tin nhắn…':'Mạng hơi chậm, app vẫn đang thử kết nối.'));
+ var bar=el('div','jw-bar');bar.appendChild(el('span'));d.appendChild(bar);
+ if(sec>=15){var b=ibtn('btn s','undo','Tải lại trang');b.onclick=function(){location.reload()};d.appendChild(b)}
+ if(sec>=6&&!S.jwRetry&&window.WT_WEB&&window.WT_WEB.ws&&!LEG()){S.jwRetry=1;window.WT_WEB.call('grp',{op:'info',id:window.WT_WEB.ws}).catch(function(){})}
+ if(!S.jwTick)S.jwTick=setInterval(function(){if(meM()){clearInterval(S.jwTick);S.jwTick=0;return}var p=Math.floor((Date.now()-S.jw0)/1000);if(p===6||p===15)renderFeed()},1000)}
 function renderFeed(){
  var f=$('feed');var keep=f.scrollHeight-f.scrollTop-f.clientHeight<60;f.textContent='';var me=meM();
  var th=curTh();var list=me?feedList(me,th):[];
  if(!me||!list.length){var e=el('div','empty');var im=el('img');im.alt='';im.src=LOGO;e.appendChild(im);var d=el('div');
-  if(WEB){if(!me){d.appendChild(el('h3',null,'Đang vào nhóm…'));d.appendChild(el('p',null,'Chờ một chút để app tải thành viên và tin nhắn.'))}else if(S.view==='mine'){d.appendChild(el('h3',null,'Chưa có tin riêng nào'));d.appendChild(el('p',null,'Tin ai gửi riêng cho bạn, và tin bạn gửi riêng cho từng người, hiện ở đây bằng tiếng của bạn. Chọn người nhận ở ô Soạn và gửi bên dưới.'))}else{d.appendChild(el('h3',null,'Chưa có tin nào trong cuộc họp này'));d.appendChild(el('p',null,'Bấm micro để nói hoặc gõ. Ai trong nhóm cũng thấy bản dịch sang tiếng của mình.'))}}
+  if(WEB){if(!me){joinWait(e,im,d)}else if(S.view==='mine'){d.appendChild(el('h3',null,'Chưa có tin riêng nào'));d.appendChild(el('p',null,'Tin ai gửi riêng cho bạn, và tin bạn gửi riêng cho từng người, hiện ở đây bằng tiếng của bạn. Chọn người nhận ở ô Soạn và gửi bên dưới.'))}else{d.appendChild(el('h3',null,'Chưa có tin nào trong cuộc họp này'));d.appendChild(el('p',null,'Bấm micro để nói hoặc gõ. Ai trong nhóm cũng thấy bản dịch sang tiếng của mình.'))}}
   else if(!S.members.length){d.appendChild(el('h3',null,'Bắt đầu một nhóm'));d.appendChild(el('p',null,'Thêm từng người kèm ngôn ngữ họ đọc và nghe. Muốn thử ngay, chị bấm "Thêm nhóm ví dụ".'))}
   else if(!me){d.appendChild(el('h3',null,'Chị là ai trong nhóm?'));d.appendChild(el('p',null,'Chọn tên của chị ở ô "Tôi là" hoặc chạm vào tên trong danh sách. Tin nhắn sẽ hiện bằng ngôn ngữ của người đó.'))}
   else{d.appendChild(el('h3',null,'Chưa có tin nào'));d.appendChild(el('p',null,'Gõ hoặc bấm micro để nói. Mỗi người nhận sẽ thấy bản dịch sang tiếng của họ.'))}
@@ -1597,7 +1624,7 @@ function renderCompose(){
  var me=meM();var c=$('toChips');c.textContent='';
  $('txt').disabled=!me;$('send').disabled=!me;
  var ph=me?ui('ph'):'',tx=$('txt');if(tx.getAttribute('data-vi-placeholder')!==ph)tx.placeholder=ph;
- var mn=$('meNote');mn.hidden=!!me;if(!me){var mq=$('meQuick');mq.textContent='';var o0=el('option',null,'…');o0.value='';mq.appendChild(o0);S.members.forEach(function(m){var o=el('option',null,m.name);o.value=m.id;mq.appendChild(o)});mq.value='';mq.hidden=!S.members.length;$('meNoteA').hidden=!S.members.length;$('meNoteB').hidden=!!S.members.length}$('send').lastChild.textContent=ui('send');
+ var mn=$('meNote');mn.hidden=!!me;if(!me){var mq=$('meQuick');mq.textContent='';var o0=el('option',null,'…');o0.value='';mq.appendChild(o0);S.members.forEach(function(m){var o=el('option',null,m.name);o.value=m.id;mq.appendChild(o)});mq.value='';mq.hidden=!S.members.length;$('meNoteA').hidden=!S.members.length;$('meNoteB').hidden=!!S.members.length;if(WEB){mq.hidden=true;$('meNoteA').hidden=true;$('meNoteB').hidden=false;$('meNoteB').textContent='Đang vào nhóm, chờ một chút là gửi được tin.'}}$('send').lastChild.textContent=ui('send');
  var ss=$('srcSel');ss.value=S.src||(me&&me.lang)||'en';
  var others=S.members.filter(function(x){return !me||x.id!==me.id});
  S.to=S.to.filter(function(id){return others.some(function(o){return o.id===id})});
@@ -1886,7 +1913,7 @@ function loginsCsv(){var esc2=function(v){v=String(v==null?'':v);return /[",\n]/
  dlBlob('tai-khoan-wise-translator-'+new Date().toISOString().slice(0,10)+'.csv',new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'}))}
 
 function webInit(ok){if(!ok)return;acctBox();if(HOME)homeInit();else groupInit()}
-if(WEB){$('addf').hidden=true;$('boxHead').querySelector('.whoami').hidden=true;$('tabMeet').onclick=function(){setView('meet')};$('bdTh').onchange=function(){setTh(this.value)};if(HOME)$('home').hidden=false;window.WT_WEB.ready.then(webInit)}
+if(WEB){$('addf').hidden=true;$('boxHead').querySelector('.whoami').hidden=true;$('tabMeet').onclick=function(){setView('meet')};$('bdTh').onchange=function(){setTh(this.value)};window.WT_WEB.ready.then(webInit)}
 
 /* ---------- Bảng giá, mã kích hoạt ---------- */
 var LIC_PUB={};
