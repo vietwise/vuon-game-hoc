@@ -241,12 +241,12 @@
           try { if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); } catch (e) {}
           sess("play-and-record");
           try { r = rec = new R(); } catch (e) { done(); fail("unavailable"); return; }
-          r.lang = (o && o.language) || navigator.language || "en-US"; r.interimResults = true;
+          r._seen = {}; r.lang = (o && o.language) || navigator.language || "en-US"; r.interimResults = true;
           r.continuous = !IOS; // Safari iPhone hay kẹt khi nghe liên tục: nghe từng câu, nói xong tự dừng.
           r.onstart = function () { if (dog) { clearTimeout(dog); dog = null; } st("listening"); ok(); };
           r.onresult = function (e) {
             var part = "";
-            for (var i = e.resultIndex; i < e.results.length; i++) { var x = e.results[i]; if (x.isFinal) { var t = x[0].transcript; ff.forEach(function (f) { f({ text: t }); }); } else part += x[0].transcript; }
+            for (var i = e.resultIndex; i < e.results.length; i++) { var x = e.results[i]; if (x.isFinal) { if (r._seen[i]) continue; r._seen[i] = 1; var t = x[0].transcript; ff.forEach(function (f) { f({ text: t }); }); } else part += x[0].transcript; }
             fp.forEach(function (f) { f({ text: part }); });
           };
           r.onerror = function (e) { var c = ERR[e.error] || (e.error === "aborted" ? "stopped" : "failed"); r._why = c; fail(c); };
