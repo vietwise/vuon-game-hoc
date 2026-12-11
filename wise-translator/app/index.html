@@ -229,28 +229,43 @@
   /* ---------- Nói để nhập: nhận dạng giọng nói của trình duyệt ---------- */
   function makeDictation() {
     var R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return null;
-    var fp = [], ff = [], fs = [], rec = null, stopRes = null;
-    function st(s, why) { fs.forEach(function (f) { f({ state: s, reason: why }); }); }
+    var IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var fp = [], ff = [], fs = [], rec = null, stopRes = null, dog = null;
+    function st(s, why) { fs.forEach(function (f) { try { f({ state: s, reason: why }); } catch (e) {} }); }
+    // iPhone: nút Listen đặt phiên âm thanh sang "playback" (chỉ phát), trong phiên đó iOS không cho thu micro nên nhận giọng nói đứng im.
+    // Trước khi nghe: dừng giọng đọc, chuyển phiên sang "play-and-record"; nghe xong trả về "auto".
+    function sess(t) { try { if (navigator.audioSession && navigator.audioSession.type !== t) navigator.audioSession.type = t; } catch (e) {} }
+    function done() { if (dog) { clearTimeout(dog); dog = null; } sess("auto"); }
+    var ERR = { "not-allowed": "not_granted", "service-not-allowed": "not_granted", "language-not-supported": "unavailable", "audio-capture": "no_mic", "network": "network", "no-speech": "no_speech" };
     return {
       onPartial: function (f) { fp.push(f); return function () {}; },
       onFinal: function (f) { ff.push(f); return function () {}; },
       onState: function (f) { fs.push(f); return function () {}; },
       start: function (o) {
+        if (rec) { try { rec.abort(); } catch (e) {} rec = null; }
         return new Promise(function (res, rej) {
-          try { rec = new R(); } catch (e) { rej({ code: "unavailable" }); return; }
-          rec.lang = (o && o.language) || navigator.language || "en-US"; rec.interimResults = true; rec.continuous = true;
-          rec.onstart = function () { st("listening"); res(); };
-          rec.onresult = function (e) {
+          var settled = false, r;
+          function ok() { if (!settled) { settled = true; res(); } }
+          function fail(c) { if (!settled) { settled = true; rej({ code: c }); } }
+          try { if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); } catch (e) {}
+          sess("play-and-record");
+          try { r = rec = new R(); } catch (e) { done(); fail("unavailable"); return; }
+          r._seen = {}; r.lang = (o && o.language) || navigator.language || "en-US"; r.interimResults = true;
+          r.continuous = !IOS; // Safari iPhone hay kẹt khi nghe liên tục: nghe từng câu, nói xong tự dừng.
+          r.onstart = function () { if (dog) { clearTimeout(dog); dog = null; } st("listening"); ok(); };
+          r.onresult = function (e) {
             var part = "";
-            for (var i = e.resultIndex; i < e.results.length; i++) { var r = e.results[i]; if (r.isFinal) { var t = r[0].transcript; ff.forEach(function (f) { f({ text: t }); }); } else part += r[0].transcript; }
+            for (var i = e.resultIndex; i < e.results.length; i++) { var x = e.results[i]; if (x.isFinal) { if (r._seen[i]) continue; r._seen[i] = 1; var t = x[0].transcript; ff.forEach(function (f) { f({ text: t }); }); } else part += x[0].transcript; }
             fp.forEach(function (f) { f({ text: part }); });
           };
-          rec.onerror = function (e) { var c = e.error === "not-allowed" || e.error === "service-not-allowed" ? "not_granted" : e.error === "language-not-supported" ? "unavailable" : null; if (c) { st("idle", c); rej({ code: c }); } };
-          rec.onend = function () { st("idle", "stopped"); rec = null; if (stopRes) { stopRes(); stopRes = null; } };
-          try { rec.start(); } catch (e) { rej({ code: "unavailable" }); }
+          r.onerror = function (e) { var c = ERR[e.error] || (e.error === "aborted" ? "stopped" : "failed"); r._why = c; fail(c); };
+          r.onend = function () { if (r._ended) return; r._ended = 1; if (rec === r) rec = null; done(); fail(r._why || "failed"); st("idle", r._why || "stopped"); if (stopRes) { stopRes(); stopRes = null; } };
+          // Máy không mở được micro sau 7 giây thì thôi, báo cho người dùng thay vì đứng chờ.
+          dog = setTimeout(function () { dog = null; if (settled) return; r._why = "timeout"; r._ended = 1; try { r.abort(); } catch (e) {} if (rec === r) rec = null; sess("auto"); fail("timeout"); st("idle", "timeout"); }, 7000);
+          try { r.start(); } catch (e) { if (rec === r) rec = null; done(); fail("unavailable"); }
         });
       },
-      stop: function () { return new Promise(function (res) { if (!rec) { res(); return; } stopRes = res; try { rec.stop(); } catch (e) { res(); } }); },
+      stop: function () { return new Promise(function (res) { if (!rec) { res(); return; } stopRes = res; var r = rec; try { r.stop(); } catch (e) { res(); } setTimeout(function () { if (stopRes === res) { stopRes = null; try { r.abort(); } catch (e) {} if (rec === r) rec = null; done(); st("idle", "stopped"); res(); } }, 2500); }); },
     };
   }
 
@@ -1482,10 +1497,12 @@ function avatar(m){if(m&&typeof m.photo==='string'&&m.photo.indexOf('data:image/
 
 /* ---------- Dịch bằng Claude ---------- */
 var busy={};
-function translate(m){
- if(!S.sample||busy[m.id])return;
- var need={};if(!m.text)return;recips(m).forEach(function(r){var l=outLang(m,r);if(!m['tr_'+l]&&l!==m.src)need[l]=1});
+function translate(m,only){
+ if(!S.sample||!m.text)return;
+ var need={};recips(m).forEach(function(r){var l=outLang(m,r);if(!m['tr_'+l]&&l!==m.src&&(!only||l===only))need[l]=1});
  var targets=Object.keys(need);if(!targets.length)return;
+ if(isDoc(m)){translateDoc(m,targets);return}
+ if(busy[m.id])return;
  busy[m.id]=1;
  var p='You translate chat messages between members of a small group. Translate the MESSAGE into each target language. Translate accurately and completely: keep every idea, detail, nuance, warmth, tone, names, numbers, dates and emoji; never drop or add meaning. Use natural everyday wording a native speaker would use in a chat. Do not add explanations.\n'+
   'Reply with ONLY a JSON object: {"src":"<ISO 639-1 code of the message language>","tr":{'+targets.map(function(c){return '"'+c+'":"<'+(L[c]?L[c].en:c)+' translation>"'}).join(',')+'}}\n'+
@@ -1496,8 +1513,38 @@ function translate(m){
   if(Object.keys(f).length)return S.store.patch(m.id,f).then(function(){if(m.dbl){var tm={};Object.keys(f).forEach(function(k){if(k.indexOf('tr_')===0)tm[k.slice(3)]=f[k]});proofread(Object.assign({},m,f),tm)}});
  }).catch(function(e){var c=e&&e.code;if(c==='not_granted'){S.sample=null;note('Máy dịch chưa được cho phép trên trang này. Chị mở menu Quyền của trang để bật lại.')}else if(c==='rate_limited'){note('Máy dịch đang bận, em thử lại sau ít giây.')}}).then(function(){setTimeout(function(){delete busy[m.id]},4000)});
 }
+/* Tài liệu đính kèm (và tin dài): chia thành từng phần ~2.500 ký tự, mỗi ngôn ngữ đầu ra dịch riêng từng phần rồi ghép lại,
+   để bản dịch không bị cắt ngang khi nhóm có nhiều thứ tiếng. Bật "Soát dịch 2 lần" thì soát luôn từng phần.
+   tw_<lang>: máy đang dịch ghi giờ để máy khác không dịch trùng (tốn phí); tp_<lang>: tiến độ "2/5". */
+function isDoc(m){return m.kind==='doc'||String(m.text||'').length>2500}
+function splitDoc(t,n){n=n||2500;var out=[],buf='';
+ String(t).split(/\n{2,}/).forEach(function(p){
+  while(p.length>n){var cut=Math.max(p.lastIndexOf('. ',n),p.lastIndexOf('\n',n));cut=cut<n/2?n:cut+1;if(buf){out.push(buf);buf=''}out.push(p.slice(0,cut));p=p.slice(cut).replace(/^\s+/,'')}
+  if(buf&&buf.length+p.length+2>n){out.push(buf);buf=p}else buf=buf?buf+'\n\n'+p:p});
+ if(buf)out.push(buf);return out}
+var dbusy={};
+function translateDoc(m,targets){
+ var now=Date.now();targets=targets.filter(function(c){return !dbusy[m.id+c]&&now-(+m['tw_'+c]||0)>180000});if(!targets.length)return;
+ var parts=splitDoc(m.text);var src=L[m.src]?L[m.src].en:'';
+ var claim={};targets.forEach(function(c){dbusy[m.id+c]=1;claim['tw_'+c]=now});S.store.patch(m.id,claim).catch(function(){});
+ function ask(p,tier,tries){return S.sample.json(p,{modelTier:tier}).catch(function(e){if(tries>0&&!(e&&(e.code==='not_granted'||e.code==='quota'||e.code==='not_licensed'||e.code==='seats_full')))return new Promise(function(ok){setTimeout(ok,4000)}).then(function(){return ask(p,tier,tries-1)});throw e})}
+ targets.forEach(function(c){var ln=L[c]?L[c].en:c;var done=[],fixed=false,i=0;
+  function step(){if(i>=parts.length)return null;var k=i;var part=parts[k];
+   var p='You translate a DOCUMENT that a member shared with a small group. This is part '+(k+1)+' of '+parts.length+'. Translate the PART into '+ln+'. Translate accurately and completely: keep every idea, detail, number, name, date, heading, list marker, paragraph and line break; never summarise, drop or add meaning. Do not add explanations.\n'+
+    (src?'The document is written in '+src+'.':'Detect the document language yourself.')+'\nReply with ONLY a JSON object: {"t":"<'+ln+' translation of the part>"}\nPART:\n<<<\n'+part+'\n>>>';
+   return ask(p,'quick',1).then(function(r){var t=r&&typeof r.t==='string'?r.t.trim():'';if(!t)throw {code:'empty'};if(!m.dbl)return t;
+    var q='You are a senior professional translator and proofreader doing a second, independent check of part '+(k+1)+' of '+parts.length+' of a document. Compare the SOURCE with the '+ln+' TRANSLATION. Check accuracy, completeness (no idea, detail, number, name or nuance dropped or added), natural correct grammar a native speaker would use, same tone, same paragraphs and line breaks. Fix every problem. If it is already right, return it unchanged.\n'+
+     'Reply with ONLY a JSON object: {"t":"<final '+ln+' translation>","fixed":<true if you changed it>}\nSOURCE'+(src?' ('+src+')':'')+':\n<<<\n'+part+'\n>>>\nTRANSLATION:\n<<<\n'+t+'\n>>>';
+    return ask(q,'default',0).then(function(r2){var t2=r2&&typeof r2.t==='string'?r2.t.trim():'';if(!t2)return t;if(r2.fixed)fixed=true;return t2},function(){return t})})
+   .then(function(t){done.push(t);i++;if(i<parts.length){var f={};f['tp_'+c]=i+'/'+parts.length;f['tw_'+c]=Date.now();S.store.patch(m.id,f).catch(function(){})}return step()})}
+  step().then(function(){var f={};f['tr_'+c]=done.join('\n\n');f['tp_'+c]='';f['tw_'+c]=0;if(m.dbl)f['ck_'+c]=fixed?2:1;return S.store.patch(m.id,f)})
+  .catch(function(e){var f={};f['tw_'+c]=0;f['tp_'+c]='';S.store.patch(m.id,f).catch(function(){});var x=e&&e.code;
+   if(x==='rate_limited')note('Máy dịch đang bận, tài liệu sẽ được dịch tiếp sau ít phút.');else if(x==='quota')note('Đã dùng hết lượt dịch của tháng này.');else if(x!=='not_granted')note('Chưa dịch xong tài liệu '+(m.name||'')+' sang '+langName(c)+'. App sẽ thử lại sau.')})
+  .then(function(){setTimeout(function(){delete dbusy[m.id+c]},10000)})});
+}
 var pbusy={};
 function proofread(m,tm){ // soát lần 2: đối chiếu bản gốc và bản dịch, sửa cho chính xác, đủ nghĩa, tự nhiên
+ if(isDoc(m))return;
  var cs=Object.keys(tm).filter(function(c){return tm[c]&&!m['ck_'+c]&&!pbusy[m.id+c]});if(!S.sample||!m.text||!cs.length)return;
  cs.forEach(function(c){pbusy[m.id+c]=1});
  var p='You are a senior professional translator and proofreader doing a second, independent check. Compare the SOURCE message with each TRANSLATION. Check: (1) accuracy, nothing mistranslated; (2) completeness, no idea, detail, number, name or nuance dropped or added; (3) natural, correct grammar and spelling a native speaker would use; (4) same tone and register. Fix every problem. If a translation is already right, return it unchanged.\n'+
@@ -1513,14 +1560,14 @@ function rxEls(m,me,b){var cnt={},who={};Object.keys(m).forEach(function(k){if(k
  if(me&&S.rxOpen===m.id){var pk=el('div','rxp uc');pk.setAttribute('role','group');pk.setAttribute('aria-label','Chọn cảm xúc');RX.forEach(function(e){var x=el('button',null,e);x.type='button';x.setAttribute('aria-pressed',e===mine?'true':'false');x.onclick=function(){setRx(m,me,e===mine?'':e)};pk.appendChild(x)});b.appendChild(pk)}}
 function setRx(m,me,e){var f={};f['rx_'+me.id]=e;S.rxOpen='';S.store.patch(m.id,f).catch(function(){toast('Chưa thả được. Chị thử lại giúp em.')});render()}
 function icoBtn(icon,label){var b=ibtn('mini ico',icon);b.setAttribute('aria-label',label);b.title=label;return b}
-function recallMsg(m){var f={rc:Date.now(),text:'',thumb:'',url:'',name:'',note:'',kind:'text'};Object.keys(m).forEach(function(k){if(k.indexOf('tr_')===0||k.indexOf('ck_')===0||k.indexOf('rx_')===0)f[k]=''});
+function recallMsg(m){var f={rc:Date.now(),text:'',thumb:'',url:'',name:'',note:'',kind:'text'};Object.keys(m).forEach(function(k){if(k.indexOf('tr_')===0||k.indexOf('ck_')===0||k.indexOf('rx_')===0||k.indexOf('tp_')===0||k.indexOf('tw_')===0)f[k]=''});
  S.rcAsk='';S.store.patch(m.id,f).then(function(){toast('Đã thu hồi tin nhắn')}).catch(function(){toast('Chưa thu hồi được. Chị thử lại giúp em.')})}
 function sweep(){ // ai đang xem cũng giúp dịch tin còn thiếu cho chính mình, tin của mình thì dịch cho mọi người nhận
  if(!S.sample)return;var me=meM();var now=Date.now();
  S.messages.forEach(function(m){if(m.vd)return;var mine=me&&m.from===me.id;var old=now-(m.ts||0);
   if(mine&&old<120000)translate(m);
-  else if(me&&m.from!==me.id&&visibleTo(m,me.id)&&!textFor(m,outLang(m,me))&&old>5000&&old<86400000)translate(m);
-  if(m.dbl&&me&&m.from!==me.id&&visibleTo(m,me.id)&&old>15000&&old<86400000){var l=outLang(m,me);if(l!==m.src&&m['tr_'+l]&&!m['ck_'+l]){var o={};o[l]=m['tr_'+l];proofread(m,o)}}});
+  else if(me&&m.from!==me.id&&visibleTo(m,me.id)&&!textFor(m,outLang(m,me))&&old>5000&&old<86400000)translate(m,outLang(m,me));
+  if(m.dbl&&!isDoc(m)&&me&&m.from!==me.id&&visibleTo(m,me.id)&&old>15000&&old<86400000){var l=outLang(m,me);if(l!==m.src&&m['tr_'+l]&&!m['ck_'+l]){var o={};o[l]=m['tr_'+l];proofread(m,o)}}});
 }
 function note(t){var n=$('cnote');n.textContent='';if(t){var d=el('div','note',t);n.appendChild(d)}}
 
@@ -1604,6 +1651,9 @@ function attEl(m){
  return a}
 function shownText(m,lang,mine){if(!m.text&&m.kind!=='image')return '';return mine?(m.text||null):textFor(m,lang)}
 function fwdText(m,t,lang,from,mine){var head=(mine?'Tôi':from.name)+' · '+new Date(m.ts).toLocaleString('vi-VN')+' · '+langName(lang);var x=head+'\n'+(m.kind==='link'&&m.url?m.url+'\n':'')+(t||'');if(!mine&&m.text&&m.src!==lang)x+='\n\n— Bản gốc ('+langName(m.src)+'):\n'+m.text;return x}
+function docWord(m,t,lang){var nm=String(m.name||'tai-lieu').replace(/\.[a-z0-9]+$/i,'').replace(/[\\/:*?"<>|]/g,'_')+'_'+lang+'.doc';
+ var h='<!doctype html><html><head><meta charset="utf-8"><title>'+esc(m.name||'')+'</title></head><body style="font-family:Arial,Helvetica,sans-serif;line-height:1.5">'+String(t).split(/\n{2,}/).map(function(p){return '<p>'+esc(p).replace(/\n/g,'<br>')+'</p>'}).join('')+'</body></html>';
+ dlBlob(nm,new Blob(['\ufeff'+h],{type:'application/msword'}))}
 function fileName(m,lang){var d=new Date(m.ts);function z(n){return (n<10?'0':'')+n}return 'Wise-Translator_'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+'_'+lang+'.txt'}
 function copyText(v){try{navigator.clipboard.writeText(v).then(function(){toast('Đã chép. Chị dán vào Zalo, email hay ghi chú đều được.')},function(){fallbackCopy(v)})}catch(e){fallbackCopy(v)}}
 function fallbackCopy(v){var ta=el('textarea');ta.value=v;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();toast(ok?'Đã chép':'Máy chưa cho chép tự động. Chị bấm Lưu file giúp em.')}
@@ -1619,10 +1669,10 @@ function msgEl(m,me){
  if(m.rc){b.appendChild(el('div','txt rcl',mine?'Tôi đã thu hồi tin nhắn này':'Tin nhắn đã được thu hồi'));w.appendChild(b);return w}
  var lang=mine?(L[m.src]?m.src:me.lang):(me?outLang(m,me):'en');var t=shownText(m,lang,mine);
  var at=attEl(m);if(at)b.appendChild(at);
- if(t==null){b.appendChild(el('div','txt wait',m.fail?'Chưa đọc được ảnh này.':ui('wait')))}else if(t)b.appendChild(el('div','uc txt'+(t.length>600?' long':''),t));
+ if(t==null){b.appendChild(el('div','txt wait',m.fail?'Chưa đọc được ảnh này.':m.kind==='doc'?'Đang dịch tài liệu sang '+langName(lang)+'…'+(m['tp_'+lang]?' ('+m['tp_'+lang]+')':''):ui('wait')))}else if(t)b.appendChild(el('div','uc txt'+(t.length>600?' long':''),t));
  if(!mine&&t&&m.dbl&&lang!==m.src){var ck=m['ck_'+lang];var bd=el('span','ck'+(ck?'':' w'));bd.appendChild(ic(ck?'check':'shield'));bd.appendChild(el('span',null,ck?(ck===2?'Đã soát 2 lần, đã chỉnh cho chuẩn':'Đã soát 2 lần'):'Đang soát lại bản dịch…'));b.appendChild(bd)}
  var acts=el('div','acts');
- if(t){var lb=ibtn('mini','volume',ui('listen'));lb.onclick=function(){speak(t,lang,lb)};acts.appendChild(lb);var cb=icoBtn('copy','Chép để chuyển tiếp');cb.onclick=function(){copyText(fwdText(m,t,lang,from,mine))};acts.appendChild(cb);var sv=icoBtn('download','Lưu thành file');sv.onclick=function(){saveText(fileName(m,lang),fwdText(m,t,lang,from,mine))};acts.appendChild(sv)}
+ if(t){var lb=ibtn('mini','volume',ui('listen'));lb.onclick=function(){speak(t,lang,lb)};acts.appendChild(lb);var cb=icoBtn('copy','Chép để chuyển tiếp');cb.onclick=function(){copyText(fwdText(m,t,lang,from,mine))};acts.appendChild(cb);var sv=icoBtn('download','Lưu thành file');sv.onclick=function(){saveText(fileName(m,lang),fwdText(m,t,lang,from,mine))};acts.appendChild(sv);if(m.kind==='doc'){var wd=ibtn('mini','file','Word');wd.title='Tải tài liệu bằng '+langName(lang)+' (Word)';wd.onclick=function(){docWord(m,t,lang)};acts.appendChild(wd)}}
  if(S.store&&me){var xb=icoBtn('heart','Thả cảm xúc');xb.setAttribute('aria-expanded',S.rxOpen===m.id?'true':'false');xb.onclick=function(){S.rxOpen=S.rxOpen===m.id?'':m.id;render()};acts.appendChild(xb)}
  if(mine&&S.store){var rb=ibtn('mini','undo','Thu hồi');rb.title='Thu hồi tin này với mọi người';rb.onclick=function(){S.rcAsk=S.rcAsk===m.id?'':m.id;render()};acts.appendChild(rb)}
  var canOrig=!mine&&m.text&&m.src!==lang;
@@ -1679,7 +1729,7 @@ function renderCompose(){
  (priv&&!S.to.length?[]:rcIds()).forEach(function(id){var o=memById(id);if(!o)return;var lb=el('label');lb.appendChild(el('span','uc',o.name));lb.appendChild(el('span',null,'nhận bằng'));var s=langSelect(S.outs[id]||o.lang||'en','out-'+id,'Ngôn ngữ '+o.name+' nhận');s.onchange=function(){S.outs[id]=s.value};lb.appendChild(s);os.appendChild(lb)});
  var p=$('pend');p.textContent='';var a=S.att;
  if(a){var d=el('div','pend');if(a.kind==='image'&&a.thumb){var im=el('img');im.alt='';im.src=a.thumb;d.appendChild(im)}
-  d.appendChild(el('span',null,a.kind==='image'?'Ảnh: '+a.name+'. Gửi đi, máy sẽ đọc chữ trong ảnh và dịch.':a.kind==='doc'?'Tài liệu: '+a.name+' ('+a.text.length.toLocaleString('vi-VN')+' ký tự'+(a.cut?', lấy phần đầu':'')+'). Lời nhắn chị gõ thêm sẽ đứng trước.':'Link: '+a.url+'. Người nhận thấy link và lời nhắn đã dịch; nội dung trang web chưa được dịch.'));
+  d.appendChild(el('span',null,a.kind==='image'?'Ảnh: '+a.name+'. Gửi đi, máy sẽ đọc chữ trong ảnh và dịch.':a.kind==='doc'?'Tài liệu: '+a.name+' ('+a.text.length.toLocaleString('vi-VN')+' ký tự'+(a.cut?', lấy phần đầu':'')+'). Mỗi người nhận đọc tài liệu bằng tiếng của mình. Lời nhắn chị gõ thêm sẽ đứng trước.':'Link: '+a.url+'. Người nhận thấy link và lời nhắn đã dịch; nội dung trang web chưa được dịch.'));
   var x=ibtn('mini','x','Bỏ');x.onclick=function(){S.att=null;renderCompose()};d.appendChild(x);p.appendChild(d)}
 }
 function gOf(x){return x.g||firstG()}
@@ -2101,7 +2151,7 @@ function send(){
   if(a.kind==='doc'){m.text=((t?t+'\n\n':'')+a.text).slice(0,9000);m.cut=!!a.cut}
   if(a.kind==='link'){m.url=a.url}
   if(a.kind==='image'){m.thumb=a.thumb;m.note=t;m.text=''}}
- $('txt').value='';S.viaVoice=false;$('partial').textContent='';S.att=null;renderCompose();
+ if(S.micEnd)S.micEnd();$('txt').value='';S.viaVoice=false;$('partial').textContent='';S.att=null;renderCompose();
  ensureTh().then(function(th){m.th=th;m.g=curG();return S.store.addMessage(m)}).then(function(id){m.id=id;
   if(m.kind==='image'){readImage(m,a.blob);return}
   if(!S.sample&&m.text&&recips(m).some(function(r){return outLang(m,r)!==m.src}))note('Trang chưa nối được máy dịch (cần mở trên Claude và cho phép). Người nhận khác tiếng sẽ thấy "Đang dịch…".');translate(m)}).catch(function(){$('txt').value=t;S.att=a;renderCompose();toast('Chưa gửi được. Chị thử lại giúp em.')});
@@ -2149,16 +2199,30 @@ $('copyLink').onclick=function(){var i=$('appLink');var v=i.value;try{navigator.
 /* ---------- Nói để nhập ---------- */
 var listening=false;
 function setupMic(){
- var d=S.dict;if(!d)return;var b=$('mic');b.hidden=false;
- d.onPartial(function(e){$('partial').textContent=e.text?('… '+e.text):''});
- d.onFinal(function(e){var x=$('txt');var t=(e.text||'').trim();if(!t)return;x.value=(x.value?x.value.replace(/\s*$/,' '):'')+t;S.viaVoice=true});
- d.onState(function(e){listening=e.state!=='idle';b.setAttribute('aria-pressed',listening?'true':'false');if(e.state==='idle'){$('partial').textContent='';if(e.reason==='not_granted'){b.hidden=true;note('Micro chưa được cho phép. Chị vẫn gõ được như thường.')}else if(e.reason==='unavailable'){note('Máy chưa nghe được '+langName((meM()||{}).lang)+'. Chị thử gõ, hoặc nói tiếng khác.')}}});
- b.onclick=function(){
-  if(listening){d.stop().catch(function(){});return}
-  var me=meM();var p=me&&me.lang?d.start({language:(L[me.lang]?L[me.lang].t:me.lang)}):d.start();
-  p.catch(function(e){var c=e&&e.code;if(c==='not_granted'){b.hidden=true;note('Micro chưa được cho phép. Chị vẫn gõ được như thường.')}else if(c==='unavailable'){note('Máy chưa nghe được thứ tiếng này. Chị gõ giúp em nhé.')}else if(c==='rate_limited'){toast('Micro đang bận, chị thử lại sau chút.')}});
- };
-}
+  var d=S.dict;var b=$('mic');
+  if(!d){if(window.WT_WEB){b.hidden=false;b.onclick=function(){longToast('Trình duyệt này chưa hỗ trợ nói để nhập. Trên iPhone, chị mở app bằng Safari; trên máy tính dùng Chrome hoặc Edge. Chị vẫn gõ được như thường. · This browser does not support voice input.',7000)}}return}
+  b.hidden=false;var lastMsg=0;
+  /* Bấm Gửi khi mic còn nghe: tắt mic và bỏ phần lời nói đến muộn, để ô soạn trống cho lần sau. */
+  S.micEnd=function(){if(!listening)return;S.micCut=true;d.stop().catch(function(){})};
+  function micMsg(c){if(!c||c==='stopped'||Date.now()-lastMsg<1500)return;lastMsg=Date.now();
+   if(c==='not_granted'){longToast('Micro chưa được cho phép. Trên iPhone: Cài đặt > Safari > Micro, chọn Cho phép, rồi tải lại trang. Chị vẫn gõ được như thường.',8000)}
+   else if(c==='unavailable'){note('Máy chưa nghe được '+langName((meM()||{}).lang)+'. Chị thử gõ, hoặc nói tiếng khác.')}
+   else if(c==='timeout'){longToast('Micro chưa mở được. Chị thử bấm lại; nếu vẫn vậy, mở app bằng Safari (không mở từ biểu tượng ngoài màn hình) hoặc gõ giúp em nhé.',8000)}
+   else if(c==='no_speech'){toast('Em chưa nghe thấy tiếng. Chị bấm mic rồi nói gần máy hơn nhé.')}
+   else if(c==='no_mic'){toast('Máy chưa tìm thấy micro. Chị gõ giúp em nhé.')}
+   else if(c==='network'){toast('Nhận giọng nói cần mạng. Chị kiểm tra mạng rồi thử lại.')}
+   else if(c==='rate_limited'){toast('Micro đang bận, chị thử lại sau chút.')}
+   else toast('Micro chưa nghe được. Chị thử lại hoặc gõ giúp em nhé.')}
+  d.onPartial(function(e){if(S.micCut)return;$('partial').textContent=e.text?('… '+e.text):''});
+  d.onFinal(function(e){if(S.micCut)return;var x=$('txt');var t=(e.text||'').trim();if(!t)return;x.value=(x.value?x.value.replace(/\s*$/,' '):'')+t;S.viaVoice=true});
+  d.onState(function(e){listening=e.state!=='idle';b.setAttribute('aria-pressed',listening?'true':'false');if(listening){$('partial').textContent='… '}else{$('partial').textContent='';micMsg(e.reason)}});
+  b.onclick=function(){
+   if(listening){d.stop().catch(function(){});return}
+   S.micCut=false;listening=true;b.setAttribute('aria-pressed','true');$('partial').textContent='… đang mở micro';
+   var me=meM(),p;try{p=me&&me.lang?d.start({language:(L[me.lang]?L[me.lang].t:me.lang)}):d.start()}catch(err){p=Promise.reject({code:'unavailable'})}
+   p.catch(function(e){listening=false;b.setAttribute('aria-pressed','false');$('partial').textContent='';micMsg(e&&e.code)});
+  };
+ }
 
 /* ---------- Tự đọc tin mới ---------- */
 function autoSpeak(){
