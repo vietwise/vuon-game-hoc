@@ -507,6 +507,9 @@ input[type=text]:focus,select:focus,textarea:focus{border-color:var(--blue);outl
 .empty img{width:110px;height:auto;border-radius:18px;background:#fff}
 .empty h3{font-size:18px;color:var(--blue);margin-bottom:4px}
 .empty p{margin:0;color:var(--mut)}
+body.lay2 .compose>.thbar{margin:0 0 4px}
+body.lay2 #compose{margin-bottom:16px}
+body.lay2 .feed{max-height:70vh;min-height:120px}
 .ad-em{display:flex;gap:8px;margin-top:8px}.ad-em input{flex:1;min-width:0;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit}
 .quote[hidden]{display:none!important}
 .jw h3{display:flex;align-items:baseline;gap:2px}
@@ -1616,13 +1619,13 @@ function renderFeed(){
  var f=$('feed');var keep=f.scrollHeight-f.scrollTop-f.clientHeight<60;f.textContent='';var me=meM();
  var th=curTh();var list=me?feedList(me,th):[];
  if(!me||!list.length){var e=el('div','empty');var im=el('img');im.alt='';im.src=LOGO;e.appendChild(im);var d=el('div');
-  if(WEB){if(!me){joinWait(e,im,d)}else if(S.view==='mine'){d.appendChild(el('h3',null,'Chưa có tin riêng nào'));d.appendChild(el('p',null,'Tin ai gửi riêng cho bạn, và tin bạn gửi riêng cho từng người, hiện ở đây bằng tiếng của bạn. Chọn người nhận ở ô Soạn và gửi bên dưới.'))}else{d.appendChild(el('h3',null,'Chưa có tin nào trong cuộc họp này'));d.appendChild(el('p',null,'Bấm micro để nói hoặc gõ. Ai trong nhóm cũng thấy bản dịch sang tiếng của mình.'))}}
+  if(WEB){if(!me){joinWait(e,im,d)}else if(S.view==='mine'){d.appendChild(el('h3',null,'Chưa có tin riêng nào'));d.appendChild(el('p',null,'Tin ai gửi riêng cho bạn, và tin bạn gửi riêng cho từng người, hiện ở đây bằng tiếng của bạn. Chọn người nhận ở ô Soạn và gửi phía trên.'))}else{d.appendChild(el('h3',null,'Chưa có tin nào trong cuộc họp này'));d.appendChild(el('p',null,'Bấm micro để nói hoặc gõ. Ai trong nhóm cũng thấy bản dịch sang tiếng của mình.'))}}
   else if(!S.members.length){d.appendChild(el('h3',null,'Bắt đầu một nhóm'));d.appendChild(el('p',null,'Thêm từng người kèm ngôn ngữ họ đọc và nghe. Muốn thử ngay, chị bấm "Thêm nhóm ví dụ".'))}
   else if(!me){d.appendChild(el('h3',null,'Chị là ai trong nhóm?'));d.appendChild(el('p',null,'Chọn tên của chị ở ô "Tôi là" hoặc chạm vào tên trong danh sách. Tin nhắn sẽ hiện bằng ngôn ngữ của người đó.'))}
   else{d.appendChild(el('h3',null,'Chưa có tin nào'));d.appendChild(el('p',null,'Gõ hoặc bấm micro để nói. Mỗi người nhận sẽ thấy bản dịch sang tiếng của họ.'))}
   e.appendChild(d);f.appendChild(e)}
- else list.forEach(function(m){f.appendChild(msgEl(m,me))});
- if(keep||!S.booted)f.scrollTop=f.scrollHeight;
+ else (WEB?list.slice().reverse():list).forEach(function(m){f.appendChild(msgEl(m,me))});
+ if(WEB){if(S.feedTop!==false||!S.booted)f.scrollTop=0}else if(keep||!S.booted)f.scrollTop=f.scrollHeight;
 }
 function feedList(me,th){
  if(!WEB)return S.messages.filter(function(m){return inTh(m,th)&&visibleTo(m,me.id)});
@@ -1928,7 +1931,14 @@ function loginsCsv(){var esc2=function(v){v=String(v==null?'':v);return /[",\n]/
  LG.rows.forEach(function(a){lines.push([a.name,a.email,a.lang,fmtD(a.ts),fmtD(a.seen),a.groups,a.joined,a.calls,a.usd,lgSt(a)[0]].map(esc2).join(','))});
  dlBlob('tai-khoan-wise-translator-'+new Date().toISOString().slice(0,10)+'.csv',new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'}))}
 
-function webInit(ok){if(!ok)return;acctBox();if(HOME)homeInit();else groupInit()}
+/* Bố cục web: hộp Soạn và gửi ở trên, hội thoại ở dưới (tin mới nhất ở đầu); README, bảng giá, cài app xuống cuối */
+function webLayout(){var c=$('compose'),mv=$('mineView'),bb=c.querySelector('.bb');
+ [$('clearAsk'),$('thNewRow'),$('thBar')].forEach(function(x){if(x)bb.insertBefore(x,bb.firstChild)});
+ mv.parentNode.insertBefore(c,mv);
+ var ins=$('install'),rd=$('readme');if(ins&&rd)ins.parentNode.insertBefore(rd,ins.nextSibling);
+ var f=$('feed');f.addEventListener('scroll',function(){S.feedTop=f.scrollTop<60});
+ document.body.classList.add('lay2')}
+function webInit(ok){if(!ok)return;webLayout();acctBox();if(HOME)homeInit();else groupInit()}
 if(WEB){$('addf').hidden=true;$('boxHead').querySelector('.whoami').hidden=true;$('tabMeet').onclick=function(){setView('meet')};$('bdTh').onchange=function(){setTh(this.value)};window.WT_WEB.ready.then(webInit)}
 
 /* ---------- Bảng giá, mã kích hoạt ---------- */
