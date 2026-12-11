@@ -1686,6 +1686,9 @@ function note(t){var n=$('cnote');n.textContent='';if(t){var d=el('div','note',t
 var VIR=[/HoaiMy/i,/NamMinh/i,/Google.*(Vi|Việt)/i,/Linh/i,/Natural|Online|Neural/i];
 function voices(){return window.speechSynthesis?speechSynthesis.getVoices():[]}
 function giong(tag){var p=tag.split('-')[0].toLowerCase();var vs=voices().filter(function(x){var xl=String(x.lang).replace('_','-').toLowerCase();return xl===p||xl.indexOf(p+'-')===0});if(!vs.length)return null;
+ var hq=function(x){return /premium|enhanced|N\u00e2ng cao|Cao c\u1ea5p/i.test(x.name+' '+(x.voiceURI||''))};
+ /* giọng tải thêm (Premium/Enhanced, ví dụ Linh nâng cao trên iPhone) đọc hay hơn nhiều giọng mặc định */
+ var pq=vs.filter(function(x){return /premium/i.test(x.name+' '+(x.voiceURI||''))});if(!pq.length)pq=vs.filter(hq);if(pq.length&&p==='vi')return pq[0];
  if(p==='vi'){for(var i=0;i<VIR.length;i++)for(var j=0;j<vs.length;j++)if(VIR[i].test(vs[j].name))return vs[j]}
  var best=null,sc=-1;vs.forEach(function(x){var s=(String(x.lang).replace('_','-').toLowerCase()===tag.toLowerCase()?5:0)+(/Natural|Online|Neural|Google|Premium|Enhanced/i.test(x.name)?2:0)+(x.localService?0:1);if(s>sc){sc=s;best=x}});return best}
 function cho(f){var s=window.speechSynthesis;if(!s||s.getVoices().length){f();return}var d=0;function g(){if(d)return;d=1;f()}s.onvoiceschanged=g;setTimeout(g,900)}
@@ -1705,6 +1708,7 @@ function devSpeak(text,lang,tag,btn,quiet){
  var ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){if(!quiet)toast('Máy này chưa đọc to được. Mở bằng Chrome hoặc Microsoft Edge nhé.');spkBtn(btn,false);return false}
  var v=giong(tag);if(!v&&voices().length&&!quiet){toast('Máy này chưa có giọng '+langName(lang)+'. Mở bằng Chrome hoặc Microsoft Edge sẽ có nhiều giọng hơn.')}
  try{if(ss.speaking||ss.pending)ss.cancel();ss.resume()}catch(e){}
+ if(IOS&&lang==='vi'&&!quiet&&v&&!/premium|enhanced/i.test(v.name+' '+(v.voiceURI||''))){var vh=+(lsGet('viHint')||0);if(vh<2&&!SPK.viHinted){SPK.viHinted=1;lsSet('viHint',String(vh+1));setTimeout(function(){longToast('Muốn giọng Việt hay hơn: vào Cài đặt > Trợ năng > Nội dung được đọc > Giọng nói > Tiếng Việt, tải giọng Linh (Nâng cao) rồi mở lại app.',9000)},2500)}}
  var parts=chunks(text);SPK.keep=[];var started=false;
  parts.forEach(function(p,i){var u=new SpeechSynthesisUtterance(p);u.lang=tag;if(v)u.voice=v;u.rate=lang==='vi'?0.95:0.9;
   u.onstart=function(){started=true;spkBtn(btn,true)};
