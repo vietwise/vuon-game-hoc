@@ -1503,6 +1503,13 @@ function giong(tag){var p=tag.split('-')[0].toLowerCase();var vs=voices().filter
 function cho(f){var s=window.speechSynthesis;if(!s||s.getVoices().length){f();return}var d=0;function g(){if(d)return;d=1;f()}s.onvoiceschanged=g;setTimeout(g,900)}
 if(window.speechSynthesis){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}catch(e){}}
 var SPK={btn:null,on:false,keep:[]};
+/* iPhone/iPad: chế độ Im lặng làm giọng máy đọc không ra tiếng. Trong lúc bấm, chuyển phiên âm thanh sang "phát" (Safari 17+) và phát một đoạn im 0,05 giây bằng thẻ audio để iOS mở loa như khi xem video. */
+var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function unlockAudio(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
+ if(!IOS)return;try{if(!SPK.au){SPK.au=new Audio('data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA');SPK.au.setAttribute('playsinline','')}SPK.au.currentTime=0;var p=SPK.au.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function longToast(t,ms){var x=el('div','toast',t);x.style.maxWidth='92vw';x.style.whiteSpace='normal';document.body.appendChild(x);setTimeout(function(){x.remove()},ms||6000)}
+var SIL_HINT='Không nghe tiếng? Trên iPhone, tắt chế độ Im lặng (nút gạt hoặc nút Tác vụ ở cạnh máy) và tăng âm lượng. · No sound? Turn off Silent mode and turn the volume up.';
+function iosHint(force){if(!IOS)return;var n=+(lsGet('silHint')||0);if(!force&&(SPK.hinted||n>=3))return;SPK.hinted=1;try{lsSet('silHint',String(n+1))}catch(e){}longToast(SIL_HINT,7000)}
 function spkBtn(btn,on){if(SPK.btn&&SPK.btn!==btn){SPK.btn.classList.remove('speaking')}SPK.btn=btn||null;SPK.on=on;if(btn)btn.classList.toggle('speaking',!!on)}
 function chunks(t){var out=[],buf='';String(t).split(/(?<=[.!?。！？\n])\s+/).forEach(function(p){while(p.length>220){out.push(p.slice(0,220));p=p.slice(220)}if((buf+' '+p).length>220){if(buf)out.push(buf);buf=p}else buf=buf?buf+' '+p:p});if(buf)out.push(buf);return out}
 /* giọng của máy: gọi thẳng trong lúc bấm (iOS cần vậy), chia câu ngắn (Chrome tự ngắt câu dài) */
@@ -1518,12 +1525,14 @@ function devSpeak(text,lang,tag,btn,quiet){
   SPK.keep.push(u);ss.speak(u)});
  spkBtn(btn,true);
  setTimeout(function(){if(!started&&SPK.btn===btn){try{ss.resume()}catch(e){}}},600);
+ if(btn)setTimeout(function(){if(!started&&SPK.btn===btn){spkBtn(btn,false);if(IOS)iosHint(true);else toast('Máy chưa đọc được tin này. Kiểm tra âm lượng rồi bấm nghe lại.')}},2500);
  return true}
 function stopSpeak(){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}if(S.tts&&SPK.on)try{S.tts.stop()}catch(e){}spkBtn(SPK.btn,false)}
 /* bấm nghe: ưu tiên giọng Claude (gọi ngay trong lúc bấm), lỗi thì dùng giọng của máy; tự đọc tin mới (không có lần bấm) dùng giọng của máy */
 function speak(text,lang,btn){
  var tag=L[lang]?L[lang].t:lang;
  if(btn&&SPK.btn===btn&&SPK.on){stopSpeak();return}
+ if(btn){unlockAudio();iosHint(false)}
  try{if(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel()}catch(e){}
  if(btn&&S.tts){var me=btn;spkBtn(btn,true);
   S.tts.speak(text.slice(0,2000),{language:tag}).then(function(){if(SPK.btn===me)spkBtn(me,false)}).catch(function(e){var c=e&&e.code;
