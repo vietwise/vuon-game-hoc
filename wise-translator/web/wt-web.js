@@ -291,6 +291,10 @@
         '<div class="lg-msg" role="alert"></div>' +
         '<p class="lg-help">Quên mật khẩu? Nhắn chủ nhóm hoặc vietwise.vn@gmail.com để được đặt lại.<br>Forgot your password? Ask your group owner or vietwise.vn@gmail.com to reset it.</p>' +
         "</form>";
+      // Dải logo chuẩn Vietwise (Vườn Game-học + We Are One) ở đầu và chân màn đăng nhập: chép từ dải của trang.
+      var top = document.querySelector(".brand:not(.bot)"), bot = document.querySelector("footer.brand.bot");
+      if (top) bg.insertBefore(top.cloneNode(true), bg.firstChild);
+      if (bot) { var c = bot.cloneNode(true); [].forEach.call(c.querySelectorAll("button"), function (x) { x.remove(); }); bg.appendChild(c); }
       document.body.appendChild(bg);
       var f = bg.querySelector("form"), msg = bg.querySelector(".lg-msg"), mode = "login";
       var sel = f.querySelector("select");
