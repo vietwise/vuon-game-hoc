@@ -441,6 +441,29 @@ button,select,input,textarea{font:inherit;color:inherit}
 .mini.danger2{border-color:#c0392b;color:#c0392b}
 .rcl{font-style:italic;color:var(--mut)}
 .mlist li:has(.mdel){flex-basis:100%}
+/* Biểu quyết trong cuộc họp: ý kiến đánh số, không ghi tên người nêu, phiếu kín */
+.poll{border:2px solid var(--vang);background:var(--card);border-radius:14px;padding:10px 12px;margin-top:4px;display:grid;gap:8px}
+.poll .ph{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:800 14px var(--f-head);color:var(--blue)}
+.poll .ph i[data-ic]{width:18px;height:18px}
+.poll .pst{font:700 12px var(--f-head);color:var(--mut);background:var(--soft);border-radius:999px;padding:1px 8px}
+.poll .pst.end{color:#fff;background:var(--xanh)}
+.poll .pq{font:700 15px var(--f-head);color:var(--ink)}
+.popt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start;text-align:left;width:100%;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 10px;cursor:pointer;font:inherit;position:relative;overflow:hidden}
+.popt[aria-pressed="true"]{border-color:var(--cam);background:color-mix(in srgb,var(--cam) 10%,var(--card))}
+.popt:disabled{cursor:default}
+.popt .pn{font:800 13px var(--f-head);color:var(--blue);white-space:nowrap;display:inline-flex;gap:4px;align-items:center}
+.popt[aria-pressed="true"] .pn{color:var(--cam)}
+.popt .pt{min-width:0;overflow-wrap:anywhere}
+.popt .pr{grid-column:1/-1;display:flex;align-items:center;gap:8px;font:700 12px var(--f-head);color:var(--mut)}
+.popt .pb{flex:1;height:8px;border-radius:999px;background:var(--soft);overflow:hidden}
+.popt .pb span{display:block;height:100%;background:var(--cam);border-radius:999px}
+.poll .pf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--mut)}
+.pollEd{border:2px dashed var(--vang);border-radius:14px;padding:10px 12px;display:grid;gap:8px;margin-top:8px}
+.pollEd h4{margin:0;font:800 15px var(--f-head);color:var(--blue);display:flex;gap:6px;align-items:center}
+.pollEd input[type=text]{width:100%;box-sizing:border-box}
+.pollEd .por{display:flex;gap:6px;align-items:center}.pollEd .por b{white-space:nowrap;font:800 13px var(--f-head);color:var(--blue)}
+.pollEd .row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.feed .msg.pin .bub{box-shadow:0 0 0 3px color-mix(in srgb,var(--vang) 55%,transparent)}
 .rcask{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px;font:700 13px var(--f-head)}
 .mrow{display:flex;align-items:center;gap:2px}.mrow .mem{flex:1 1 auto}.mx{width:30px;height:30px;border-radius:50%;border:none;background:transparent;color:var(--mut);cursor:pointer;display:grid;place-items:center;flex:0 0 auto}.mx:hover{background:var(--soft);color:#c0392b}.mx i[data-ic]{width:16px;height:16px}
 .mdel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;padding:10px;border-radius:12px;background:#fdecea;color:#7a1f14;font:700 13px var(--f-head)}
@@ -1067,8 +1090,18 @@ body.pg-group #admin,body.pg-group #logins{display:none!important}
             <button type="button" class="att-b" id="docBtn"><i data-ic="file"></i><span>Tài liệu</span></button>
             <button type="button" class="att-b" id="imgBtn"><i data-ic="image"></i><span>Ảnh</span></button>
             <button type="button" class="att-b" id="linkBtn"><i data-ic="link"></i><span>Link</span></button>
+            <button type="button" class="att-b" id="pollBtn" hidden aria-expanded="false"><i data-ic="vote"></i><span>Biểu quyết</span></button>
             <input type="file" id="docIn" accept=".txt,.md,.csv,.pdf,.docx,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
             <input type="file" id="imgIn" accept="image/*" hidden>
+          </div>
+          <div class="pollEd" id="pollEd" hidden>
+            <h4><i data-ic="vote"></i><span>Mở biểu quyết cho cả nhóm</span></h4>
+            <p class="hint" style="margin:0">Các ý kiến không ghi tên người nêu, chỉ đánh số Ý kiến 1, Ý kiến 2… Mỗi người đọc bằng tiếng của mình. Phiếu kín: không ai thấy ai chọn gì, chỉ thấy số phiếu.</p>
+            <div class="row2"><button type="button" class="mini" id="pollAi"><i data-ic="chat"></i><span>Lấy ý kiến từ cuộc họp</span></button><small class="hint" style="margin:0">Claude đọc các tin gần đây, tìm điều cần biểu quyết và các ý kiến đã nêu.</small></div>
+            <input type="text" id="pollQ" maxlength="300" placeholder="Câu hỏi biểu quyết, ví dụ: Chọn ngày tổ chức hội thảo?" aria-label="Câu hỏi biểu quyết">
+            <div id="pollOpts"></div>
+            <div class="row2"><button type="button" class="mini" id="pollAdd"><i data-ic="plus"></i><span>Thêm ý kiến</span></button><label class="row2" style="gap:4px"><input type="checkbox" id="pollMulti"><span>Cho chọn nhiều ý kiến</span></label></div>
+            <div class="row2"><button type="button" class="btn" id="pollGo"><i data-ic="vote"></i><span>Mở biểu quyết</span></button><button type="button" class="mini" id="pollX"><i data-ic="x"></i><span>Thôi</span></button></div>
           </div>
           <div class="linkrow" id="linkRow" hidden><input type="text" id="linkIn" inputmode="url" placeholder="https://…" aria-label="Đường link"><button type="button" class="mini" id="linkOk">Đính kèm</button></div>
           <div id="pend"></div>
@@ -1241,6 +1274,7 @@ var S={dbl:lsGet('dbl')!=='0',A:{members:[],messages:[],threads:[]},groups:[],g:
 /* ---------- Biểu tượng (vẽ nét, tự đổi màu theo chữ) ---------- */
 var ICONS={
  check:'<path d="M20 6 9 17l-5-5"/>',
+ vote:'<path d="m9 11 2 2 4-4"/><path d="M5 4h14v11H5z"/><path d="M2 15h20v6H2z"/>',
  shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
  undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
  edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
@@ -1479,6 +1513,83 @@ function proofread(m,tm){ // soát lần 2: đối chiếu bản gốc và bản
  S.sample.json(p,{modelTier:'default'}).then(function(r){var tr=(r&&r.tr)||{};var fx=(r&&r.fixed)||{};var f={};
   cs.forEach(function(c){if(typeof tr[c]==='string'&&tr[c].trim()){f['tr_'+c]=tr[c].trim();f['ck_'+c]=fx[c]?2:1}});
   if(Object.keys(f).length)return S.store.patch(m.id,f)}).catch(function(){}).then(function(){setTimeout(function(){cs.forEach(function(c){delete pbusy[m.id+c]})},6000)})}
+/* ---------- Biểu quyết: tin kind 'poll'. text = câu hỏi, n ý kiến o0..o(n-1), bản dịch tr_<tiếng> và o<i>_<tiếng>, phiếu v_<mã thành viên> = "0,2", closed = lúc kết thúc ---------- */
+var POLL_MAX=8;
+function isPoll(m){return m&&m.kind==='poll'}
+function pollN(m){var n=+m.n||0;return Math.max(0,Math.min(POLL_MAX,n))}
+function pollQ(m,lang){if(lang===m.src)return m.text||'';return m['tr_'+lang]||''}
+function pollO(m,i,lang){if(lang===m.src)return m['o'+i]||'';return m['o'+i+'_'+lang]||''}
+function pollMine(m,id){var v=m['v_'+id];if(typeof v!=='string'||!v)return [];return v.split(',').map(Number).filter(function(x){return x>=0&&x<pollN(m)})}
+function pollCount(m){var c=[],who=0;for(var i=0;i<pollN(m);i++)c.push(0);var ids={};S.members.forEach(function(x){ids[x.id]=1});
+ Object.keys(m).forEach(function(k){if(k.indexOf('v_')!==0||!ids[k.slice(2)])return;var v=pollMine(m,k.slice(2));if(!v.length)return;who++;v.forEach(function(i){c[i]++})});return {c:c,who:who}}
+function pollLacks(m,l){if(l===m.src)return false;if(m.text&&!m['tr_'+l])return true;for(var i=0;i<pollN(m);i++)if(m['o'+i]&&!m['o'+i+'_'+l])return true;return false}
+function pollTr(m,langs){
+ if(!S.sample||!S.store||busy['p'+m.id])return;var targets=langs.filter(function(l,i){return langs.indexOf(l)===i&&pollLacks(m,l)});if(!targets.length)return;
+ busy['p'+m.id]=1;var opts=[];for(var i=0;i<pollN(m);i++)opts.push(m['o'+i]||'');
+ var p='You translate a group vote (poll) for members of a multilingual team. Translate the QUESTION and every OPTION into each target language. Translate accurately and completely, keep numbers, dates and names, use natural wording. Keep the options in the same order and the same count. Do not add explanations.\n'+
+  'Reply with ONLY a JSON object: {"tr":{'+targets.map(function(c){return '"'+c+'":{"q":"<'+(L[c]?L[c].en:c)+' question>","o":["<option 1>","<option 2>"]}'}).join(',')+'}}\n'+
+  (L[m.src]?'The poll is written in '+L[m.src].en+'.':'Detect the language yourself.')+'\nQUESTION:\n<<<\n'+(m.text||'')+'\n>>>\nOPTIONS (JSON array):\n'+JSON.stringify(opts);
+ S.sample.json(p,{modelTier:'quick'}).then(function(r){var tr=(r&&r.tr)||{};var f={};
+  targets.forEach(function(c){var x=tr[c];if(!x||typeof x!=='object')return;if(typeof x.q==='string'&&x.q.trim())f['tr_'+c]=x.q.trim();var o=Array.isArray(x.o)?x.o:[];for(var i=0;i<opts.length;i++)if(typeof o[i]==='string'&&o[i].trim())f['o'+i+'_'+c]=o[i].trim()});
+  if(Object.keys(f).length)return S.store.patch(m.id,f)}).catch(function(){}).then(function(){setTimeout(function(){delete busy['p'+m.id]},4000)})}
+function pollSweep(m,me,now){var old=now-(m.ts||0);if(m.rc||!me)return;
+ if(m.from===me.id&&old<120000)pollTr(m,recips(m).map(function(r){return outLang(m,r)}).concat([me.lang||'en']));
+ else if(old>5000&&old<7*86400000){var l=outLang(m,me);if(pollLacks(m,l))pollTr(m,[l])}}
+function pollPlain(m,lang){var q=pollQ(m,lang)||m.text||'';var r=pollCount(m);var out='[Biểu quyết'+(m.closed?' · đã kết thúc':'')+'] '+q;
+ for(var i=0;i<pollN(m);i++)out+='\n  Ý kiến '+(i+1)+': '+(pollO(m,i,lang)||m['o'+i]||'')+' ('+r.c[i]+' phiếu)';return out+'\n  '+r.who+' người đã bỏ phiếu'}
+function pollVote(m,me,i){if(!S.store||m.closed)return;var cur=pollMine(m,me.id);var nx;
+ if(m.multi)nx=cur.indexOf(i)>=0?cur.filter(function(x){return x!==i}):cur.concat([i]).sort();else nx=cur.length===1&&cur[0]===i?[]:[i];
+ var f={};f['v_'+me.id]=nx.join(',');S.store.patch(m.id,f).catch(function(){toast('Chưa ghi được phiếu. Chị thử lại giúp em.')})}
+function pollCanEnd(m,me){return !!(me&&(m.from===me.id||S.gMine))}
+function pollEl(m,me,lang,mine){
+ var box=el('div','poll');var h=el('div','ph');h.appendChild(ic('vote'));h.appendChild(el('span',null,'Biểu quyết'));
+ h.appendChild(el('span','pst'+(m.closed?' end':''),m.closed?'Đã kết thúc':(m.multi?'Chọn được nhiều ý kiến':'Chọn một ý kiến')));box.appendChild(h);
+ var q=pollQ(m,lang);var waiting=false;if(!q&&m.text){q=m.text;waiting=true}
+ if(q)box.appendChild(el('div','pq uc',q));
+ var mv=me?pollMine(m,me.id):[];var r=pollCount(m);var show=!!(m.closed||mv.length||pollCanEnd(m,me));var tot=r.who||0;
+ for(var i=0;i<pollN(m);i++)(function(i){var t=pollO(m,i,lang);if(!t){t=m['o'+i]||'';waiting=true}
+  var b=el('button','popt');b.type='button';var on=mv.indexOf(i)>=0;b.setAttribute('aria-pressed',on?'true':'false');b.disabled=!me||!!m.closed;
+  var pn=el('span','pn');if(on)pn.appendChild(ic('check'));pn.appendChild(el('span',null,'Ý kiến'));pn.appendChild(el('span',null,String(i+1)));b.appendChild(pn);
+  b.appendChild(el('span','pt uc',t));
+  if(show){var pr=el('span','pr');var bar=el('span','pb');var fill=el('span');fill.style.width=(tot?Math.round(r.c[i]*100/tot):0)+'%';bar.appendChild(fill);pr.appendChild(bar);pr.appendChild(el('span',null,String(r.c[i])));pr.appendChild(el('span',null,'phiếu'));b.appendChild(pr)}
+  b.onclick=function(){if(me)pollVote(m,me,i)};box.appendChild(b)})(i);
+ var ft=el('div','pf');var vn=el('span');vn.appendChild(el('span',null,String(r.who)+'/'+String(S.members.length)));vn.appendChild(document.createTextNode(' '));vn.appendChild(el('span',null,'người đã bỏ phiếu'));ft.appendChild(vn);
+ ft.appendChild(el('span',null,'· Phiếu kín'));
+ if(!show&&!m.closed)ft.appendChild(el('span',null,'· Bỏ phiếu xong sẽ thấy kết quả'));
+ if(waiting)ft.appendChild(el('span',null,'· '+ui('wait')));
+ box.appendChild(ft);
+ var acts=el('div','acts');
+ if(q){var all=q;for(var j=0;j<pollN(m);j++)all+='. '+(pollO(m,j,lang)||m['o'+j]||'');var lb=ibtn('mini','volume',ui('listen'));lb.onclick=function(){speak(all,waiting?m.src:lang,lb)};acts.appendChild(lb)}
+ if(S.store&&pollCanEnd(m,me)){var eb=ibtn('mini',m.closed?'undo':'check',m.closed?'Mở lại biểu quyết':'Kết thúc biểu quyết');eb.onclick=function(){S.store.patch(m.id,{closed:m.closed?0:Date.now()}).catch(function(){toast('Chưa lưu được. Chị thử lại giúp em.')})};acts.appendChild(eb)}
+ box.appendChild(acts);return box}
+/* Soạn biểu quyết: chỉ chủ nhóm, ở tab Họp */
+function pollAllowed(){return !!(WEB&&S.view==='meet'&&S.gMine&&meM()&&S.store)}
+function pollEdRows(vals){var w=$('pollOpts');w.textContent='';vals.forEach(function(v,i){var r=el('div','por');var b=el('b');b.appendChild(el('span',null,'Ý kiến'));b.appendChild(document.createTextNode(' '+(i+1)));r.appendChild(b);
+  var inp=el('input');inp.type='text';inp.maxLength=300;inp.value=v||'';inp.className='pollO';inp.setAttribute('aria-label','Ý kiến '+(i+1));r.appendChild(inp);
+  if(vals.length>2){var x=icoBtn('x','Bỏ ý kiến này');x.onclick=function(){var cur=pollEdVals();cur.splice(i,1);pollEdRows(cur)};r.appendChild(x)}w.appendChild(r)});
+ $('pollAdd').hidden=vals.length>=POLL_MAX}
+function pollEdVals(){return Array.prototype.map.call(document.querySelectorAll('#pollOpts .pollO'),function(x){return x.value})}
+function pollEdOpen(on){var e=$('pollEd');e.hidden=!on;$('pollBtn').setAttribute('aria-expanded',on?'true':'false');if(on){if(!document.querySelector('#pollOpts .pollO'))pollEdRows(['','']);$('pollQ').focus()}}
+function pollAi(){var me=meM();if(!S.sample){toast('Chưa nối được Claude.');return}var th=curTh();
+ var list=thMsgs(th).filter(function(m){return !m.rc&&!isPoll(m)&&(!m.to||!m.to.length)&&(m.text||m.note)}).sort(function(a,b){return (a.ts||0)-(b.ts||0)}).slice(-40);
+ if(!list.length){toast('Cuộc họp này chưa có ý kiến nào.');return}
+ var lang=$('srcSel').value||(me&&me.lang)||'en';
+ var tx=list.map(function(m){var t=m['tr_'+lang]||m.text||m.note||'';return '- '+t.slice(0,600)}).join('\n');
+ var p='You help the chair of a multilingual team meeting open a vote. From the recent DISCUSSION find the most recent question that the group should decide by vote, and the distinct proposals (options) people raised for it. Write the question and each option briefly and neutrally in '+(L[lang]?L[lang].en:lang)+'. Never include who proposed an option. Merge duplicates. 2 to '+POLL_MAX+' options. Use only what is in the discussion.\n'+
+  'Reply with ONLY a JSON object: {"q":"<question>","o":["<option>","<option>"]}. If nothing needs a vote, reply {"q":"","o":[]}.\nDISCUSSION (oldest first):\n<<<\n'+tx+'\n>>>';
+ var b=$('pollAi');b.disabled=true;var sp=b.lastChild;var old=sp.textContent;sp.textContent='Đang đọc cuộc họp…';
+ S.sample.json(p,{modelTier:'default'}).then(function(r){var o=(r&&Array.isArray(r.o)?r.o:[]).map(function(x){return String(x||'').trim().slice(0,300)}).filter(Boolean).slice(0,POLL_MAX);
+  if(!o.length){toast('Chưa thấy ý kiến nào cần biểu quyết. Chị gõ tay giúp em nhé.');return}
+  $('pollQ').value=String(r.q||'').slice(0,300);while(o.length<2)o.push('');pollEdRows(o);$('srcSel').value=lang;toast('Em đã điền câu hỏi và các ý kiến. Chị xem lại rồi bấm Mở biểu quyết.')})
+ .catch(function(){toast('Chưa đọc được cuộc họp. Thử lại sau ít giây.')}).then(function(){b.disabled=false;sp.textContent=old})}
+function pollGo(){var me=meM();if(!pollAllowed()||!me)return;if(!licOK()){openPay();return}
+ var q=$('pollQ').value.trim();var o=pollEdVals().map(function(x){return x.trim()}).filter(Boolean);
+ if(!q){toast('Chị gõ câu hỏi biểu quyết trước nhé.');$('pollQ').focus();return}if(o.length<2){toast('Cần ít nhất 2 ý kiến.');return}
+ var src=$('srcSel').value||me.lang||'en';
+ var m={from:me.id,to:[],text:q,src:src,ts:Date.now(),via:'go',outs:{},kind:'poll',dbl:false,n:o.length,multi:!!$('pollMulti').checked};o.forEach(function(x,i){m['o'+i]=x});
+ $('pollGo').disabled=true;
+ ensureTh().then(function(th){m.th=th;m.g=curG();return S.store.addMessage(m)}).then(function(id){m.id=id;$('pollQ').value='';$('pollMulti').checked=false;pollEdRows(['','']);pollEdOpen(false);toast('Đã mở biểu quyết cho cả nhóm.');
+  pollTr(m,recips(m).map(function(r){return outLang(m,r)}).concat([me.lang||'en']))}).catch(function(){toast('Chưa mở được biểu quyết. Chị thử lại giúp em.')}).then(function(){$('pollGo').disabled=false})}
 var RX=['❤️','👍','😂','😮','😢','🙏'];
 function rxEls(m,me,b){var cnt={},who={};Object.keys(m).forEach(function(k){if(k.indexOf('rx_')===0&&m[k]){var e=m[k];cnt[e]=(cnt[e]||0)+1;var p=memById(k.slice(3));(who[e]=who[e]||[]).push(p?p.name:'?')}});
  var mine=me?m['rx_'+me.id]:'';
@@ -1486,11 +1597,11 @@ function rxEls(m,me,b){var cnt={},who={};Object.keys(m).forEach(function(k){if(k
  if(me&&S.rxOpen===m.id){var pk=el('div','rxp uc');pk.setAttribute('role','group');pk.setAttribute('aria-label','Chọn cảm xúc');RX.forEach(function(e){var x=el('button',null,e);x.type='button';x.setAttribute('aria-pressed',e===mine?'true':'false');x.onclick=function(){setRx(m,me,e===mine?'':e)};pk.appendChild(x)});b.appendChild(pk)}}
 function setRx(m,me,e){var f={};f['rx_'+me.id]=e;S.rxOpen='';S.store.patch(m.id,f).catch(function(){toast('Chưa thả được. Chị thử lại giúp em.')});render()}
 function icoBtn(icon,label){var b=ibtn('mini ico',icon);b.setAttribute('aria-label',label);b.title=label;return b}
-function recallMsg(m){var f={rc:Date.now(),text:'',thumb:'',url:'',name:'',note:'',kind:'text'};Object.keys(m).forEach(function(k){if(k.indexOf('tr_')===0||k.indexOf('ck_')===0||k.indexOf('rx_')===0)f[k]=''});
+function recallMsg(m){var f={rc:Date.now(),text:'',thumb:'',url:'',name:'',note:'',kind:'text'};Object.keys(m).forEach(function(k){if(k.indexOf('tr_')===0||k.indexOf('ck_')===0||k.indexOf('rx_')===0||k.indexOf('v_')===0||/^o\d/.test(k))f[k]=''});if(isPoll(m))f.n=0;
  S.rcAsk='';S.store.patch(m.id,f).then(function(){toast('Đã thu hồi tin nhắn')}).catch(function(){toast('Chưa thu hồi được. Chị thử lại giúp em.')})}
 function sweep(){ // ai đang xem cũng giúp dịch tin còn thiếu cho chính mình, tin của mình thì dịch cho mọi người nhận
  if(!S.sample)return;var me=meM();var now=Date.now();
- S.messages.forEach(function(m){if(m.vd)return;var mine=me&&m.from===me.id;var old=now-(m.ts||0);
+ S.messages.forEach(function(m){if(m.vd)return;if(isPoll(m)){pollSweep(m,me,now);return}var mine=me&&m.from===me.id;var old=now-(m.ts||0);
   if(mine&&old<120000)translate(m);
   else if(me&&m.from!==me.id&&visibleTo(m,me.id)&&!textFor(m,outLang(m,me))&&old>5000&&old<86400000)translate(m);
   if(m.dbl&&me&&m.from!==me.id&&visibleTo(m,me.id)&&old>15000&&old<86400000){var l=outLang(m,me);if(l!==m.src&&m['tr_'+l]&&!m['ck_'+l]){var o={};o[l]=m['tr_'+l];proofread(m,o)}}});
@@ -1575,7 +1686,7 @@ function attEl(m){
  else if(m.kind==='doc'){var tg=el('span','tag');tg.appendChild(ic('file'));tg.appendChild(el('span',null,'Tài liệu · '+(m.name||'')+(m.cut?' (lấy phần đầu)':'')));a.appendChild(tg)}
  else if(m.kind==='link'){var tg=el('span','tag');tg.appendChild(ic('link'));tg.appendChild(el('span',null,'Link'));a.appendChild(tg);var u=String(m.url||'');if(/^https:\/\//i.test(u)){var l=el('a','uc',u);l.href=u;l.target='_blank';l.rel='noopener noreferrer';a.appendChild(l)}else a.appendChild(el('span',null,u))}
  return a}
-function shownText(m,lang,mine){if(!m.text&&m.kind!=='image')return '';return mine?(m.text||null):textFor(m,lang)}
+function shownText(m,lang,mine){if(isPoll(m))return m.text?pollPlain(m,mine?m.src:lang):'';if(!m.text&&m.kind!=='image')return '';return mine?(m.text||null):textFor(m,lang)}
 function fwdText(m,t,lang,from,mine){var head=(mine?'Tôi':from.name)+' · '+new Date(m.ts).toLocaleString('vi-VN')+' · '+langName(lang);var x=head+'\n'+(m.kind==='link'&&m.url?m.url+'\n':'')+(t||'');if(!mine&&m.text&&m.src!==lang)x+='\n\n— Bản gốc ('+langName(m.src)+'):\n'+m.text;return x}
 function fileName(m,lang){var d=new Date(m.ts);function z(n){return (n<10?'0':'')+n}return 'Wise-Translator_'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+'_'+lang+'.txt'}
 function copyText(v){try{navigator.clipboard.writeText(v).then(function(){toast('Đã chép. Chị dán vào Zalo, email hay ghi chú đều được.')},function(){fallbackCopy(v)})}catch(e){fallbackCopy(v)}}
@@ -1590,7 +1701,11 @@ function msgEl(m,me){
  var b=el('div','bub');var meta=el('div','meta');meta.appendChild(el('b',mine?null:'uc',mine?'Tôi':from.name));meta.appendChild(el('span','uc',hhmm(m.ts)));
  var fl=[];if(m.via==='noi')fl.push('nói');if(m.to&&m.to.length)fl.push('riêng');if(m.vd)fl.push('ví dụ');fl.forEach(function(x){var sp=el('span');if(x==='nói')sp.appendChild(ic('mic'));if(x==='riêng')sp.appendChild(ic('lock'));sp.appendChild(document.createTextNode(x));meta.appendChild(sp)});b.appendChild(meta);
  if(m.rc){b.appendChild(el('div','txt rcl',mine?'Tôi đã thu hồi tin nhắn này':'Tin nhắn đã được thu hồi'));w.appendChild(b);return w}
- var lang=mine?(L[m.src]?m.src:me.lang):(me?outLang(m,me):'en');var t=shownText(m,lang,mine);
+ var lang=mine?(L[m.src]?m.src:me.lang):(me?outLang(m,me):'en');
+ if(isPoll(m)){b.appendChild(pollEl(m,me,mine?m.src:lang,mine));rxEls(m,me,b);if(mine&&S.store){var pr0=el('div','acts');var rb0=ibtn('mini','undo','Thu hồi');rb0.onclick=function(){S.rcAsk=S.rcAsk===m.id?'':m.id;render()};pr0.appendChild(rb0);b.appendChild(pr0)}
+  if(mine&&S.rcAsk===m.id){var ra0=el('div','rcask');ra0.appendChild(el('span',null,'Thu hồi biểu quyết này? Mọi người sẽ không còn thấy câu hỏi, ý kiến và phiếu.'));var y0=ibtn('mini danger2','undo','Thu hồi');y0.onclick=function(){recallMsg(m)};var n0=ibtn('mini','x','Thôi');n0.onclick=function(){S.rcAsk='';render()};ra0.appendChild(y0);ra0.appendChild(n0);b.appendChild(ra0)}
+  if(!m.closed)w.classList.add('pin');w.appendChild(b);return w}
+ var t=shownText(m,lang,mine);
  var at=attEl(m);if(at)b.appendChild(at);
  if(t==null){b.appendChild(el('div','txt wait',m.fail?'Chưa đọc được ảnh này.':ui('wait')))}else if(t)b.appendChild(el('div','uc txt'+(t.length>600?' long':''),t));
  if(!mine&&t&&m.dbl&&lang!==m.src){var ck=m['ck_'+lang];var bd=el('span','ck'+(ck?'':' w'));bd.appendChild(ic(ck?'check':'shield'));bd.appendChild(el('span',null,ck?(ck===2?'Đã soát 2 lần, đã chỉnh cho chuẩn':'Đã soát 2 lần'):'Đang soát lại bản dịch…'));b.appendChild(bd)}
@@ -1624,9 +1739,10 @@ function renderFeed(){
   else if(!me){d.appendChild(el('h3',null,'Chị là ai trong nhóm?'));d.appendChild(el('p',null,'Chọn tên của chị ở ô "Tôi là" hoặc chạm vào tên trong danh sách. Tin nhắn sẽ hiện bằng ngôn ngữ của người đó.'))}
   else{d.appendChild(el('h3',null,'Chưa có tin nào'));d.appendChild(el('p',null,'Gõ hoặc bấm micro để nói. Mỗi người nhận sẽ thấy bản dịch sang tiếng của họ.'))}
   e.appendChild(d);f.appendChild(e)}
- else (WEB?list.slice().reverse():list).forEach(function(m){f.appendChild(msgEl(m,me))});
+ else (WEB?pinPolls(list.slice().reverse()):list).forEach(function(m){f.appendChild(msgEl(m,me))});
  if(WEB){if(S.feedTop!==false||!S.booted)f.scrollTop=0}else if(keep||!S.booted)f.scrollTop=f.scrollHeight;
 }
+function pinPolls(a){if(S.view!=='meet')return a;var op=a.filter(function(m){return isPoll(m)&&!m.closed&&!m.rc});return op.concat(a.filter(function(m){return op.indexOf(m)<0}))}
 function feedList(me,th){
  if(!WEB)return S.messages.filter(function(m){return inTh(m,th)&&visibleTo(m,me.id)});
  if(S.view==='mine')return S.messages.filter(function(m){return m.to&&m.to.length&&(m.from===me.id||m.to.indexOf(me.id)>=0)});
@@ -1642,6 +1758,7 @@ function renderCompose(){
  var others=S.members.filter(function(x){return !me||x.id!==me.id});
  S.to=S.to.filter(function(id){return others.some(function(o){return o.id===id})});
  var meet=WEB&&S.view==='meet',priv=WEB&&S.view==='mine';if(meet)S.to=[];
+ var pa=pollAllowed();$('pollBtn').hidden=!pa;if(!pa&&!$('pollEd').hidden)pollEdOpen(false);
  $('stepTo').hidden=meet;c.hidden=meet;$('outs').hidden=meet;$('sn3').textContent=meet?'2':'3';
  if(priv){var h2=$('stepTo').lastChild;h2.textContent='Gửi riêng cho ai, mỗi người nhận bằng tiếng gì'}else{$('stepTo').lastChild.textContent='Gửi tới ai, mỗi người nhận bằng tiếng gì'}
  if(!priv){var all=el('button','chip',ui('all'));all.type='button';all.setAttribute('aria-pressed',S.to.length?'false':'true');all.onclick=function(){S.to=[];renderCompose()};c.appendChild(all)}
@@ -1811,6 +1928,7 @@ function mmOf(th){return (S.minutes||[]).filter(function(x){return x.th===th})[0
 function mmName(uid,d){var m=memAny(uid);if(m)return m.name;return uid||''}
 function mmTranscript(th){var list=thMsgs(th).filter(function(m){return !m.rc&&(m.text||m.note)}).sort(function(a,b){return (a.ts||0)-(b.ts||0)});
  var lines=list.map(function(m){var f=memAny(m.from);var to=m.to&&m.to.length?' (riêng → '+m.to.map(function(i){var x=memAny(i);return x?x.name:'?'}).join(', ')+')':'';
+  if(isPoll(m)){var pr=pollCount(m);var po='POLL (anonymous vote, '+(m.closed?'closed':'still open')+', '+pr.who+' voted): '+m.text;for(var k=0;k<pollN(m);k++)po+=' | Option '+(k+1)+': '+(m['o'+k]||'')+' = '+pr.c[k]+' votes';return '['+new Date(m.ts).toISOString().slice(0,16).replace('T',' ')+'] '+po}
   var t=m.text||m.note||'';var en=m.src!=='en'&&m.tr_en?' [EN: '+m.tr_en+']':'';return '['+new Date(m.ts).toISOString().slice(0,16).replace('T',' ')+'] '+(f?f.name:'?')+to+': '+t+en});
  var out=lines.join('\n');var cut=false;while(out.length>30000&&lines.length>1){lines.shift();cut=true;out=lines.join('\n')}
  return {text:out,n:list.length,cut:cut,first:list.length?list[0].ts:Date.now()}}
@@ -1820,7 +1938,7 @@ function mmGen(){var th=curTh();if(!th){toast('Chưa có cuộc họp nào.');re
  var names=S.members.map(function(m){return m.name});
  var p='You are the secretary of a multilingual team meeting held in a chat app. From the TRANSCRIPT write professional minutes of meeting in '+(L[lang]?L[lang].en:lang)+'. Use only what is in the transcript; never invent facts, people or dates.\n'+
   'Reply with ONLY a JSON object: {"title":"<short meeting title>","summary":"<3 to 6 sentences>","points":["<key discussion point>"],"decisions":["<decision made>"],"actions":[{"task":"<clear action>","owner":"<exact name from MEMBERS, or empty if unclear>","due":"<YYYY-MM-DD or empty>","note":"<short context or empty>"}],"next":"<next meeting or follow-up, or empty>"}\n'+
-  'Action items: list every task that was agreed, assigned or volunteered. Resolve relative dates (tomorrow, next Friday, end of month) against the meeting date '+day+'. If no deadline was said, leave due empty.\n'+
+  'Action items: list every task that was agreed, assigned or volunteered. Resolve relative dates (tomorrow, next Friday, end of month) against the meeting date '+day+'. If no deadline was said, leave due empty. Lines starting with POLL are anonymous votes: report each result (question, winning option, vote counts) under decisions, never guess who voted.\n'+
   'MEMBERS: '+names.join(', ')+'\nMEETING: '+thCode(T)+(T&&T.title?' · '+T.title:'')+' · '+day+(tr.cut?'\n(The transcript was shortened: only the latest part is included.)':'')+'\nTRANSCRIPT:\n<<<\n'+tr.text+'\n>>>';
  S.mmBusy=true;renderMinutes(true);
  S.sample.json(p,{modelTier:'default'}).then(function(r){r=r||{};
@@ -2107,6 +2225,7 @@ $('avIn').onchange=function(){var f=this.files&&this.files[0];this.value='';if(!
  squarePhoto(f).then(function(d){if(who){return S.store.patchMember(who,{photo:d}).then(function(){toast('Đã cập nhật ảnh đại diện')})}setNewPhoto(d)}).catch(function(){toast('Chưa đọc được ảnh này. Chị chọn ảnh khác giúp em.')})};
 $('docBtn').onclick=function(){$('docIn').click()};
 $('imgBtn').onclick=function(){if(S.sample&&!S.imgOK){note('Trang này chưa được phép gửi ảnh cho máy đọc. Chị gửi tài liệu dạng chữ giúp em.');return}$('imgIn').click()};
+$('pollBtn').onclick=function(){pollEdOpen($('pollEd').hidden)};$('pollX').onclick=function(){pollEdOpen(false)};$('pollAdd').onclick=function(){var v=pollEdVals();if(v.length<POLL_MAX){v.push('');pollEdRows(v);var a=document.querySelectorAll('#pollOpts .pollO');a[a.length-1].focus()}};$('pollGo').onclick=pollGo;$('pollAi').onclick=pollAi;
 $('linkBtn').onclick=function(){var r=$('linkRow');r.hidden=!r.hidden;if(!r.hidden)$('linkIn').focus()};
 $('linkOk').onclick=function(){var u=$('linkIn').value.trim();if(!/^https?:\/\/[^\s]+\.[^\s]+/i.test(u)){toast('Link cần bắt đầu bằng https://');return}S.att={kind:'link',url:u.slice(0,500),name:''};$('linkIn').value='';$('linkRow').hidden=true;renderCompose();$('txt').focus()};
 $('docIn').onchange=function(){var f=this.files&&this.files[0];this.value='';if(!f)return;toast('Đang đọc tài liệu…');
