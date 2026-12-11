@@ -507,6 +507,7 @@ input[type=text]:focus,select:focus,textarea:focus{border-color:var(--blue);outl
 .empty img{width:110px;height:auto;border-radius:18px;background:#fff}
 .empty h3{font-size:18px;color:var(--blue);margin-bottom:4px}
 .empty p{margin:0;color:var(--mut)}
+.ad-em{display:flex;gap:8px;margin-top:8px}.ad-em input{flex:1;min-width:0;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit}
 .quote[hidden]{display:none!important}
 .jw h3{display:flex;align-items:baseline;gap:2px}
 .jw-dots{display:inline-flex;gap:4px;margin-left:4px}
@@ -1900,9 +1901,15 @@ function renderLogins(){var t=$('lgTot');t.textContent='';if(LG.tot){[[LG.rows.l
  var q=($('lgQ').value||'').toLowerCase();var L2=$('lgList');L2.textContent='';
  LG.rows.filter(function(a){return !q||(a.name+' '+a.email).toLowerCase().indexOf(q)>=0}).forEach(function(a){var it=el('div','ad-it');var top=el('div','ad-top');top.appendChild(el('b',null,a.name+' · '+a.email));var s2=lgSt(a);top.appendChild(el('span','ad-pill '+s2[1],s2[0]));it.appendChild(top);
   it.appendChild(el('p','hint','Tạo '+fmtD(a.ts)+' · vào gần nhất '+fmtD(a.seen)+' · tiếng '+(L[a.lang]?L[a.lang].n:a.lang)+' · làm chủ '+a.groups+' nhóm · ở '+a.joined+' nhóm · tháng này '+a.calls+' lượt dịch, $'+a.usd));
-  var row=el('div','ad-row');
-  if(!a.owner){var rs=el('button','ad-mini',LG.ask==='r'+a.id?'Bấm lần nữa để đặt lại':'Đặt lại mật khẩu');rs.type='button';rs.onclick=function(){if(LG.ask!=='r'+a.id){LG.ask='r'+a.id;renderLogins();return}LG.ask='';api('admin',{op:'reset',id:a.id}).then(function(r){LG.pass[a.id]=r.pass;renderLogins()}).catch(function(){toast('Chưa đặt lại được.')})};row.appendChild(rs);
-   var lk=el('button','ad-mini red',a.locked?'Mở khoá':'Khoá tài khoản');lk.type='button';lk.onclick=function(){api('admin',{op:'lock',id:a.id,locked:!a.locked}).then(function(){a.locked=!a.locked;toast(a.locked?'Đã khoá '+a.email:'Đã mở khoá '+a.email);renderLogins()}).catch(function(){toast('Chưa đổi được.')})};row.appendChild(lk)}
+  var row=el('div','ad-row');var self=(window.WT_WEB.acct||{}).id===a.id;
+  var em=el('button','ad-mini','Đổi email');em.type='button';em.onclick=function(){LG.em=LG.em===a.id?0:a.id;renderLogins()};row.appendChild(em);
+  if(!self){var rs=el('button','ad-mini',LG.ask==='r'+a.id?'Bấm lần nữa để đặt lại':'Đặt lại mật khẩu');rs.type='button';rs.onclick=function(){if(LG.ask!=='r'+a.id){LG.ask='r'+a.id;renderLogins();return}LG.ask='';api('admin',{op:'reset',id:a.id}).then(function(r){LG.pass[a.id]=r.pass;renderLogins()}).catch(function(){toast('Chưa đặt lại được.')})};row.appendChild(rs)}
+  if(!self&&a.owner){var uo=el('button','ad-mini red',LG.ask==='o'+a.id?'Bấm lần nữa để bỏ quyền':'Bỏ quyền chủ app');uo.type='button';uo.onclick=function(){if(LG.ask!=='o'+a.id){LG.ask='o'+a.id;renderLogins();return}LG.ask='';api('admin',{op:'unowner',id:a.id}).then(function(){a.owner=false;toast('Đã bỏ quyền chủ app của '+a.email);loginsLoad()}).catch(function(){toast('Chưa bỏ được.')})};row.appendChild(uo)}
+  if(!self&&!a.owner){var lk=el('button','ad-mini red',a.locked?'Mở khoá':'Khoá tài khoản');lk.type='button';lk.onclick=function(){api('admin',{op:'lock',id:a.id,locked:!a.locked}).then(function(){a.locked=!a.locked;toast(a.locked?'Đã khoá '+a.email:'Đã mở khoá '+a.email);renderLogins()}).catch(function(){toast('Chưa đổi được.')})};row.appendChild(lk)}
+  if(self)it.appendChild(el('p','hint','Đây là tài khoản chị đang dùng.'));
+  if(LG.em===a.id){var ef=el('form','ad-em');var ei=el('input');ei.type='email';ei.value=a.email;ei.setAttribute('aria-label','Email mới');ei.autocomplete='off';var eb=el('button','ad-mini','Lưu email');eb.type='submit';ef.appendChild(ei);ef.appendChild(eb);
+   ef.onsubmit=function(ev){ev.preventDefault();var v=ei.value.trim().toLowerCase();if(!v||v===a.email){LG.em=0;renderLogins();return}api('admin',{op:'email',id:a.id,email:v}).then(function(r){a.email=r.email;LG.em=0;if(self&&window.WT_WEB.acct)window.WT_WEB.acct.email=r.email;toast('Đã đổi email thành '+r.email+'. Lần sau đăng nhập bằng email mới.');renderLogins()}).catch(function(er){toast(er&&er.code==='email_taken'?'Email này đã có tài khoản khác dùng.':er&&er.code==='bad_email'?'Email chưa đúng dạng.':'Chưa đổi được.')})};
+   it.appendChild(ef);setTimeout(function(){ei.focus()},0)}
   it.appendChild(row);
   if(LG.pass[a.id]){var pb=el('div','ad-code',LG.pass[a.id]);it.appendChild(pb);var cp=el('button','ad-mini','Chép tin nhắn gửi người này');cp.type='button';cp.onclick=function(){copyText('Mật khẩu tạm Wise-Translator của bạn / Your temporary password: '+LG.pass[a.id]+'\nĐăng nhập bằng email '+a.email+' tại '+window.WT_WEB.home+' rồi đổi mật khẩu ở trang Nhóm của tôi.\nSign in with '+a.email+' and change it on the My groups page.')};it.appendChild(cp)}
   L2.appendChild(it)});
