@@ -14,13 +14,14 @@
   function rid(n) { var a = new Uint8Array(n), s = "", A = "abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789"; crypto.getRandomValues(a); for (var i = 0; i < n; i++) s += A[a[i] % A.length]; return s; }
   var TOKEN = ls("wt-token"); if (!TOKEN || TOKEN.length < 20) { TOKEN = "t" + rid(40); ls("wt-token", TOKEN); }
   var params = new URLSearchParams(location.search);
+  // Có ?w=<mã nhóm>: mở trang nhóm. Không có: mở trang "Nhóm của tôi" (sau khi đăng nhập).
   var WS = params.get("w");
-  if (!WS || !/^[A-Za-z0-9_-]{8,40}$/.test(WS)) WS = ls("wt-ws");
-  if (!WS || !/^[A-Za-z0-9_-]{8,40}$/.test(WS)) WS = rid(14);
-  ls("wt-ws", WS);
-  if (params.get("w") !== WS) { params.set("w", WS); try { history.replaceState(null, "", location.pathname + "?" + params.toString() + location.hash); } catch (e) {} }
-  window.WT_WEB = { ws: WS, api: API };
-  window.WT_LINK = location.origin + location.pathname + "?w=" + WS;
+  if (!WS || !/^[A-Za-z0-9_-]{8,40}$/.test(WS)) WS = null;
+  var OLD = ls("wt-ws"); // nhóm cũ từng mở trên máy này (trước khi có đăng nhập)
+  if (!OLD || !/^[A-Za-z0-9_-]{8,40}$/.test(OLD)) OLD = null;
+  var HOME = location.origin + location.pathname;
+  window.WT_WEB = { ws: WS, api: API, home: HOME, old: OLD, acct: null, grp: null };
+  window.WT_LINK = WS ? HOME + "?w=" + WS : HOME;
 
   function clone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
   function post(route, body) {
@@ -35,8 +36,8 @@
   }
 
   /* ---------- Kho dữ liệu nhóm: WebSocket tới máy chủ ---------- */
-  var WS_COLLS = { members: 1, messages: 1, threads: 1, groups: 1, meta: 1 };
-  var cache = new Map(), maxTs = 0, sock = null, ready = false, everReady = false, queue = [], acks = {}, seq = 0, listeners = [], backoff = 1000;
+  var WS_COLLS = { members: 1, messages: 1, threads: 1, groups: 1, meta: 1, minutes: 1 };
+  var removed = false, cache = new Map(), maxTs = 0, sock = null, ready = false, everReady = false, queue = [], acks = {}, seq = 0, listeners = [], backoff = 1000;
   function isWs(path) { return !!WS_COLLS[String(path).split("/")[0]]; }
   function emit(changed) {
     listeners.slice().forEach(function (l) { if (l.match(changed)) { try { l.fire(); } catch (e) { console.error(e); } } });
@@ -47,7 +48,7 @@
     paths.forEach(function (p) { pendingChanged.add(p); });
   }
   function connect() {
-    if (!API) return;
+    if (!API || !WS || removed) return;
     var u = API.replace(/^http/, "ws") + "/v1/ws?w=" + encodeURIComponent(WS) + "&t=" + encodeURIComponent(TOKEN);
     try { sock = new WebSocket(u); } catch (e) { setTimeout(connect, backoff); return; }
     sock.onopen = function () { backoff = 1000; sock.send(JSON.stringify({ op: "hello", since: maxTs })); };
@@ -65,7 +66,11 @@
         if (a) { if (m.ok) a.res(); else a.rej({ code: m.code || "upstream_error", message: m.message }); }
       }
     };
-    sock.onclose = function () { ready = false; sock = null; setTimeout(connect, backoff); backoff = Math.min(backoff * 2, 15000); };
+    sock.onclose = function (ev) {
+      ready = false; sock = null;
+      if (ev && ev.code === 4003) { removed = true; notice("Bạn không còn ở trong nhóm này. / You are no longer in this group."); setTimeout(function () { location.href = HOME; }, 2500); return; }
+      setTimeout(connect, backoff); backoff = Math.min(backoff * 2, 15000);
+    };
     sock.onerror = function () { try { sock.close(); } catch (e) {} };
   }
   setInterval(function () { if (sock && ready) try { sock.send('{"op":"ping"}'); } catch (e) {} }, 45000);
@@ -186,6 +191,7 @@
     else if (c === "quota") t = "Bạn đã dùng hết hạn mức tháng này. Liên hệ vietwise.vn@gmail.com. / Monthly limit reached.";
     else if (c === "rate_limited") t = "Máy dịch đang bận, thử lại sau ít phút. / Translator is busy, try again shortly.";
     else if (c === "unavailable") t = "Chưa nối được máy dịch. Kiểm tra mạng rồi thử lại. / Cannot reach the translator.";
+    else if (c === "login_required" || c === "locked") t = "Bạn cần đăng nhập lại. / Please sign in again.";
     if (t && !warned[c]) { warned[c] = 1; setTimeout(function () { warned[c] = 0; }, 60000); notice(t); }
     throw e;
   }
@@ -194,7 +200,7 @@
     var input = typeof prompt === "string" ? prompt : (Array.isArray(prompt) ? prompt.filter(function (m) { return m.role === "user"; }).map(function (m) { return m.content; }).join("\n\n") : String(prompt));
     var img = opts.images && opts.images[0];
     var p = img ? blobB64(img).then(function (d) { return { type: img.type || "image/jpeg", data: d }; }) : Promise.resolve(null);
-    return p.then(function (image) { return post("ai", { prompt: input, tier: opts.modelTier === "default" || opts.modelTier === "complex" ? "default" : "quick", image: image, w: WS }); })
+    return p.then(function (image) { return post("ai", { prompt: input, tier: opts.modelTier === "default" || opts.modelTier === "complex" ? "default" : "quick", image: image, w: WS || undefined }); })
       .then(function (j) { return j.value; }, aiErr);
   }
   var sample = function (input, opts) { return sampleJson(input, opts).then(function (v) { var t = typeof v === "string" ? v : JSON.stringify(v); return { text: t, truncated: false }; }); };
@@ -241,9 +247,86 @@
 
   /* ---------- Khởi động ---------- */
   var ME = { uid: null, owner: false };
-  var boot = (API ? post("hello", {}) : Promise.reject({ code: "unavailable" })).then(function (j) {
-    ME.uid = j.uid; ME.owner = !!j.owner; window.WT_PUB = j.pub || null; window.WT_T0 = j.t0 || null; connect(); return true;
-  }, function () { return false; });
+  function hello() {
+    return post("hello", {}).then(function (j) {
+      window.WT_PUB = j.pub || null;
+      if (!j.acct) return whenDom().then(loginScreen).then(hello);
+      ME.uid = j.uid; ME.owner = !!j.owner; window.WT_T0 = j.t0 || null; window.WT_WEB.acct = j.acct;
+      if (!WS) return true;
+      // Mở link nhóm: xem nhóm, tự vào nhóm nếu chưa là thành viên.
+      return post("grp", { op: "info", id: WS }).then(function (g) {
+        window.WT_WEB.grp = g;
+        if (g.member) return true;
+        return post("grp", { op: "join", id: WS }).then(function () { g.member = true; g.joinedNow = true; return true; });
+      }, function (e) {
+        if (e && e.code === "not_found") { window.WT_WEB.grp = { id: WS, legacy: true, name: "", mine: false, member: true }; return true; }
+        throw e;
+      });
+    });
+  }
+  var boot = (API ? hello() : Promise.reject({ code: "unavailable" })).then(function () { connect(); return true; }, function () { return false; });
+  window.WT_WEB.ready = boot;
+  window.WT_WEB.call = function (route, body) { return post(route, body || {}); };
+  window.WT_WEB.logout = function () { return post("auth", { op: "logout" }).catch(function () {}).then(function () { location.href = HOME; }); };
+  function whenDom() { return new Promise(function (r) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { r(); }); else r(); }); }
+
+  /* ---------- Màn đăng nhập: hiện đầu tiên khi máy này chưa đăng nhập ---------- */
+  function loginScreen() {
+    return new Promise(function (done) {
+      var langs = window.WT_LANGS || [{ c: "en", nat: "English" }, { c: "vi", nat: "Tiếng Việt" }];
+      var guess = String(navigator.language || "en").slice(0, 2).toLowerCase();
+      var bg = document.createElement("div"); bg.className = "lg-bg"; bg.setAttribute("data-notr", "");
+      var logo = document.querySelector("#naoHead"); var src = logo && logo.getAttribute("src");
+      bg.innerHTML =
+        '<form class="lg" autocomplete="on" novalidate>' +
+        (src ? '<img class="lg-logo" alt="" src="' + src + '">' : "") +
+        '<h1>Wise-Translator</h1><p class="lg-sub">Dịch tức thời cho cả nhóm · Instant translation for your team</p>' +
+        '<div class="lg-inv" hidden></div>' +
+        '<div class="lg-tabs" role="tablist"><button type="button" data-m="login" aria-pressed="true">Đăng nhập · Sign in</button><button type="button" data-m="reg" aria-pressed="false">Tạo tài khoản · Sign up</button></div>' +
+        '<label class="lg-r">Tên hiển thị · Display name<input name="name" maxlength="40" autocomplete="name"></label>' +
+        '<label>Email<input name="email" type="email" inputmode="email" autocomplete="username" required></label>' +
+        '<label>Mật khẩu · Password<input name="pass" type="password" autocomplete="current-password" minlength="8" required></label>' +
+        '<label class="lg-r">Tôi đọc và nghe bằng · I read and listen in<select name="lang"></select></label>' +
+        '<button type="submit" class="lg-go">Đăng nhập · Sign in</button>' +
+        '<div class="lg-msg" role="alert"></div>' +
+        '<p class="lg-help">Quên mật khẩu? Nhắn chủ nhóm hoặc vietwise.vn@gmail.com để được đặt lại.<br>Forgot your password? Ask your group owner or vietwise.vn@gmail.com to reset it.</p>' +
+        "</form>";
+      document.body.appendChild(bg);
+      var f = bg.querySelector("form"), msg = bg.querySelector(".lg-msg"), mode = "login";
+      var sel = f.querySelector("select");
+      langs.forEach(function (l) { var o = document.createElement("option"); o.value = l.c; o.textContent = l.nat + (l.en && l.en !== l.nat ? " · " + l.en.replace(/ \(.*\)$/, "") : ""); sel.appendChild(o); });
+      sel.value = langs.some(function (l) { return l.c === guess; }) ? guess : "en";
+      function setMode(m) {
+        mode = m; msg.textContent = "";
+        [].forEach.call(f.querySelectorAll(".lg-tabs button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-m") === m ? "true" : "false"); });
+        [].forEach.call(f.querySelectorAll(".lg-r"), function (x) { x.hidden = m !== "reg"; });
+        f.pass.setAttribute("autocomplete", m === "reg" ? "new-password" : "current-password");
+        f.querySelector(".lg-go").textContent = m === "reg" ? "Tạo tài khoản · Create account" : "Đăng nhập · Sign in";
+      }
+      f.querySelector(".lg-tabs").onclick = function (e) { var b = e.target.closest("button"); if (b) setMode(b.getAttribute("data-m")); };
+      setMode(WS ? "reg" : "login");
+      if (WS) post("peek", { id: WS }).then(function (g) {
+        var iv = f.querySelector(".lg-inv"); iv.hidden = false;
+        iv.textContent = "Bạn được mời vào nhóm “" + g.name + "”" + (g.ownerName ? " của " + g.ownerName : "") + ". Tạo tài khoản hoặc đăng nhập để vào nhóm. · You are invited to “" + g.name + "”. Sign up or sign in to join.";
+      }, function () {});
+      var ERR = {
+        bad_email: "Email chưa đúng. · Please check your email.",
+        weak_pass: "Mật khẩu cần ít nhất 8 ký tự. · Password needs at least 8 characters.",
+        email_taken: "Email này đã có tài khoản. Hãy đăng nhập. · This email already has an account. Please sign in.",
+        bad_login: "Email hoặc mật khẩu chưa đúng. · Wrong email or password.",
+        locked: "Tài khoản đang bị khoá. Liên hệ vietwise.vn@gmail.com. · This account is locked.",
+        rate_limited: "Thử sai nhiều lần. Đợi 15 phút rồi thử lại. · Too many tries. Wait 15 minutes.",
+      };
+      f.onsubmit = function (e) {
+        e.preventDefault(); msg.textContent = "";
+        var go = f.querySelector(".lg-go"); go.disabled = true;
+        post("auth", { op: mode === "reg" ? "register" : "login", email: f.email.value, pass: f.pass.value, name: f.name.value, lang: sel.value })
+          .then(function () { bg.remove(); done(); }, function (er) { msg.textContent = ERR[er && er.code] || "Chưa nối được máy chủ. Thử lại sau. · Cannot reach the server."; })
+          .then(function () { go.disabled = false; });
+      };
+      setTimeout(function () { (mode === "reg" ? f.name : f.email).focus(); }, 50);
+    });
+  }
   window.WT_WEB.setPub = function (jwk) {
     var pub = { kty: "EC", crv: "P-256", x: jwk.x, y: jwk.y };
     return post("g", { op: "set", path: "cfg/licpub", data: { jwk: pub, ts: Date.now() } }).then(function () { window.WT_PUB = pub; });
@@ -278,7 +361,7 @@
     bg.setAttribute("style", "position:fixed;inset:0;background:rgba(20,20,40,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px");
     var box = document.createElement("form");
     box.setAttribute("style", "background:#fff;border-radius:18px;padding:22px;max-width:360px;width:100%;font:16px Nunito,system-ui,sans-serif;color:#1b1b2b;box-shadow:0 10px 40px rgba(0,0,0,.25)");
-    box.innerHTML = '<div style="font-weight:800;font-size:19px;margin-bottom:8px">Chủ app đăng nhập</div><div style="font-size:14px;margin-bottom:12px;color:#55556a">Nhập mật khẩu chủ app đã đặt trong Cloudflare (OWNER_PASS). Chỉ cần làm một lần trên máy này.</div><input id="wtOwnPass" type="password" autocomplete="current-password" style="width:100%;font-size:16px;padding:10px 12px;border:1.5px solid #ccc;border-radius:10px;box-sizing:border-box"><div style="display:flex;gap:8px;margin-top:14px"><button id="wtOwnGo" type="submit" style="flex:1;background:#F26419;color:#fff;border:0;border-radius:999px;padding:10px;font-weight:800;font-size:16px">Đăng nhập</button><button type="button" style="background:#eee;border:0;border-radius:999px;padding:10px 16px;font-size:16px">Huỷ</button></div><div class="m" style="font-size:14px;margin-top:10px;color:#b42318"></div>';
+    box.innerHTML = '<div style="font-weight:800;font-size:19px;margin-bottom:8px">Chủ app đăng nhập</div><div style="font-size:14px;margin-bottom:12px;color:#55556a">Nhập mật khẩu chủ app đã đặt trong Cloudflare (OWNER_PASS). Chỉ cần làm một lần: tài khoản đang đăng nhập sẽ thành tài khoản chủ app.</div><input id="wtOwnPass" type="password" autocomplete="current-password" style="width:100%;font-size:16px;padding:10px 12px;border:1.5px solid #ccc;border-radius:10px;box-sizing:border-box"><div style="display:flex;gap:8px;margin-top:14px"><button id="wtOwnGo" type="submit" style="flex:1;background:#F26419;color:#fff;border:0;border-radius:999px;padding:10px;font-weight:800;font-size:16px">Đăng nhập</button><button type="button" style="background:#eee;border:0;border-radius:999px;padding:10px 16px;font-size:16px">Huỷ</button></div><div class="m" style="font-size:14px;margin-top:10px;color:#b42318"></div>';
     bg.appendChild(box); document.body.appendChild(bg);
     var inp = box.querySelector("input"), msg = box.querySelector(".m"); inp.focus();
     function done() { params.delete("owner"); location.replace(location.pathname + "?" + params.toString()); }
@@ -289,20 +372,8 @@
     };
   }
 
-  /* ---------- Link mời nhóm ---------- */
-  function inviteRow() {
-    var ul = document.getElementById("mlist"); if (!ul || document.getElementById("wtInvite")) return;
-    var row = document.createElement("div"); row.id = "wtInvite";
-    row.setAttribute("style", "display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 12px;font-size:15px");
-    var t = document.createElement("span"); t.textContent = "Gửi link này để mời người khác vào cùng nhóm:"; row.appendChild(t);
-    var b = document.createElement("button"); b.type = "button"; b.className = "mini"; b.textContent = "Chép link mời";
-    b.setAttribute("style", "border:1.5px solid #4CA51E;color:#2f7a12;background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer");
-    b.onclick = function () { var v = window.WT_LINK; (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function () { notice("Đã chép link mời / Invite link copied"); }, function () { window.prompt("Link mời", v); }); };
-    row.appendChild(b); ul.parentNode.insertBefore(row, ul);
-  }
   function onReady() {
-    inviteRow();
-    if (params.has("owner")) ownerLogin();
+    if (params.has("owner")) boot.then(function (ok) { if (ok) ownerLogin(); });
     boot.then(function (ok) { if (!ok) notice(API ? "Chưa nối được máy chủ Wise-Translator. Kiểm tra mạng rồi tải lại trang." : "App chưa được gắn máy chủ."); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", onReady); else onReady();
