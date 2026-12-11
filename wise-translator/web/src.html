@@ -248,6 +248,8 @@ i[data-ic]{display:inline-flex;width:18px;height:18px;flex:0 0 auto}i[data-ic] s
 @media(prefers-reduced-motion:no-preference){.quote.fade blockquote,.quote.fade .qvi{animation:qf .5s ease}}
 @media(max-width:560px){.quote::before{display:none}.bs{display:none}.quote blockquote{font-size:17px}}
 @keyframes qf{from{opacity:.2}to{opacity:1}}
+.q5p{margin:14px 0 0}.q5p blockquote{font-size:17px}.q5p .qvi{font-size:14px}.q5vn:not([hidden])::before{content:" · "}
+@media(prefers-reduced-motion:no-preference){.q5p.fade blockquote,.q5p.fade .qvi{animation:qf .5s ease}}
 
 .thbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 10px;margin-bottom:10px}
 .thbar label{display:inline-flex;align-items:center;gap:6px;font:700 14px var(--f-head);color:var(--k-in)}
@@ -690,6 +692,13 @@ body.pg-group #admin,body.pg-group #logins{display:none!important}
           <div id="cnote"></div>
         </div>
       </section>
+      <section class="quote q5p" id="q5p" aria-label="Công thức 5P">
+        <div class="qtop"><i data-ic="heart"></i><span class="ql">Công thức 5P</span><span class="qtheme"><span class="uc" id="q5P"></span><span class="q5vn" id="q5Vn"></span></span>
+          <span class="qnav"><button type="button" class="qb" id="q5Prev" aria-label="Câu trước"><i data-ic="left"></i></button><button type="button" class="qb" id="q5Next" aria-label="Câu sau"><i data-ic="right"></i></button></span></div>
+        <blockquote class="uc" id="q5O" lang="en"></blockquote>
+        <p class="qvi" id="q5V"></p>
+        <p class="qsrc"><span class="uc">Hong Le</span><span class="qwork"><span class="uc"><i>Unity in Diversity</i></span>, <span>chương 3</span></span></p>
+      </section>
     </div>
   </div>
 
@@ -905,6 +914,24 @@ function showQuote(step){qi=(qi+(step||0)+QUOTES.length)%QUOTES.length;var q=QUO
  $('qOrig').textContent=q.o;$('qOrig').lang=q.l;$('qTheme').textContent=q.th;$('qWho').textContent=q.w;$('qWork').textContent=q.src;
  var v=$('qVi');v.textContent=q.vi;v.hidden=(uiLang()===q.l)||(q.l==='vi');
  var b=$('quote');b.classList.remove('fade');void b.offsetWidth;b.classList.add('fade')}
+/* Công thức 5P: câu trích nguyên văn từ sách "Unity in Diversity" của Hong Le (chương 3), bản tiếng Việt là bản dịch; chữ tiếng Việt được dịch tiếp sang ngôn ngữ giao diện như chữ giao diện khác */
+var Q5P=[
+ {p:'5P',vn:'Lộ trình 5P',o:'This holistic 5P Pathway — Purpose, People, Principle, Performance, and Prosperity — provides a systematic and comprehensive approach to achieving collective excellence.',vi:'Lộ trình 5P toàn diện này (Mục đích chung, Nguồn lực, Nguyên tắc, Hiện thực, Thịnh vượng) mang lại một cách tiếp cận có hệ thống và trọn vẹn để đạt sự xuất sắc tập thể.'},
+ {p:'5P',vn:'Lộ trình 5P',o:'Each step builds upon the previous one, creating a synergistic and integrated approach to collective growth.',vi:'Mỗi bước dựa trên bước trước, tạo nên một cách tiếp cận cộng hưởng và gắn kết cho sự phát triển chung.'},
+ {p:'Purpose',vn:'Mục đích chung',o:'The foundation of any collective journey is a shared, explicit, and well-defined purpose.',vi:'Nền móng của mọi hành trình tập thể là một mục đích chung, tường minh và được xác định rõ ràng.'},
+ {p:'People',vn:'Nguồn lực',o:'Understanding and valuing the diverse talents and viewpoints within our group is essential.',vi:'Thấu hiểu và trân trọng những tài năng và góc nhìn đa dạng trong nhóm là điều thiết yếu.'},
+ {p:'Principles',vn:'Nguyên tắc',o:'Develop a code of ethics rooted in respect, integrity, and sustainability. Regularly revisit these principles in team meetings to ensure actions align with these values.',vi:'Xây dựng bộ quy tắc đạo đức bắt rễ từ sự tôn trọng, chính trực và bền vững. Thường xuyên ôn lại các nguyên tắc này trong các buổi họp nhóm để hành động luôn khớp với những giá trị ấy.'},
+ {p:'Performance',vn:'Hiện thực',o:'Create and maintain a safe environment for constant feedback. Select a language and build the vocabulary to communicate collective excellence.',vi:'Tạo và giữ một môi trường an toàn để phản hồi liên tục. Chọn một ngôn ngữ và xây dựng vốn từ để truyền đạt sự xuất sắc tập thể.'},
+ {p:'Performance',vn:'Hiện thực',o:'Performance is the tangible realization of a collective that is well-aligned and ethically grounded.',vi:'Hiện thực là thành quả hữu hình của một tập thể đồng lòng và vững vàng về đạo đức.'},
+ {p:'Prosperity',vn:'Thịnh vượng',o:"It's about evolving from isolated individuals to a united humanity with extraordinary collective abilities.",vi:'Đó là hành trình tiến hoá từ những cá nhân rời rạc thành một nhân loại hợp nhất với năng lực tập thể phi thường.'}
+];
+var q5i=Math.floor(Date.now()/86400000)%Q5P.length,q5T=null;
+function show5p(step){q5i=(q5i+(step||0)+Q5P.length)%Q5P.length;var q=Q5P[q5i];
+ $('q5P').textContent=q.p;$('q5Vn').textContent=q.vn;$('q5Vn').hidden=uiLang()==='en';$('q5O').textContent=q.o;
+ var v=$('q5V');v.textContent=q.vi;v.hidden=uiLang()==='en';
+ var b=$('q5p');b.classList.remove('fade');void b.offsetWidth;b.classList.add('fade')}
+function start5p(){if(!$('q5p'))return;show5p(0);$('q5Prev').onclick=function(){show5p(-1);restart5p()};$('q5Next').onclick=function(){show5p(1);restart5p()};restart5p()}
+function restart5p(){clearInterval(q5T);q5T=setInterval(function(){if(!document.hidden)show5p(1)},20000)}
 function startQuotes(){showQuote(0);$('qPrev').onclick=function(){showQuote(-1);restartQ()};$('qNext').onclick=function(){showQuote(1);restartQ()};restartQ()}
 function restartQ(){clearInterval(qTimer2);qTimer2=setInterval(function(){if(!document.hidden)showQuote(1)},20000)}
 
@@ -954,7 +981,7 @@ function loadDict(lang){if(!DICT[lang]){try{DICT[lang]=JSON.parse(localStorage.g
 function instLang(){var u='https://vietwise.github.io/vuon-game-hoc/wise-translator/mo-app.html?lang='+String(S.ui||'en').slice(0,2).toLowerCase();var a=$('instOpen');if(a)a.href=u;var i=$('appLink');if(i)i.value=u}
 function setUi(lang,save){QUEUE={};FAIL={};uiDone=0;S.ui=L[lang]?lang:'en';if(save)lsSet('ui',S.ui);document.documentElement.lang=(L[S.ui]?L[S.ui].t:'en');document.documentElement.dir=RTL[S.ui]?'rtl':'ltr';
  ['uiSel','newLang','srcSel'].forEach(function(id){var s=$(id);var v=s.value;s.textContent='';if(id==='srcSel'){var a=el('option',null,'Tự nhận biết');a.value='auto';s.appendChild(a)}fillLangs(s);s.value=v||(id==='newLang'?'en':'')});
- $('uiSel').value=S.ui;loadDict(S.ui);instLang();render();if($('qVi'))showQuote(0);translateDom()}
+ $('uiSel').value=S.ui;loadDict(S.ui);instLang();render();if($('qVi'))showQuote(0);if($('q5V'))show5p(0);translateDom()}
 
 /* ---------- Kho dữ liệu: db dùng chung, hoặc bản thử trên một máy ---------- */
 function dbStore(db){
@@ -1803,7 +1830,7 @@ function thDelFlow(){var th=curTh();if(!th)return;var doc=thText(th);var a=$('cl
 renderLangSelect();
 $('uiSel').onchange=function(){setUi(this.value,true)};
 OBS=new MutationObserver(schedule);
-$('naoHead').src=LOGO;$('storyLogo').src=LOGO;$('naoInst').src=LOGO;$('auPhoto').src=AUTHOR;hydrateIcons();setupBlocks();startQuotes();
+$('naoHead').src=LOGO;$('storyLogo').src=LOGO;$('naoInst').src=LOGO;$('auPhoto').src=AUTHOR;hydrateIcons();setupBlocks();startQuotes();start5p();
 setUi(S.ui||'en',false);setInterval(sweep,6000);
 
 var C=window.claude;
