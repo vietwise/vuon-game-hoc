@@ -229,28 +229,43 @@
   /* ---------- Nói để nhập: nhận dạng giọng nói của trình duyệt ---------- */
   function makeDictation() {
     var R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return null;
-    var fp = [], ff = [], fs = [], rec = null, stopRes = null;
-    function st(s, why) { fs.forEach(function (f) { f({ state: s, reason: why }); }); }
+    var IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var fp = [], ff = [], fs = [], rec = null, stopRes = null, dog = null;
+    function st(s, why) { fs.forEach(function (f) { try { f({ state: s, reason: why }); } catch (e) {} }); }
+    // iPhone: nút Listen đặt phiên âm thanh sang "playback" (chỉ phát), trong phiên đó iOS không cho thu micro nên nhận giọng nói đứng im.
+    // Trước khi nghe: dừng giọng đọc, chuyển phiên sang "play-and-record"; nghe xong trả về "auto".
+    function sess(t) { try { if (navigator.audioSession && navigator.audioSession.type !== t) navigator.audioSession.type = t; } catch (e) {} }
+    function done() { if (dog) { clearTimeout(dog); dog = null; } sess("auto"); }
+    var ERR = { "not-allowed": "not_granted", "service-not-allowed": "not_granted", "language-not-supported": "unavailable", "audio-capture": "no_mic", "network": "network", "no-speech": "no_speech" };
     return {
       onPartial: function (f) { fp.push(f); return function () {}; },
       onFinal: function (f) { ff.push(f); return function () {}; },
       onState: function (f) { fs.push(f); return function () {}; },
       start: function (o) {
+        if (rec) { try { rec.abort(); } catch (e) {} rec = null; }
         return new Promise(function (res, rej) {
-          try { rec = new R(); } catch (e) { rej({ code: "unavailable" }); return; }
-          rec.lang = (o && o.language) || navigator.language || "en-US"; rec.interimResults = true; rec.continuous = true;
-          rec.onstart = function () { st("listening"); res(); };
-          rec.onresult = function (e) {
+          var settled = false, r;
+          function ok() { if (!settled) { settled = true; res(); } }
+          function fail(c) { if (!settled) { settled = true; rej({ code: c }); } }
+          try { if (window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); } catch (e) {}
+          sess("play-and-record");
+          try { r = rec = new R(); } catch (e) { done(); fail("unavailable"); return; }
+          r._seen = {}; r.lang = (o && o.language) || navigator.language || "en-US"; r.interimResults = true;
+          r.continuous = !IOS; // Safari iPhone hay kẹt khi nghe liên tục: nghe từng câu, nói xong tự dừng.
+          r.onstart = function () { if (dog) { clearTimeout(dog); dog = null; } st("listening"); ok(); };
+          r.onresult = function (e) {
             var part = "";
-            for (var i = e.resultIndex; i < e.results.length; i++) { var r = e.results[i]; if (r.isFinal) { var t = r[0].transcript; ff.forEach(function (f) { f({ text: t }); }); } else part += r[0].transcript; }
+            for (var i = e.resultIndex; i < e.results.length; i++) { var x = e.results[i]; if (x.isFinal) { if (r._seen[i]) continue; r._seen[i] = 1; var t = x[0].transcript; ff.forEach(function (f) { f({ text: t }); }); } else part += x[0].transcript; }
             fp.forEach(function (f) { f({ text: part }); });
           };
-          rec.onerror = function (e) { var c = e.error === "not-allowed" || e.error === "service-not-allowed" ? "not_granted" : e.error === "language-not-supported" ? "unavailable" : null; if (c) { st("idle", c); rej({ code: c }); } };
-          rec.onend = function () { st("idle", "stopped"); rec = null; if (stopRes) { stopRes(); stopRes = null; } };
-          try { rec.start(); } catch (e) { rej({ code: "unavailable" }); }
+          r.onerror = function (e) { var c = ERR[e.error] || (e.error === "aborted" ? "stopped" : "failed"); r._why = c; fail(c); };
+          r.onend = function () { if (r._ended) return; r._ended = 1; if (rec === r) rec = null; done(); fail(r._why || "failed"); st("idle", r._why || "stopped"); if (stopRes) { stopRes(); stopRes = null; } };
+          // Máy không mở được micro sau 7 giây thì thôi, báo cho người dùng thay vì đứng chờ.
+          dog = setTimeout(function () { dog = null; if (settled) return; r._why = "timeout"; r._ended = 1; try { r.abort(); } catch (e) {} if (rec === r) rec = null; sess("auto"); fail("timeout"); st("idle", "timeout"); }, 7000);
+          try { r.start(); } catch (e) { if (rec === r) rec = null; done(); fail("unavailable"); }
         });
       },
-      stop: function () { return new Promise(function (res) { if (!rec) { res(); return; } stopRes = res; try { rec.stop(); } catch (e) { res(); } }); },
+      stop: function () { return new Promise(function (res) { if (!rec) { res(); return; } stopRes = res; var r = rec; try { r.stop(); } catch (e) { res(); } setTimeout(function () { if (stopRes === res) { stopRes = null; try { r.abort(); } catch (e) {} if (rec === r) rec = null; done(); st("idle", "stopped"); res(); } }, 2500); }); },
     };
   }
 
@@ -2109,7 +2124,7 @@ function send(){
   if(a.kind==='doc'){m.text=((t?t+'\n\n':'')+a.text).slice(0,9000);m.cut=!!a.cut}
   if(a.kind==='link'){m.url=a.url}
   if(a.kind==='image'){m.thumb=a.thumb;m.note=t;m.text=''}}
- $('txt').value='';S.viaVoice=false;$('partial').textContent='';S.att=null;renderCompose();
+ if(S.micEnd)S.micEnd();$('txt').value='';S.viaVoice=false;$('partial').textContent='';S.att=null;renderCompose();
  ensureTh().then(function(th){m.th=th;m.g=curG();return S.store.addMessage(m)}).then(function(id){m.id=id;
   if(m.kind==='image'){readImage(m,a.blob);return}
   if(!S.sample&&m.text&&recips(m).some(function(r){return outLang(m,r)!==m.src}))note('Trang chưa nối được máy dịch (cần mở trên Claude và cho phép). Người nhận khác tiếng sẽ thấy "Đang dịch…".');translate(m)}).catch(function(){$('txt').value=t;S.att=a;renderCompose();toast('Chưa gửi được. Chị thử lại giúp em.')});
@@ -2157,16 +2172,30 @@ $('copyLink').onclick=function(){var i=$('appLink');var v=i.value;try{navigator.
 /* ---------- Nói để nhập ---------- */
 var listening=false;
 function setupMic(){
- var d=S.dict;if(!d)return;var b=$('mic');b.hidden=false;
- d.onPartial(function(e){$('partial').textContent=e.text?('… '+e.text):''});
- d.onFinal(function(e){var x=$('txt');var t=(e.text||'').trim();if(!t)return;x.value=(x.value?x.value.replace(/\s*$/,' '):'')+t;S.viaVoice=true});
- d.onState(function(e){listening=e.state!=='idle';b.setAttribute('aria-pressed',listening?'true':'false');if(e.state==='idle'){$('partial').textContent='';if(e.reason==='not_granted'){b.hidden=true;note('Micro chưa được cho phép. Chị vẫn gõ được như thường.')}else if(e.reason==='unavailable'){note('Máy chưa nghe được '+langName((meM()||{}).lang)+'. Chị thử gõ, hoặc nói tiếng khác.')}}});
- b.onclick=function(){
-  if(listening){d.stop().catch(function(){});return}
-  var me=meM();var p=me&&me.lang?d.start({language:(L[me.lang]?L[me.lang].t:me.lang)}):d.start();
-  p.catch(function(e){var c=e&&e.code;if(c==='not_granted'){b.hidden=true;note('Micro chưa được cho phép. Chị vẫn gõ được như thường.')}else if(c==='unavailable'){note('Máy chưa nghe được thứ tiếng này. Chị gõ giúp em nhé.')}else if(c==='rate_limited'){toast('Micro đang bận, chị thử lại sau chút.')}});
- };
-}
+  var d=S.dict;var b=$('mic');
+  if(!d){if(window.WT_WEB){b.hidden=false;b.onclick=function(){longToast('Trình duyệt này chưa hỗ trợ nói để nhập. Trên iPhone, chị mở app bằng Safari; trên máy tính dùng Chrome hoặc Edge. Chị vẫn gõ được như thường. · This browser does not support voice input.',7000)}}return}
+  b.hidden=false;var lastMsg=0;
+  /* Bấm Gửi khi mic còn nghe: tắt mic và bỏ phần lời nói đến muộn, để ô soạn trống cho lần sau. */
+  S.micEnd=function(){if(!listening)return;S.micCut=true;d.stop().catch(function(){})};
+  function micMsg(c){if(!c||c==='stopped'||Date.now()-lastMsg<1500)return;lastMsg=Date.now();
+   if(c==='not_granted'){longToast('Micro chưa được cho phép. Trên iPhone: Cài đặt > Safari > Micro, chọn Cho phép, rồi tải lại trang. Chị vẫn gõ được như thường.',8000)}
+   else if(c==='unavailable'){note('Máy chưa nghe được '+langName((meM()||{}).lang)+'. Chị thử gõ, hoặc nói tiếng khác.')}
+   else if(c==='timeout'){longToast('Micro chưa mở được. Chị thử bấm lại; nếu vẫn vậy, mở app bằng Safari (không mở từ biểu tượng ngoài màn hình) hoặc gõ giúp em nhé.',8000)}
+   else if(c==='no_speech'){toast('Em chưa nghe thấy tiếng. Chị bấm mic rồi nói gần máy hơn nhé.')}
+   else if(c==='no_mic'){toast('Máy chưa tìm thấy micro. Chị gõ giúp em nhé.')}
+   else if(c==='network'){toast('Nhận giọng nói cần mạng. Chị kiểm tra mạng rồi thử lại.')}
+   else if(c==='rate_limited'){toast('Micro đang bận, chị thử lại sau chút.')}
+   else toast('Micro chưa nghe được. Chị thử lại hoặc gõ giúp em nhé.')}
+  d.onPartial(function(e){if(S.micCut)return;$('partial').textContent=e.text?('… '+e.text):''});
+  d.onFinal(function(e){if(S.micCut)return;var x=$('txt');var t=(e.text||'').trim();if(!t)return;x.value=(x.value?x.value.replace(/\s*$/,' '):'')+t;S.viaVoice=true});
+  d.onState(function(e){listening=e.state!=='idle';b.setAttribute('aria-pressed',listening?'true':'false');if(listening){$('partial').textContent='… '}else{$('partial').textContent='';micMsg(e.reason)}});
+  b.onclick=function(){
+   if(listening){d.stop().catch(function(){});return}
+   S.micCut=false;listening=true;b.setAttribute('aria-pressed','true');$('partial').textContent='… đang mở micro';
+   var me=meM(),p;try{p=me&&me.lang?d.start({language:(L[me.lang]?L[me.lang].t:me.lang)}):d.start()}catch(err){p=Promise.reject({code:'unavailable'})}
+   p.catch(function(e){listening=false;b.setAttribute('aria-pressed','false');$('partial').textContent='';micMsg(e&&e.code)});
+  };
+ }
 
 /* ---------- Tự đọc tin mới ---------- */
 function autoSpeak(){
