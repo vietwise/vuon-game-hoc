@@ -1732,7 +1732,7 @@ function devSpeak(text,lang,tag,btn,quiet){
  var ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){if(!quiet)toast('Máy này chưa đọc to được. Mở bằng Chrome hoặc Microsoft Edge nhé.');spkBtn(btn,false);return false}
  var v=giong(tag);if(!v&&voices().length&&!quiet){toast('Máy này chưa có giọng '+langName(lang)+'. Mở bằng Chrome hoặc Microsoft Edge sẽ có nhiều giọng hơn.')}
  try{if(ss.speaking||ss.pending)ss.cancel();ss.resume()}catch(e){}
- if(IOS&&lang==='vi'&&!quiet&&v&&!/premium|enhanced/i.test(v.name+' '+(v.voiceURI||''))){var vh=+(lsGet('viHint')||0);if(vh<2&&!SPK.viHinted){SPK.viHinted=1;lsSet('viHint',String(vh+1));setTimeout(function(){longToast('Muốn giọng Việt hay hơn: vào Cài đặt > Trợ năng > Nội dung được đọc > Giọng nói > Tiếng Việt, tải giọng Linh (Nâng cao) rồi mở lại app.',9000)},2500)}}
+ if(IOS&&lang==='vi'&&!quiet&&v&&!/premium|enhanced/i.test(v.name+' '+(v.voiceURI||''))){var vh=+(lsGet('viHint')||0);if(vh<2&&!SPK.viHinted){SPK.viHinted=1;lsSet('viHint',String(vh+1));setTimeout(function(){longToast('Muốn giọng Việt hay hơn: mở Cài đặt, tìm "Giọng nói" (hoặc Cài đặt chung > Đọc & Nói > Giọng nói), chọn Tiếng Việt > Linh, tải bản Nâng cao rồi mở lại app.',9000)},2500)}}
  var parts=chunks(text);SPK.keep=[];var started=false;
  parts.forEach(function(p,i){var u=new SpeechSynthesisUtterance(p);u.lang=tag;if(v)u.voice=v;u.rate=lang==='vi'?0.95:0.9;
   u.onstart=function(){started=true;spkBtn(btn,true)};
