@@ -1169,8 +1169,8 @@ function pollEl(m,me,lang,mine){
  if(q){var all=q;for(var j=0;j<pollN(m);j++)all+='. '+(pollO(m,j,lang)||m['o'+j]||'');var lb=ibtn('mini','volume',ui('listen'));lb.onclick=function(){speak(all,waiting?m.src:lang,lb)};acts.appendChild(lb)}
  if(S.store&&pollCanEnd(m,me)){var eb=ibtn('mini',m.closed?'undo':'check',m.closed?'Mở lại biểu quyết':'Kết thúc biểu quyết');eb.onclick=function(){S.store.patch(m.id,{closed:m.closed?0:Date.now()}).catch(function(){toast('Chưa lưu được. Chị thử lại giúp em.')})};acts.appendChild(eb)}
  box.appendChild(acts);return box}
-/* Soạn biểu quyết: chỉ chủ nhóm, ở tab Họp */
-function pollAllowed(){return !!(WEB&&S.view==='meet'&&S.gMine&&meM()&&S.store)}
+/* Soạn biểu quyết: mọi thành viên, ở tab Họp (chị Hồng chốt 11/12). Người mở và chủ nhóm kết thúc được */
+function pollAllowed(){return !!(WEB&&S.view==='meet'&&meM()&&S.store)}
 function pollEdRows(vals){var w=$('pollOpts');w.textContent='';vals.forEach(function(v,i){var r=el('div','por');var b=el('b');b.appendChild(el('span',null,'Ý kiến'));b.appendChild(document.createTextNode(' '+(i+1)));r.appendChild(b);
   var inp=el('input');inp.type='text';inp.maxLength=300;inp.value=v||'';inp.className='pollO';inp.setAttribute('aria-label','Ý kiến '+(i+1));r.appendChild(inp);
   if(vals.length>2){var x=icoBtn('x','Bỏ ý kiến này');x.onclick=function(){var cur=pollEdVals();cur.splice(i,1);pollEdRows(cur)};r.appendChild(x)}w.appendChild(r)});
@@ -1182,7 +1182,7 @@ function pollAi(){var me=meM();if(!S.sample){toast('Chưa nối được Claude.
  if(!list.length){toast('Cuộc họp này chưa có ý kiến nào.');return}
  var lang=$('srcSel').value||(me&&me.lang)||'en';
  var tx=list.map(function(m){var t=m['tr_'+lang]||m.text||m.note||'';return '- '+t.slice(0,600)}).join('\n');
- var p='You help the chair of a multilingual team meeting open a vote. From the recent DISCUSSION find the most recent question that the group should decide by vote, and the distinct proposals (options) people raised for it. Write the question and each option briefly and neutrally in '+(L[lang]?L[lang].en:lang)+'. Never include who proposed an option. Merge duplicates. 2 to '+POLL_MAX+' options. Use only what is in the discussion.\n'+
+ var p='You help a member of a multilingual team meeting open a vote. From the recent DISCUSSION find the most recent question that the group should decide by vote, and the distinct proposals (options) people raised for it. Write the question and each option briefly and neutrally in '+(L[lang]?L[lang].en:lang)+'. Never include who proposed an option. Merge duplicates. 2 to '+POLL_MAX+' options. Use only what is in the discussion.\n'+
   'Reply with ONLY a JSON object: {"q":"<question>","o":["<option>","<option>"]}. If nothing needs a vote, reply {"q":"","o":[]}.\nDISCUSSION (oldest first):\n<<<\n'+tx+'\n>>>';
  var b=$('pollAi');b.disabled=true;var sp=b.lastChild;var old=sp.textContent;sp.textContent='Đang đọc cuộc họp…';
  S.sample.json(p,{modelTier:'default'}).then(function(r){var o=(r&&Array.isArray(r.o)?r.o:[]).map(function(x){return String(x||'').trim().slice(0,300)}).filter(Boolean).slice(0,POLL_MAX);
