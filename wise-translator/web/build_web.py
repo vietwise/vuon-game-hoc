@@ -3,7 +3,7 @@
 # Chạy: python3 build_web.py [URL máy chủ] [file ra]
 import sys, os, json
 D = os.path.dirname(os.path.abspath(__file__))
-API = sys.argv[1] if len(sys.argv) > 1 else 'https://game-hoc-vietwise.hongple99.workers.dev'
+API = sys.argv[1] if len(sys.argv) > 1 else 'https://api.vietwise.vn'
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(D, '..', 'app', 'index.html')
 s = open(os.path.join(D, 'src.html'), encoding='utf-8').read()
 def rep(a, b):
