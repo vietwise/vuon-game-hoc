@@ -1,0 +1,1 @@
+> **Đọc hiến chương trước khi làm việc:** hiến chương chung của chị Hồng là `CLAUDE.md` ở gốc repo `vietwise/hongs-brain` (chỉ cần đọc file đó và các trang wiki nó trỏ tới, không cần clone cả repo). Phiên nào chưa có repo đó thì gắn vào và đọc trước, rồi nói rõ với chị đã đọc những trang wiki nào. Luật riêng của repo này đứng sau hiến chương.
